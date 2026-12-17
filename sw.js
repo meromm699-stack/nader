@@ -2,7 +2,7 @@
 // Cache names are prefixed with 'nader-ads-' so this worker only ever deletes its own caches,
 // never another app's caches on the same origin (github.io).
 const PREFIX = 'nader-ads-';
-const VERSION = '2026-12-18-2';
+const VERSION = '2026-12-18-3';
 const CACHE = PREFIX + VERSION;
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './favicon-32.png'];
 
