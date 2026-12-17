@@ -11,7 +11,7 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="اعلانات نادر">
 <meta property="og:description" content="اعلانات نادر — اصنع إعلان فيديو جاهز للنشر.">
-<meta property="og:image" content="assets/og-image.png">
+<meta property="og:image" content="og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 
 
@@ -24,7 +24,7 @@
 <style>
 :root{
   --bg:#0c0d10; --panel:#15171d; --panel2:#1b1e26; --line:#262b36;
-  --ink:#f3f1ea; --muted:#a7adb9; --amber:#f2b33d; --amber-d:#2a1e05;
+  --ink:#f3f1ea; --muted:#a7adb9; --amber:#f2b33d; --amber-d:#2a1e05; --gold:#f2b33d;
   --teal:#37c8b4; --red:#e06c5b; --radius:14px;
 }
 *{box-sizing:border-box}
@@ -316,17 +316,29 @@ details.score-det summary{font-size:14px;color:var(--amber);padding:6px 0;min-he
 
 
 
-<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
-<link rel="icon" href="assets/favicon.ico" sizes="any">
-<link rel="apple-touch-icon" sizes="180x180" href="assets/icon-180.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
 <link rel="manifest" href="manifest.webmanifest">
+<style id="v3-tabs-desktop">/* ---- v3: صف التابات على شاشة اللاب — يلتف بدل ما يتقص ---- */
+@media (min-width:1000px){
+  .tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;
+        overflow:visible;scroll-snap-type:none;align-items:start}
+  .tabgroup{min-width:0}
+}
+.tabs{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.tabs::-webkit-scrollbar{display:block;height:8px}
+.tabs::-webkit-scrollbar-thumb{background:var(--line);border-radius:99px}
+.tabs::-webkit-scrollbar-track{background:transparent}
+.tabs.dragging{cursor:grabbing;scroll-snap-type:none;user-select:none}
+</style>
 </head>
 <body>
 <div class="wrap">
 
 <header class="hero">
   <div class="brand-row">
-    <img alt="شعار اعلانات نادر" width="62" height="62" src="assets/icon-192.png">
+    <img alt="شعار اعلانات نادر" width="62" height="62" src="icon-192.png">
     <div>
       <div class="brand-name">اعلانات نادر</div>
       <div class="brand-sub">إعلانات فيديو احترافية — بلندر وهيجزفيلد وبورتفوليو وعملاء</div>
@@ -6855,6 +6867,84 @@ if ('serviceWorker' in navigator) {
     try { document.execCommand('copy'); done(); } catch (e) {}
     ta.remove();
   }
+})();
+</script>
+<div id="updBar" style="display:none;position:fixed;inset-inline:0;bottom:0;z-index:99999;background:#17181c;color:#e8c583;font-family:system-ui,'Segoe UI',sans-serif;font-size:14px;padding:10px 14px;display:none;align-items:center;gap:10px;justify-content:center;box-shadow:0 -6px 24px rgba(0,0,0,.28)" dir="rtl">
+<span>في نسخة جديدة من اعلانات نادر</span>
+<button id="updBtn" style="background:#e8c583;color:#17181c;border:0;border-radius:999px;padding:6px 16px;font-size:14px;font-weight:700;cursor:pointer">تحديث</button>
+</div>
+<script>
+(function(){
+  if(!('serviceWorker' in navigator)) return;
+  var bar=document.getElementById('updBar'), btn=document.getElementById('updBtn'), waiting=null, reloading=false;
+  function show(w){ if(reloading) return; waiting=w; bar.style.display='flex'; }
+  var hadController = !!navigator.serviceWorker.controller;
+  navigator.serviceWorker.addEventListener('controllerchange', function(){
+    if(!hadController){ hadController=true; return; }
+    show(null);
+  });
+  btn.addEventListener('click', function(){
+    if(waiting){ waiting.postMessage('SKIP_WAITING'); } else { location.reload(); }
+  });
+  navigator.serviceWorker.register('sw.js', {scope:'./'}).then(function(reg){
+    if(reg.waiting && navigator.serviceWorker.controller) show(reg.waiting);
+    reg.addEventListener('updatefound', function(){
+      var nw=reg.installing; if(!nw) return;
+      nw.addEventListener('statechange', function(){
+        if(nw.state==='installed' && navigator.serviceWorker.controller) show(nw);
+      });
+    });
+    function check(){ reg.update().catch(function(){}); }
+    setInterval(check, 15*60*1000);
+    document.addEventListener('visibilitychange', function(){ if(!document.hidden) check(); });
+    window.addEventListener('focus', check);
+  }).catch(function(){});
+})();
+</script>
+
+<script>
+/* v3: كل شريط أفقي يتحرك بعجلة الماوس، وصف التابات يتسحب بالماوس كمان */
+(function(){
+  function wheel(el){
+    if(el.__hw) return; el.__hw=1;
+    el.addEventListener('wheel', function(e){
+      if(Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
+      if(el.scrollWidth <= el.clientWidth+1) return;
+      el.scrollLeft += e.deltaY * (getComputedStyle(el).direction==='rtl' ? -1 : 1);
+      e.preventDefault();
+    }, {passive:false});
+  }
+  function drag(el){
+    if(el.__hd) return; el.__hd=1;
+    var down=false, sx=0, sl=0, moved=false;
+    el.addEventListener('pointerdown', function(e){
+      if(e.pointerType==='mouse' && e.button!==0) return;
+      down=true; moved=false; sx=e.clientX; sl=el.scrollLeft;
+    });
+    el.addEventListener('pointermove', function(e){
+      if(!down) return;
+      var dx=e.clientX-sx;
+      if(Math.abs(dx)>4){ moved=true; el.classList.add('dragging');
+        var rtl=getComputedStyle(el).direction==='rtl';
+        el.scrollLeft = sl + (rtl ? dx : -dx);
+        if(e.cancelable) e.preventDefault(); }
+    });
+    ['pointerup','pointercancel','pointerleave'].forEach(function(t){
+      el.addEventListener(t, function(){ down=false; el.classList.remove('dragging'); });
+    });
+    el.addEventListener('click', function(e){ if(moved){ e.preventDefault(); e.stopPropagation(); moved=false; } }, true);
+  }
+  function scan(){
+    document.querySelectorAll('.tabs').forEach(function(n){ wheel(n); drag(n); });
+    document.querySelectorAll('*').forEach(function(el){
+      if(el.scrollWidth > el.clientWidth+1){
+        var ox=getComputedStyle(el).overflowX;
+        if(ox==='auto'||ox==='scroll') wheel(el);
+      }
+    });
+  }
+  if(document.readyState!=='loading') scan(); else document.addEventListener('DOMContentLoaded',scan);
+  setTimeout(scan,800); setTimeout(scan,2500); setTimeout(scan,6000);
 })();
 </script>
 </body></html>
