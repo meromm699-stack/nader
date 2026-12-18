@@ -1,5 +1,5 @@
 // اعلانات نادر — service worker (offline shell, network-first)
-const CACHE = 'nader-ads-v22';
+const CACHE = 'nader-ads-v23';
 const SHELL = ['./', './index.html', './manifest.webmanifest',
                './assets/icon-192.png', './assets/icon-512.png', './assets/favicon-32.png'];
 
@@ -21,7 +21,8 @@ self.addEventListener('fetch', (e) => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
-  if (url.pathname.indexOf('./') !== 0) return;
+  var scopePath = self.registration.scope.replace(self.location.origin, '');
+  if (url.pathname.indexOf(scopePath) !== 0) return;
 
   if (req.mode === 'navigate') {
     e.respondWith((async () => {

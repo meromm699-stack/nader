@@ -1908,7 +1908,7 @@ build()
     </div>
   </div>
 </section>
-<div class="build-stamp" id="app-version" style="margin:26px 0 8px;color:var(--muted);font-size:13px;text-align:center">الإصدار ٢٢ · بناء ٢٠٢٦-١٢-١٨</div>
+<div class="build-stamp" id="app-version" style="margin:26px 0 8px;color:var(--muted);font-size:13px;text-align:center">الإصدار ٢٣ · بناء ٢٠٢٦-١٢-١٨</div>
 <div id="update-banner" role="status" aria-live="polite">
   <span>وصل تحديث جديد ✨ بياناتك المحفوظة على الجهاز هتفضل زي ما هي.</span>
   <button type="button" class="btn small" id="update-now">حدّث دلوقتي</button>
@@ -8164,7 +8164,7 @@ if ("serviceWorker" in navigator && window.self === window.top && /^https?:$/.te
       try {
         saveStateNow();
       } catch (e) {}
-      window.location.reload();
+      window.location.replace(window.location.pathname + "?v=" + Date.now());
     });
   });
 }</script>
@@ -8182,6 +8182,20 @@ if ("serviceWorker" in navigator && window.self === window.top && /^https?:$/.te
     return m ? toLatin(m[1]) : "";
   }
   var KEY = "nader-auto-update-done";
+  var _nf = null;
+  function nativeFetch() {
+    if (typeof window.__nativeFetch === "function") return window.__nativeFetch;
+    if (_nf) return _nf;
+    try {
+      var f = document.createElement("iframe");
+      f.setAttribute("aria-hidden", "true");
+      f.tabIndex = -1;
+      f.style.cssText = "position:absolute;width:0;height:0;border:0;visibility:hidden";
+      document.documentElement.appendChild(f);
+      _nf = f.contentWindow.fetch.bind(f.contentWindow);
+      return _nf;
+    } catch (e) { return null; }
+  }
   var reloading = false;
   function busy() {
     var a = document.activeElement;
@@ -8212,8 +8226,10 @@ if ("serviceWorker" in navigator && window.self === window.top && /^https?:$/.te
   function check() {
     var run = runningVer();
     if (!run || !navigator.onLine) return;
+    var doFetch = nativeFetch();
+    if (!doFetch) return;
     var url = window.location.pathname.replace(/[^\/]*$/, "") + "index.html?cb=" + Date.now();
-    fetch(url, { cache: "no-store" }).then(function (r) { return r.ok ? r.text() : ""; }).then(function (html) {
+    doFetch(url, { cache: "no-store" }).then(function (r) { return r.ok ? r.text() : ""; }).then(function (html) {
       if (!html) return;
       var m = html.match(/الإصدار\s*([٠-٩0-9]+)/);
       if (!m) return;
