@@ -1798,7 +1798,7 @@ build()
     </div>
   </div>
 </section>
-<div class="build-stamp" id="app-version" style="margin:26px 0 8px;color:var(--muted);font-size:13px;text-align:center">الإصدار ١٧ · بناء ٢٠٢٦-١٢-١٨</div>
+<div class="build-stamp" id="app-version" style="margin:26px 0 8px;color:var(--muted);font-size:13px;text-align:center">الإصدار ١٨ · بناء ٢٠٢٦-١٢-١٨</div>
 <div id="update-banner" role="status" aria-live="polite">
   <span>وصل تحديث جديد ✨ بياناتك المحفوظة على الجهاز هتفضل زي ما هي.</span>
   <button type="button" class="btn small" id="update-now">حدّث دلوقتي</button>
@@ -5098,12 +5098,13 @@ function drawScene(ctx, scene, p, t, W, H, u, vert, land, tpl, d, alpha) {
     var startY = land ? H * 0.34 : H * (vert ? 0.545 : 0.58);
     var cardX = land ? W * 0.66 : cx;
     feats.slice(0, 3).forEach(function (f, i) {
-      var fp = easeOut((p - (0.05 + i * 0.25)) / 0.20);
-      if (fp <= 0) return;
+      var fpRaw = (p - (0.05 + i * 0.25)) / 0.20;
+      if (fpRaw <= 0) return;
+      var fp = easeOut(fpRaw);
       var y = startY + i * (cardH + 24 * u);
       ctx.save();
-      ctx.globalAlpha = alpha * clamp01(fp);
-      ctx.translate((1 - clamp01(fp)) * W * 0.18, 0);
+      ctx.globalAlpha = alpha;
+      ctx.translate((1 - fp) * W * 0.05, 0);
       ctx.fillStyle = tpl.dark ? "rgba(10,10,14,.58)" : "rgba(255,255,255,.82)";
       rr(ctx, cardX - cardW / 2, y - cardH / 2, cardW, cardH, 30 * u);
       ctx.fill();
