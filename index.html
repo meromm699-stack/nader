@@ -1909,7 +1909,7 @@ build()
     </div>
   </div>
 </section>
-<div class="build-stamp" id="app-version" style="margin:26px 0 8px;color:var(--muted);font-size:13px;text-align:center">الإصدار ٢٤ · بناء ٢٠٢٦-١٢-١٨</div>
+<div class="build-stamp" id="app-version" style="margin:26px 0 8px;color:var(--muted);font-size:13px;text-align:center">الإصدار ٢٥ · بناء ٢٠٢٦-١٢-١٨</div>
 <div id="update-banner" role="status" aria-live="polite">
   <span>وصل تحديث جديد ✨ بياناتك المحفوظة على الجهاز هتفضل زي ما هي.</span>
   <button type="button" class="btn small" id="update-now">حدّث دلوقتي</button>
@@ -5252,8 +5252,8 @@ function drawScene(ctx, scene, p, t, W, H, u, vert, land, tpl, d, alpha) {
   } else if (scene === 2) {
     drawText(ctx, "ليه هتحبه؟", land ? W * 0.66 : cx, H * (vert ? 0.165 : sq ? 0.09 : 0.14), land ? W * 0.52 : W * 0.80, 74 * u, tpl.ink, 700, 1, 1.25);
     var sx = land ? W * 0.20 : cx,
-      sy = land ? H * 0.55 : H * (vert ? 0.34 : 0.305);
-    drawProduct(ctx, sx, sy, (land ? 350 : 420) * u * (sq ? 0.60 : sqK), (land ? 455 : 520) * u * (sq ? 0.60 : sqK), Math.sin(t * 0.7) * 0.012, t, tpl);
+      sy = land ? H * 0.55 : H * (vert ? 0.34 : 0.30);
+    drawProduct(ctx, sx, sy, (land ? 350 : 420) * u * (sq ? 0.70 : sqK), (land ? 455 : 520) * u * (sq ? 0.70 : sqK), Math.sin(t * 0.7) * 0.012, t, tpl);
     var feats = d.features.length ? d.features : ["جودة تستاهلها"];
     var cardW = land ? W * 0.56 : W * 0.86,
       cardH = (land ? 116 : vert ? 150 : 112) * u;
