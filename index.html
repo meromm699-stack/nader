@@ -171,7 +171,7 @@ details .body{color:#d8dce4;font-size:15px;padding-bottom:12px}
 .progress{height:10px;background:var(--panel2);border-radius:999px;overflow:hidden;margin:10px 0 16px}
 .progress i{display:block;height:100%;background:var(--teal);width:0;transition:width .3s}
 .day{display:flex;gap:14px}
-.day-num{flex:none;width:52px;height:52px;border-radius:14px;background:#221b0d;
+.day-num{flex:none;width:auto;min-width:52px;padding:0 10px;white-space:nowrap;height:52px;border-radius:14px;background:#221b0d;
   border:1px solid #4a3d16;color:var(--amber);display:grid;place-items:center;
   font-weight:700;font-size:15px;text-align:center;line-height:1.25}
 .day h4{margin:2px 0 4px;font-size:16.5px}
@@ -225,6 +225,7 @@ details .body{color:#d8dce4;font-size:15px;padding-bottom:12px}
   aspect-ratio:var(--ad-ar,0.5625);
   box-shadow:0 18px 50px rgba(0,0,0,.55)}
 .preview-controls{display:flex;gap:8px;align-items:center;margin-top:12px}
+.preview-controls .btn{white-space:nowrap}
 .preview-controls input[type=range]{flex:1;accent-color:var(--amber);min-height:44px}
 .preview-time{font-size:13px;color:var(--muted);direction:ltr;white-space:nowrap}
 .tpl-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:6px}
@@ -245,7 +246,7 @@ details .body{color:#d8dce4;font-size:15px;padding-bottom:12px}
   height:min(52vh,520px);object-fit:contain;background:#000;border-radius:12px}
 #m-export-progress{display:none}
 @media(max-width:860px){
-  .maker-grid{grid-template-columns:1fr}
+  .maker-grid{grid-template-columns:minmax(0,1fr)}
   .preview-card{order:-1;position:static;padding:10px}
   #ad-canvas{width:min(100%,calc(min(56vh,560px)*var(--ad-ar,0.5625)))}
 }
@@ -407,6 +408,28 @@ table.rtable .price-in{min-width:120px}
 .tpl-grid label .swatches i{width:20px;height:20px}
 .tpl-grid label b{grid-column:2;display:block;margin:0;font-size:16px}
 .tpl-grid label>span:not(.swatches){grid-column:2;display:block;font-size:13px;line-height:1.5}
+
+/* ==== كروت الستايلات على الموبايل: عمود واحد بعرض كامل + منع لف الحروف ==== */
+.tpl-grid{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.tpl-grid label{grid-template-columns:auto minmax(0,1fr)}
+.tpl-grid label b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.tpl-grid label>span:not(.swatches){white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;display:block}
+@media (max-width:900px){
+  .tpl-grid{grid-template-columns:1fr}
+  .tpl-grid label{padding:12px 14px 12px 44px}
+  /* التوست على الموبايل: شريط رفيع ملزوق في آخر الشاشة بدل ما يعوم فوق الكروت */
+  #toast{top:auto;bottom:0;left:0;right:0;width:auto;box-sizing:border-box;transform:translateY(140%);max-width:none;border-radius:14px 14px 0 0;white-space:normal;text-align:center;line-height:1.45;font-size:14px;padding:11px 16px calc(11px + env(safe-area-inset-bottom,0px));box-shadow:0 -8px 24px rgba(0,0,0,.5)}
+  #toast.show{transform:translateY(0)}
+  #tab-maker{padding-bottom:58px}
+}
+
+/* ==== كنترولات المعاينة على الموبايل: تتلف بدل ما تطلع برة الكارت ==== */
+@media (max-width:900px){
+  .preview-controls{flex-wrap:wrap}
+  .preview-controls input[type=range]{flex:1 1 100%}
+  .preview-controls .btn{flex:1 1 auto;min-width:0}
+  .preview-controls #m-time{flex:0 0 auto;white-space:nowrap}
+}
 </style>
   <style data-hatch-cvm-bundle="" nonce=""></style>
 </head>
