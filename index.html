@@ -1908,7 +1908,7 @@ build()
     </div>
   </div>
 </section>
-<div class="build-stamp" id="app-version" style="margin:26px 0 8px;color:var(--muted);font-size:13px;text-align:center">الإصدار ٢٠ · بناء ٢٠٢٦-١٢-١٨</div>
+<div class="build-stamp" id="app-version" style="margin:26px 0 8px;color:var(--muted);font-size:13px;text-align:center">الإصدار ٢١ · بناء ٢٠٢٦-١٢-١٨</div>
 <div id="update-banner" role="status" aria-live="polite">
   <span>وصل تحديث جديد ✨ بياناتك المحفوظة على الجهاز هتفضل زي ما هي.</span>
   <button type="button" class="btn small" id="update-now">حدّث دلوقتي</button>
@@ -5275,8 +5275,8 @@ function drawScene(ctx, scene, p, t, W, H, u, vert, land, tpl, d, alpha) {
     drawProduct(ctx, px3, py3, prodW * 1.02 * sqK, prodH * 1.02 * sqK, Math.sin(t * 0.75) * 0.012, t, tpl);
     ctx.restore();
     if (ad.showPrice && (d.price || d.offer)) {
-      drawPriceStrip(ctx, d, land ? W * 0.70 : cx, H * (land ? 0.48 : vert ? 0.705 : 0.70), land ? W * 0.52 : W * 0.88, u, tpl, 62);
-      if (d.offer && d.price) drawText(ctx, "العرض ساري " + d.offer, land ? W * 0.70 : cx, H * (land ? 0.60 : vert ? 0.765 : 0.78), W * 0.80, 42 * u, tpl.ink, 700, 1, 1.3);
+      drawPriceStrip(ctx, d, land ? W * 0.70 : cx, H * (land ? 0.48 : vert ? 0.74 : 0.70), land ? W * 0.52 : W * 0.88, u, tpl, 62);
+      if (d.offer && d.price) drawText(ctx, "العرض ساري " + d.offer, land ? W * 0.70 : cx, H * (land ? 0.60 : vert ? 0.803 : 0.78), W * 0.80, 42 * u, tpl.ink, 700, 1, 1.3);
     } else {
       drawText(ctx, d.features[0] || d.hook, land ? W * 0.70 : cx, H * (land ? 0.50 : vert ? 0.71 : 0.72), land ? W * 0.50 : W * 0.84, 64 * u, tpl.ink, 700, 2, 1.3);
     }
@@ -5307,7 +5307,7 @@ function drawScene(ctx, scene, p, t, W, H, u, vert, land, tpl, d, alpha) {
     var subPh = subLayout.height + 34 * u;
     drawNamePlate(ctx, d.product, bx, brandY + brandPh / 2 + 20 * u + subPh / 2, subMaxW, subSize, u, 600);
     ctx.restore();
-    var priceY = land ? H * 0.62 : H * (vert ? 0.70 : sq ? 0.755 : 0.72);
+    var priceY = land ? H * 0.62 : H * (vert ? 0.742 : sq ? 0.755 : 0.72);
     var stripH = drawPriceStrip(ctx, d, bx, priceY, land ? W * 0.52 : W * 0.88, u, tpl, 54);
     var ctaY = stripH ? priceY + stripH / 2 + (sq ? 60 : 72) * u : land ? H * 0.68 : H * 0.70;
     var pulse = 1 + 0.025 * Math.sin(t * 3.2);
