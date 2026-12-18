@@ -351,6 +351,41 @@ details.score-det summary{font-size:14px;color:var(--amber);padding:6px 0;min-he
 #update-banner.show{display:flex}
 @media print{.tabs,.btn,#toast,#update-banner{display:none!important}section.tab{display:block!important}
   body{background:#fff;color:#111}.card,.shot{background:#fff;border-color:#ccc}}
+
+/* ==== جداول: كروت مكدّسة على الموبايل، جدول عادي على الديسكتوب ==== */
+table.rtable th.nw{white-space:nowrap}
+table.rtable td input[type=number]{min-width:104px}
+table.rtable .price-in{min-width:120px}
+@media (max-width:640px){
+  table.rtable{display:block;width:100%;border:0;background:transparent;min-width:0}
+  table.rtable thead{display:none}
+  table.rtable tbody{display:block}
+  table.rtable tr.rhead{display:none}
+  table.rtable tr{display:block;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin:0 0 12px;overflow:hidden}
+  table.rtable td,table.rtable th{display:grid;grid-template-columns:minmax(78px,38%) minmax(0,1fr);gap:10px;align-items:start;border:0;padding:7px 0;text-align:start;white-space:normal;overflow-wrap:anywhere;line-height:1.75;font-size:15px}
+  table.rtable td+td,table.rtable td+th{border-top:1px dashed rgba(255,255,255,.07)}
+  table.rtable td::before,table.rtable th::before{content:attr(data-label);color:var(--muted);font-weight:700;font-size:13px;line-height:1.9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  table.rtable td:not([data-label])::before{content:""}
+  table.rtable td>*,table.rtable th>*{min-width:0}
+  table.rtable td input,table.rtable td .price-in{width:100%;min-width:0;max-width:none}
+  table.rtable td br{display:none}
+}
+
+/* ==== منع تقطيع الكلام حرف حرف على الموبايل ==== */
+@media (max-width:640px){
+  .part-row{flex-wrap:wrap;gap:8px 10px;align-items:flex-start}
+  .part-row>b{flex:1 1 100%}
+  .part-row>span{flex:1 1 100%;min-width:0}
+  .part-row .btn,.part-row button{flex:0 0 auto;white-space:nowrap;min-width:84px}
+  .btn,.btn.small,button.btn{white-space:nowrap}
+  .copyline{white-space:normal;overflow-wrap:anywhere}
+  .en{display:inline-block;max-width:100%;overflow-wrap:anywhere;word-break:normal}
+  pre,code{white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal;max-width:100%}
+  .angle-grid,.grid2,.steps,.honest{grid-template-columns:1fr!important}
+  .angle-grid{display:grid}
+  .safezone{max-width:100%;overflow:hidden}
+  h1,h2,h3,h4,.sec,.sec-sub,.lbl,.tag{overflow-wrap:break-word}
+}
 </style>
   <style data-hatch-cvm-bundle="" nonce=""></style>
 </head>
@@ -4821,7 +4856,7 @@ function drawDiscountBadge(ctx, d, cx, cy, u, tpl) {
   ctx.stroke();
   ctx.setLineDash([]);
   drawText(ctx, "خصم", cx, cy - 34 * u, r * 1.45, 34 * u, "#5c0a18", 700, 1, 1);
-  drawText(ctx, pct + "٪", cx, cy + 28 * u, r * 1.55, 72 * u, "#5c0a18", 700, 1, 1);
+  drawText(ctx, String(pct).replace(/[0-9]/g, function (c) { return "٠١٢٣٤٥٦٧٨٩"[+c]; }) + "٪", cx, cy + 28 * u, r * 1.55, 72 * u, "#5c0a18", 700, 1, 1);
   ctx.restore();
 }
 function drawPriceStrip(ctx, d, cx, cy, maxW, u, tpl, scale) {
@@ -7895,4 +7930,37 @@ if ("serviceWorker" in navigator && window.self === window.top && /^https?:$/.te
 }</script>
 
 
+<script>
+/* ===== جداول متجاوبة: كروت على الموبايل ===== */
+(function(){
+  function txt(el){return (el.textContent||"").replace(/\s+/g," ").trim()}
+  function build(){
+    var tables=document.querySelectorAll("table");
+    for(var t=0;t<tables.length;t++){
+      var tb=tables[t];
+      tb.classList.add("rtable");
+      var rows=tb.querySelectorAll("tr");
+      var head=null,labels=[];
+      for(var r=0;r<rows.length;r++){ if(rows[r].querySelector("th")){ head=rows[r]; break; } }
+      if(head){
+        head.classList.add("rhead");
+        var hc=head.children;
+        for(var c=0;c<hc.length;c++){ labels.push(txt(hc[c])); if(txt(hc[c]).length<=14) hc[c].classList.add("nw"); }
+      }
+      for(var r2=0;r2<rows.length;r2++){
+        if(rows[r2]===head) continue;
+        var cells=rows[r2].children;
+        for(var c2=0;c2<cells.length;c2++){
+          var lab=labels[c2];
+          if(lab && !cells[c2].hasAttribute("data-label")) cells[c2].setAttribute("data-label",lab);
+        }
+      }
+    }
+  }
+  window.__rtBuild=build;
+  if(document.readyState!=="loading") build(); else document.addEventListener("DOMContentLoaded",build);
+  setTimeout(build,600); setTimeout(build,2000);
+  try{ var mo=new MutationObserver(function(){ clearTimeout(mo.__t); mo.__t=setTimeout(build,150); }); mo.observe(document.body,{childList:true,subtree:true}); }catch(e){}
+})();
+</script>
 </body></html>
