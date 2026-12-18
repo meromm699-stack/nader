@@ -54,26 +54,23 @@ a{color:var(--amber)}
 /* ===== grouped navigation: 4 clear groups, subtabs never clipped ===== */
 .tabs{position:sticky;top:0;z-index:30;background:rgba(12,13,16,.96);backdrop-filter:blur(10px);
   padding:10px 0 12px;border-bottom:1px solid var(--line);margin-bottom:22px}
-.tab-groups{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:8px}
+.tab-groups{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:8px}
 .tab-groups button{background:#1d2028;color:#d8dce4;border:1px solid #343a47;
   border-radius:12px;padding:9px 8px;font-size:16px;font-weight:700;min-height:50px}
 .tab-groups button small{display:block;color:var(--muted);font-size:12px;font-weight:600;line-height:1.35}
 .tab-groups button.on{background:var(--amber);color:var(--amber-d);border-color:#ffd27a;
   box-shadow:0 0 0 2px rgba(242,179,61,.25)}
 .tab-groups button.on small{color:#5a430b}
+.tab-groups button[data-group="folio"]{border-color:#ffd27a;background:#241d0e;color:var(--amber)}
+.tab-groups button[data-group="folio"] small{color:#c9a860}
+.tab-groups button[data-group="folio"].on{background:var(--amber);color:var(--amber-d)}
+.tab-groups button[data-group="folio"].on small{color:#5a430b}
 .tab-subs-wrap{position:relative;display:flex;align-items:stretch;gap:6px}
-.tab-subs{display:flex;flex-wrap:nowrap;gap:8px;overflow-x:auto;overflow-y:hidden;flex:1;min-width:0;
-  padding:2px 2px 8px;scrollbar-width:thin;scrollbar-color:var(--amber) var(--panel2);
-  cursor:grab;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
-.tab-subs::-webkit-scrollbar{height:8px}
-.tab-subs::-webkit-scrollbar-track{background:var(--panel2);border-radius:99px}
-.tab-subs::-webkit-scrollbar-thumb{background:var(--amber);border-radius:99px}
-.tab-subs.dragging{cursor:grabbing;scroll-behavior:auto}
+.tab-subs{display:flex;flex-wrap:wrap;gap:8px;flex:1;min-width:0;padding:2px}
+
 .tab-subs button{flex:none;white-space:nowrap}
-.tab-arrow{flex:none;width:44px;min-height:46px;border-radius:12px;background:#221b0d;color:var(--amber);
-  border:1px solid #4a3d16;font-size:22px;font-weight:800;line-height:1;display:none;place-items:center}
-.tab-arrow.show{display:grid}
-.tab-arrow:disabled{opacity:.32;cursor:default}
+.tab-arrow{display:none!important}
+.tab-subs-wrap.one{display:none}
 .dim{direction:ltr;unicode-bidi:isolate;display:inline-block}
 .tab-subs button{display:none;background:var(--panel);color:#d8dce4;border:1px solid var(--line);
   border-radius:999px;padding:8px 17px;font-size:15.5px;font-weight:650;min-height:46px}
@@ -90,9 +87,9 @@ a{color:var(--amber)}
   .honest{font-size:13.5px;padding:10px 13px}
   .tabs{position:static}
   .tab-groups{grid-template-columns:repeat(2,1fr)}
+  .tab-groups button[data-group="folio"]{grid-column:1/-1}
   .tab-subs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));overflow:visible;cursor:default;padding-bottom:2px}
   .tab-subs button{width:100%;padding-inline:8px;white-space:normal}
-  .tab-arrow{display:none!important}
 }
 section.tab{display:none}
 section.tab.on{display:block}
@@ -430,6 +427,7 @@ table.rtable .price-in{min-width:120px}
   .preview-controls .btn{flex:1 1 auto;min-width:0}
   .preview-controls #m-time{flex:0 0 auto;white-space:nowrap}
 }
+
 </style>
   <style data-hatch-cvm-bundle="" nonce=""></style>
 </head>
@@ -446,31 +444,19 @@ table.rtable .price-in{min-width:120px}
   </div>
   <h1>اصنع <span class="hl">إعلان فيديو جاهز للنشر</span> من هنا</h1>
   <p class="lead">ارفع صورة المنتج (أو اشتغل من غير صورة)، اختر قالب، واكتب جملة البيع والمميزات — هتشوف إعلان متحرك قدامك وتقدر تنزّله فيديو للريلز والتيك توك على طول. وبعده أقسام بلندر وهيجزفيلد والعملاء لو عايز تطوّر أكتر.</p>
-  <div class="hero-cards">
+    <div class="hero-cards">
     <div class="hcard"><b>١ — اصنع إعلانك</b><span>صورة منتج + قالب جاهز + نصوصك = معاينة متحركة وفيديو جاهز للتنزيل.</span></div>
     <div class="hcard"><b>٢ — طوّر ببلندر وهيجزفيلد</b><span>معالج إعلان وسكربت بلندر ومكتبة إضاءة وخامات لما تحب مستوى أعلى.</span></div>
     <div class="hcard"><b>٣ — اعرض وبِع</b><span>بورتفوليو احترافي، و«صياد العملاء» يلاقيلك محلات وبراندات محتاجة إعلانك ويرتّبهم بدرجة فرصة ورسائل مخصصة.</span></div>
   </div>
-  <div class="install-row">
-    <button type="button" class="btn" id="install-btn">ثبّت التطبيق 📲</button>
-    <span class="note" id="install-note">ثبّته على شاشة موبايلك وهيفتح زي أي تطبيق، وبيتحدّث تلقائيًا لما تنزل نسخة جديدة.</span>
-  </div>
-  <div class="install-help" id="install-help" role="status">
-    <b>إضافة «اعلانات نادر» للشاشة الرئيسية:</b>
-    <ul class="steps" style="margin-bottom:0">
-      <li><b>آيفون (Safari):</b> دوس زر المشاركة ⬆ تحت، وبعدين «إضافة إلى الشاشة الرئيسية»، وبعدين «إضافة».</li>
-      <li><b>أندرويد (Chrome):</b> دوس ⋮ فوق، وبعدين «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».</li>
-      <li><b>كمبيوتر (Chrome / Edge):</b> دوس أيقونة التثبيت في شريط العنوان، أو ⋮ ثم «تثبيت اعلانات نادر».</li>
-    </ul>
-  </div>
-  <div class="honest"><b>كلام صريح من الأول:</b> صانع الإعلان هنا بيطلع فيديو متحرك حقيقي من صورة ونصوص — سريع ومناسب للريلز. هو مش بديل كامل عن تصوير 3D في بلندر أو فيديو هيجزفيلد، لكنه أسرع طريق لإعلان يتنشر النهاردة. مفيش وعد بدخل مضمون — فيه أداة تنجز، والباقي شغل وتواصل مع عملاء.</div>
-</header>
+  </header>
 
 <nav class="tabs" id="tabs" aria-label="أقسام التطبيق">
   <div class="tab-groups" role="tablist" aria-label="مجموعات الأقسام">
+    <button type="button" data-group="folio" role="tab" aria-selected="false">بورتفوليو<small>أعمالك للعرض</small></button>
     <button type="button" data-group="make" class="" role="tab" aria-selected="false">اصنع<small>إعلان وفيديو</small></button>
     <button type="button" data-group="grow" role="tab" aria-selected="false" class="">طوّر<small>بلندر وهيجزفيلد</small></button>
-    <button type="button" data-group="show" role="tab" aria-selected="false" class="">اعرض<small>بورتفوليو وثقة</small></button>
+    <button type="button" data-group="show" role="tab" aria-selected="false" class="">ثقة<small>شهادة الاختبار</small></button>
     <button type="button" data-group="work" role="tab" aria-selected="true" class="on">شغل<small>عملاء ومشاريع</small></button>
   </div>
   <div class="tab-subs-wrap">
@@ -479,6 +465,7 @@ table.rtable .price-in{min-width:120px}
     <button type="button" data-tab="maker" data-group="make" class="" role="tab" aria-selected="false">اصنع إعلانك 🎬</button>
     <button type="button" data-tab="wizard" data-group="make" class="" role="tab" aria-selected="false">معالج الإعلان</button>
     <button type="button" data-tab="prompts" data-group="make" class="" role="tab" aria-selected="false">مكتبة البرومبتات</button>
+    <button type="button" data-tab="helper" data-group="make" class="" role="tab" aria-selected="false">مساعد البرومبتات</button>
     <button type="button" data-tab="quality" data-group="make" class="" role="tab" aria-selected="false">فحص الجودة</button>
     <button type="button" data-tab="path" data-group="grow" role="tab" aria-selected="false" class="">مسار الاحتراف</button>
     <button type="button" data-tab="script" data-group="grow" role="tab" aria-selected="false" class="">سكربت بلندر</button>
@@ -486,7 +473,7 @@ table.rtable .price-in{min-width:120px}
     <button type="button" data-tab="check" data-group="grow" role="tab" aria-selected="false" class="">قبل الرندر</button>
     <button type="button" data-tab="prompt" data-group="grow" role="tab" aria-selected="false">برومبت احترافي ✍️</button>
     <button type="button" data-tab="plan" data-group="grow" role="tab" aria-selected="false" class="">خطة ٧ أيام</button>
-    <button type="button" data-tab="portfolio" data-group="show" role="tab" aria-selected="false" class="">بورتفوليو بتاعي</button>
+    <button type="button" data-tab="portfolio" data-group="folio" role="tab" aria-selected="false" class="">بورتفوليو بتاعي</button>
     <button type="button" data-tab="cert" data-group="show" role="tab" aria-selected="false" class="">شهادة الاختبار ✓</button>
     <button type="button" data-tab="biz" data-group="work" role="tab" aria-selected="false" class="show">الشغل والعملاء</button>
     <button type="button" data-tab="leads" data-group="work" role="tab" aria-selected="true" class="show on">صياد العملاء 🎯</button>
@@ -498,6 +485,7 @@ table.rtable .price-in{min-width:120px}
     <button type="button" class="btn ghost small" id="clear-saved">مسح البيانات المحفوظة</button>
   </div>
 </nav>
+
 
 <!-- ============ 0) AD MAKER ============ -->
 <section class="tab" id="tab-maker">
@@ -1749,10 +1737,130 @@ build()
   </div>
 </section>
 
+<div class="after-nav">
+<div class="install-row">
+    <button type="button" class="btn" id="install-btn">ثبّت التطبيق 📲</button>
+    <span class="note" id="install-note">ثبّته على شاشة موبايلك وهيفتح زي أي تطبيق، وبيتحدّث تلقائيًا لما تنزل نسخة جديدة.</span>
+  </div>
+  <div class="install-help" id="install-help" role="status">
+    <b>إضافة «اعلانات نادر» للشاشة الرئيسية:</b>
+    <ul class="steps" style="margin-bottom:0">
+      <li><b>آيفون (Safari):</b> دوس زر المشاركة ⬆ تحت، وبعدين «إضافة إلى الشاشة الرئيسية»، وبعدين «إضافة».</li>
+      <li><b>أندرويد (Chrome):</b> دوس ⋮ فوق، وبعدين «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».</li>
+      <li><b>كمبيوتر (Chrome / Edge):</b> دوس أيقونة التثبيت في شريط العنوان، أو ⋮ ثم «تثبيت اعلانات نادر».</li>
+    </ul>
+  </div>
+  <div class="honest"><b>كلام صريح من الأول:</b> صانع الإعلان هنا بيطلع فيديو متحرك حقيقي من صورة ونصوص — سريع ومناسب للريلز. هو مش بديل كامل عن تصوير 3D في بلندر أو فيديو هيجزفيلد، لكنه أسرع طريق لإعلان يتنشر النهاردة. مفيش وعد بدخل مضمون — فيه أداة تنجز، والباقي شغل وتواصل مع عملاء.</div>
+</div>
+
 <footer style="margin-top:34px;color:var(--muted);font-size:14px;text-align:center">
   أول مهمة النهاردة: اعمل أول إعلان من قسم «اصنع إعلانك» وصدّره وانشره، وبعدين كمّل خطة الـ ٧ أيام. بالتوفيق
 </footer>
 </div>
+
+<style id="h-style">
+.hmodes,.hquick{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 16px}
+.hchip{border:1px solid rgba(240,178,26,.45);background:rgba(240,178,26,.08);color:inherit;padding:9px 14px;border-radius:999px;font:inherit;font-size:14px;cursor:pointer;min-height:40px}
+.hchip.on{background:#f0b21a;color:#1a1206;font-weight:700;border-color:#f0b21a}
+.hrow{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+@media(max-width:640px){.hrow{grid-template-columns:1fr}}
+.hpre{white-space:pre-wrap;word-break:break-word;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:12px;font-size:13.5px;line-height:1.75;direction:rtl;text-align:right;max-height:360px;overflow:auto;margin:0 0 10px}
+#h-final,#h-neg{direction:ltr;text-align:left}
+.halts{margin:8px 0 14px;padding-inline-start:20px;line-height:1.8}
+.hlib{margin-top:10px;display:flex;flex-direction:column;gap:12px}
+.hrow-item{border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:12px}
+.hrow-head{display:flex;justify-content:space-between;gap:10px;align-items:baseline;margin-bottom:8px;flex-wrap:wrap}
+#h-paste{width:100%;box-sizing:border-box;font:inherit;font-size:14px;line-height:1.7;border-radius:12px;padding:12px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);color:inherit;direction:ltr;text-align:left}
+</style>
+<section class="tab" id="tab-helper">
+  <h2 class="sec">مساعد البرومبتات</h2>
+  <p class="sec-sub">بتختار الحالة والمنتج والستايل، والتطبيق يكتبلك برومبت كامل جاهز تلصقه في ChatGPT. بعدها تلصق رد ChatGPT هنا، وهو يستخرجلك البرومبت النهائي والممنوعات والتلات بدائل. مفيش ربط مباشر ولا API ولا مفتاح — نسخ ولصق بس، وإنت اللي شايف كل خطوة.</p>
+
+  <div class="card">
+    <div class="lbl">١) اختار الحالة</div>
+    <div class="hmodes" id="h-modes"></div>
+
+    <label class="f"><b>المنتج</b>
+      <input id="h-product" maxlength="80" placeholder="مثال: برفان عود أسود بغطا دهبي">
+    </label>
+
+    <div class="hrow">
+      <label class="f"><b>الستايل</b>
+        <select id="h-style">
+          <option value="فخم داكن">فخم داكن — إضاءة دافية وخلفية غامقة</option>
+          <option value="ناعم فاتح">ناعم فاتح — ألوان باستيل وإضاءة طرية</option>
+          <option value="طبيعي دافي">طبيعي دافي — خشب ونبات ونور شمس</option>
+          <option value="استوديو نظيف">استوديو نظيف — خلفية سادة وإضاءة متساوية</option>
+          <option value="سينمائي درامي">سينمائي درامي — تباين عالي وظلال طويلة</option>
+          <option value="مرح ملون">مرح ملون — ألوان قوية وخلفية بسيطة</option>
+        </select>
+      </label>
+      <label class="f"><b>المدة</b>
+        <select id="h-dur">
+          <option value="5">٥ ثواني</option>
+          <option value="10" selected>١٠ ثواني</option>
+          <option value="15">١٥ ثانية</option>
+        </select>
+      </label>
+      <label class="f"><b>النسبة</b>
+        <select id="h-ratio">
+          <option value="9:16" selected>٩:١٦ طولي (ريلز)</option>
+          <option value="1:1">١:١ مربع (بوست)</option>
+          <option value="16:9">١٦:٩ عرضي (يوتيوب)</option>
+        </select>
+      </label>
+    </div>
+
+    <label class="f"><b id="h-note-lbl">ملاحظة (اختياري)</b>
+      <input id="h-note" maxlength="200" placeholder="أي تفصيلة تحب تظهر — لون، مكان، إحساس">
+    </label>
+
+    <div class="lbl">قوالب سريعة</div>
+    <div class="hquick" id="h-quick"></div>
+
+    <div class="btn-row" style="justify-content:flex-start">
+      <button class="btn" id="h-build" type="button">اكتب البرومبت</button>
+    </div>
+  </div>
+
+  <div class="card" id="h-out-card" hidden>
+    <div class="lbl">٢) البرومبت — انسخه والصقه في ChatGPT</div>
+    <pre id="h-out" class="hpre"></pre>
+    <div class="btn-row" style="justify-content:flex-start">
+      <button class="btn small" id="h-copy" type="button">انسخ البرومبت</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="lbl">٣) الصق رد ChatGPT هنا</div>
+    <p class="note" style="margin:0 0 10px">الصق الرد كامل زي ما هو، بأقسامه PROMPT وNEGATIVE وALTERNATIVES وEXPLANATION — والمساعد ينضّف التنسيق ويطلّعلك كل حاجة لوحدها.</p>
+    <textarea id="h-paste" rows="7" placeholder="الصق هنا…"></textarea>
+    <div class="btn-row" style="justify-content:flex-start">
+      <button class="btn" id="h-extract" type="button">استخرج النتيجة</button>
+    </div>
+    <div id="h-result" hidden>
+      <div class="lbl">البرومبت النهائي</div>
+      <pre id="h-final" class="hpre"></pre>
+      <div class="btn-row" style="justify-content:flex-start"><button class="btn small" id="h-copy2" type="button">انسخ البرومبت</button></div>
+      <div class="lbl">الممنوعات (Negative)</div>
+      <pre id="h-neg" class="hpre"></pre>
+      <div class="btn-row" style="justify-content:flex-start"><button class="btn small" id="h-copy3" type="button">انسخ الممنوعات</button></div>
+      <div class="lbl">التلات بدائل</div>
+      <ol id="h-alts" class="halts"></ol>
+      <div class="lbl">الشرح</div>
+      <p id="h-expl" class="note" style="margin:0"></p>
+      <div class="btn-row" style="justify-content:flex-start">
+        <button class="btn" id="h-save" type="button">حفظ في المكتبة</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="lbl">مكتبتك — بتفضل محفوظة على جهازك</div>
+    <input id="h-search" placeholder="دوّر بالاسم أو بكلمة في البرومبت">
+    <div id="h-lib" class="hlib"></div>
+  </div>
+</section>
 
 <section class="tab" id="tab-prompt">
   <h2 class="sec">برومبت احترافي — إعلان أو فيديو</h2>
@@ -1798,7 +1906,7 @@ build()
     </div>
   </div>
 </section>
-<div class="build-stamp" id="app-version" style="margin:26px 0 8px;color:var(--muted);font-size:13px;text-align:center">الإصدار ١٨ · بناء ٢٠٢٦-١٢-١٨</div>
+<div class="build-stamp" id="app-version" style="margin:26px 0 8px;color:var(--muted);font-size:13px;text-align:center">الإصدار ١٩ · بناء ٢٠٢٦-١٢-١٨</div>
 <div id="update-banner" role="status" aria-live="polite">
   <span>وصل تحديث جديد ✨ بياناتك المحفوظة على الجهاز هتفضل زي ما هي.</span>
   <button type="button" class="btn small" id="update-now">حدّث دلوقتي</button>
@@ -3817,13 +3925,33 @@ function activateTab(name, scroll) {
   document.querySelectorAll("section.tab").forEach(function (s) {
     s.classList.toggle("on", s.id === "tab-" + name);
   });
-  if (scroll !== false) window.scrollTo({
-    top: 0,
-    behavior: "smooth"
-  });
+  var wrapEl = document.querySelector(".tab-subs-wrap");
+  if (wrapEl) {
+    var shown = 0;
+    document.querySelectorAll("#tab-subs button").forEach(function (x) {
+      if (x.classList.contains("show")) shown++;
+    });
+    wrapEl.classList.toggle("one", shown <= 1);
+  }
+  function scrollToSection(behavior) {
+    var navEl = document.getElementById("tabs");
+    var secEl = document.getElementById("tab-" + name);
+    if (!secEl) return;
+    var off = navEl && getComputedStyle(navEl).position === "sticky" ? navEl.getBoundingClientRect().height : 0;
+    var dest = Math.max(0, secEl.getBoundingClientRect().top + window.scrollY - off - 10);
+    window.scrollTo({
+      top: dest,
+      behavior: behavior || "smooth"
+    });
+  }
   requestAnimationFrame(function () {
     updateTabArrows();
     ensureActiveTabVisible();
+    if (scroll === false) return;
+    scrollToSection("smooth");
+    setTimeout(function () {
+      scrollToSection("auto");
+    }, 520);
   });
 }
 function tabStripMax(el) {
@@ -8052,4 +8180,302 @@ if ("serviceWorker" in navigator && window.self === window.top && /^https?:$/.te
   try{ var mo=new MutationObserver(function(){ clearTimeout(mo.__t); mo.__t=setTimeout(build,150); }); mo.observe(document.body,{childList:true,subtree:true}); }catch(e){}
 })();
 </script>
+<script>
+(function () {
+  var $h = function (id) { return document.getElementById(id); };
+  var LS = "nader_prompt_lib_v1";
+  var MODES = [
+    { key: "video", label: "فيديو Higgsfield", goal: "برومبت واحد لفيديو إعلان قصير في أداة Higgsfield", note: "أي تفصيلة تحب تظهر — لون، مكان، إحساس" },
+    { key: "image", label: "صورة منتج", goal: "برومبت واحد لصورة منتج ساكنة عالية الجودة", note: "مثال: على رخام أسود، أو على خشب فاتح" },
+    { key: "blender", label: "مشهد Blender", goal: "بريف مشهد ثلاثي الأبعاد لتنفيذه في Blender", note: "مثال: منصة دائرية وخلفية ساكنة ونور خلفي" },
+    { key: "copy", label: "نص إعلان وتعليق صوتي", goal: "نص إعلان عربي قصير مع تعليق صوتي", note: "مثال: العرض ساري ٣ أيام، أو نبرة هادية" },
+    { key: "improve", label: "تحسين برومبت موجود", goal: "تحسين برومبت موجود مع الحفاظ على نيته الأصلية", note: "الصق البرومبت القديم هنا" }
+  ];
+  var QUICK = [
+    { t: "عطر فخم", p: "برفان عود أسود بغطا دهبي", s: "فخم داكن", n: "زجاج شفاف ولمعة دهب على رخام غامق" },
+    { t: "كافيه", p: "كوب قهوة بارد بكريمة كراميل", s: "طبيعي دافي", n: "طاولة خشب ونور شمس من شباك" },
+    { t: "سيرم بشرة", p: "سيرم فيتامين سي بزجاجة قطارة", s: "ناعم فاتح", n: "قطرة على ورق أبيض وإضاءة طرية" },
+    { t: "ساعة", p: "ساعة يد ستانلس بسوار جلد", s: "سينمائي درامي", n: "ظل طويل وخلفية حجرية" },
+    { t: "منتج تقني", p: "سماعة لاسلكية صغيرة", s: "استوديو نظيف", n: "خلفية رمادي فاتح وظل ناعم" }
+  ];
+  var RATIO_TXT = { "9:16": "٩:١٦ طولي", "1:1": "١:١ مربع", "16:9": "١٦:٩ عرضي" };
+
+  var state = { mode: "video" };
+
+  function arN(x) { return String(x).replace(/[0-9]/g, function (c) { return "٠١٢٣٤٥٦٧٨٩"[+c]; }); }
+
+  function modeCfg() {
+    for (var i = 0; i < MODES.length; i++) if (MODES[i].key === state.mode) return MODES[i];
+    return MODES[0];
+  }
+
+  function renderModes() {
+    var box = $h("h-modes");
+    if (!box) return;
+    box.innerHTML = "";
+    MODES.forEach(function (m) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "hchip" + (m.key === state.mode ? " on" : "");
+      b.textContent = m.label;
+      b.onclick = function () { state.mode = m.key; renderModes(); var n = $h("h-note"); if (n) n.placeholder = m.note; $h("h-note-lbl").textContent = m.key === "improve" ? "البرومبت القديم" : "ملاحظة (اختياري)"; };
+      box.appendChild(b);
+    });
+  }
+
+  function renderQuick() {
+    var box = $h("h-quick");
+    if (!box) return;
+    box.innerHTML = "";
+    QUICK.forEach(function (q) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "hchip";
+      b.textContent = q.t;
+      b.onclick = function () {
+        $h("h-product").value = q.p;
+        $h("h-style").value = q.s;
+        $h("h-note").value = q.n;
+      };
+      box.appendChild(b);
+    });
+  }
+
+  function buildPrompt() {
+    var cfg = modeCfg();
+    var product = ($h("h-product").value || "").trim() || "منتج";
+    var style = $h("h-style").value;
+    var dur = $h("h-dur").value;
+    var ratio = $h("h-ratio").value;
+    var note = ($h("h-note").value || "").trim();
+    var L = [];
+    L.push("إنت مساعد إخراج إعلانات منتجات. المطلوب: " + cfg.goal + ".");
+    L.push("");
+    L.push("بيانات الشغل:");
+    L.push("- المنتج: " + product);
+    L.push("- الستايل: " + style);
+    if (state.mode !== "copy") {
+      L.push("- المدة: " + arN(dur) + " ثانية");
+      L.push("- النسبة: " + (RATIO_TXT[ratio] || ratio));
+    }
+    if (note) L.push("- " + (state.mode === "improve" ? "البرومبت القديم: " : "ملاحظة: ") + note);
+    L.push("");
+    L.push("قواعد إلزامية في أي حل تكتبه:");
+    if (state.mode === "video") {
+      L.push("١. حركة كاميرا واحدة بس في اللقطة كلها، واذكر اسمها صريح (Dolly In أو Orbit أو Truck Left أو Locked-off أو Crash Zoom) مع سرعة وبداية ونهاية واضحة.");
+      L.push("٢. المنتج واللوجو والليبل زي ما هم بالحرف: نفس الشكل واللون والخامة، ممنوع أي تشويه أو إعادة تصميم.");
+      L.push("٣. عدسة محددة بالاسم والرقم (مثال 85mm f/4 للعزل، أو 35mm f/2.8 للمشهد) وإضاءة محددة بالاتجاه واللون وثابتة طول اللقطة.");
+      L.push("٤. مكان وسطح محددين، وخلفية هادية ما تسرقش النظر من المنتج.");
+      L.push("٥. المنتج في النص بعيد عن أزرار المنصة، ومساحة آمنة حواليه.");
+      L.push("٦. المدة " + arN(dur) + " ثانية بالظبط والنسبة " + (RATIO_TXT[ratio] || ratio) + ".");
+    } else if (state.mode === "image") {
+      L.push("١. لقطة واحدة ساكنة، مفيش حركة ولا فيديو.");
+      L.push("٢. المنتج واللوجو والليبل زي ما هم بالحرف، ممنوع أي تشويه أو إعادة تصميم.");
+      L.push("٣. عدسة محددة بالاسم والرقم، وإضاءة محددة بالاتجاه واللون.");
+      L.push("٤. مكان وسطح محددين، وخلفية هادية.");
+      L.push("٥. النسبة " + (RATIO_TXT[ratio] || ratio) + " والمنتج في النص.");
+    } else if (state.mode === "blender") {
+      L.push("١. وصف المشهد: المنصة والسطح والخلفية والكاميرا وحركتها الواحدة.");
+      L.push("٢. إضاءة ٣ نقاط بالاتجاه والقوة واللون، وثابتة طول اللقطة.");
+      L.push("٣. خامات المنتج (معدن، زجاج، بلاستيك) بدرجة لمعان وخشونة مناسبة.");
+      L.push("٤. إعدادات الرندر: الإخراج، المدة، عدد الفريمات، والدقة.");
+      L.push("٥. ممنوع أي عنصر زيادة يشتت عن المنتج.");
+    } else if (state.mode === "copy") {
+      L.push("١. النص عربي فصيح بسيط، بجمل قصيرة، وبنبرة البراند.");
+      L.push("٢. أول ٣ ثواني فيهم الهوك اللي يوقف التقليب.");
+      L.push("٣. التعليق الصوتي مكتوب بالكلمة اللي تتقال، مع توقيت تقريبي لكل جزء.");
+      L.push("٤. ممنوع أي وعد مبالغ فيه أو رقم من غير مصدر.");
+      L.push("٥. قفلة واضحة فيها اسم البراند وطلب واحد بس.");
+    } else {
+      L.push("١. حافظ على نية البرومبت القديم ونفس المنتج والستايل.");
+      L.push("٢. شيل أي جملة غامضة واستبدلها بتفصيلة محددة (عدسة، إضاءة، مكان، حركة).");
+      L.push("٣. ضيف اللي ناقص: ثبات المنتج والليبل، والمدة، والنسبة.");
+      L.push("٤. ما تطولش أكتر من اللازم — كل جملة لازم تضيف حاجة.");
+    }
+    L.push("");
+    L.push("ردّ بالأقسام دي بالظبط وبنفس العناوين، من غير أي كلام قبلها:");
+    L.push("PROMPT:");
+    L.push(state.mode === "copy" ? "<النص العربي كامل>" : "<البرومبت النهائي بالإنجليزي>");
+    L.push("NEGATIVE:");
+    L.push("<اللي ما يظهرش أبدًا، مفصول بفواصل>");
+    L.push("ALTERNATIVES:");
+    L.push("1) <بديل أول>");
+    L.push("2) <بديل تاني>");
+    L.push("3) <بديل تالت>");
+    L.push("EXPLANATION:");
+    L.push("<بالعربي، ٣ سطور: ليه الاختيارات دي وإيه اللي يخلي النتيجة أنضف>");
+    return L.join("\n");
+  }
+
+  function copyText(t) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(t).then(function () { toast2("اتنسخ ✓"); }, function () { fallbackCopy(t); });
+    } else fallbackCopy(t);
+  }
+  function fallbackCopy(t) {
+    var ta = document.createElement("textarea");
+    ta.value = t; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); toast2("اتنسخ ✓"); } catch (e) { toast2("ما اتعرفش ينسخ — حدد النص وانسخه بيدك"); }
+    document.body.removeChild(ta);
+  }
+  function toast2(msg) {
+    var d = document.createElement("div");
+    d.textContent = msg;
+    d.style.cssText = "position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#f0b21a;color:#1a1206;padding:10px 18px;border-radius:999px;font-weight:700;z-index:9999;font-size:14px";
+    document.body.appendChild(d);
+    setTimeout(function () { if (d.parentNode) d.parentNode.removeChild(d); }, 1800);
+  }
+
+  function clean(raw) {
+    return String(raw || "")
+      .replace(/\r/g, "")
+      .replace(/\*\*/g, "")
+      .replace(/^#{1,6}\s*/gm, "")
+      .replace(/`/g, "")
+      .replace(/^\s*[-–—]\s*/gm, "");
+  }
+
+  function parseReply(raw) {
+    var t = clean(raw);
+    var out = { prompt: "", negative: "", alts: [], expl: "" };
+    function slice(startRe, endRes) {
+      var m = t.match(startRe);
+      if (!m) return "";
+      var rest = t.slice(m.index + m[0].length);
+      var cut = rest.length;
+      endRes.forEach(function (re) { var mm = rest.match(re); if (mm && mm.index < cut) cut = mm.index; });
+      return rest.slice(0, cut).trim();
+    }
+    out.prompt = slice(/^[ \t]*PROMPT\s*:?[ \t]*$/im, [/^[ \t]*NEGATIVE/im, /^[ \t]*ALTERNATIVES/im]);
+    if (!out.prompt) out.prompt = slice(/^[ \t]*PROMPT\s*:?/im, [/^[ \t]*NEGATIVE/im, /^[ \t]*ALTERNATIVES/im]);
+    out.negative = slice(/^[ \t]*NEGATIVE(\s+PROMPT)?\s*:?/im, [/^[ \t]*ALTERNATIVES/im, /^[ \t]*EXPLANATION/im]);
+    var altsBlock = slice(/^[ \t]*ALTERNATIVES\s*:?/im, [/^[ \t]*EXPLANATION/im]);
+    out.expl = slice(/^[ \t]*EXPLANATION\s*:?/im, []);
+    if (altsBlock) {
+      out.alts = altsBlock.split(/\n+/).map(function (l) { return l.replace(/^\s*\d+[\.\)\-]\s*/, "").trim(); }).filter(function (l) { return l.length > 3; }).slice(0, 3);
+    }
+    if (!out.prompt && !out.negative && !out.alts.length) {
+      out.prompt = t.trim();
+    }
+    return out;
+  }
+
+  function loadLib() {
+    try { var v = JSON.parse(localStorage.getItem(LS) || "[]"); return Array.isArray(v) ? v : []; } catch (e) { return []; }
+  }
+  function saveLib(list) { try { localStorage.setItem(LS, JSON.stringify(list)); } catch (e) {} }
+
+  function renderLib() {
+    var box = $h("h-lib");
+    if (!box) return;
+    var q = ($h("h-search").value || "").trim();
+    var list = loadLib();
+    if (q) list = list.filter(function (it) { return (it.title + " " + it.prompt + " " + it.negative).indexOf(q) > -1; });
+    box.innerHTML = "";
+    if (!list.length) {
+      var e = document.createElement("p");
+      e.className = "note";
+      e.style.margin = "8px 0 0";
+      e.textContent = q ? "مفيش نتيجة بالكلمة دي." : "لسه فاضي — أي برومبت تحفظه هيظهر هنا ويفضل بعد ما تقفل الصفحة.";
+      box.appendChild(e);
+      return;
+    }
+    list.slice().reverse().forEach(function (it) {
+      var row = document.createElement("div");
+      row.className = "hrow-item";
+      var head = document.createElement("div");
+      head.className = "hrow-head";
+      var b = document.createElement("b");
+      b.textContent = it.title;
+      var meta = document.createElement("span");
+      meta.className = "note";
+      meta.textContent = it.modeLabel + " · " + it.at;
+      head.appendChild(b); head.appendChild(meta);
+      var pre = document.createElement("pre");
+      pre.className = "hpre";
+      pre.textContent = it.prompt;
+      var acts = document.createElement("div");
+      acts.className = "btn-row";
+      acts.style.justifyContent = "flex-start";
+      var c1 = document.createElement("button"); c1.className = "btn small"; c1.type = "button"; c1.textContent = "انسخ"; c1.onclick = function () { copyText(it.prompt); };
+      var c2 = document.createElement("button"); c2.className = "btn small ghost"; c2.type = "button"; c2.textContent = "عدّل";
+      var c3 = document.createElement("button"); c3.className = "btn small ghost"; c3.type = "button"; c3.textContent = "احذف";
+      var ed = document.createElement("textarea");
+      ed.rows = 5; ed.style.display = "none"; ed.style.width = "100%"; ed.style.marginTop = "8px";
+      ed.value = it.prompt;
+      var sv = document.createElement("button"); sv.className = "btn small"; sv.type = "button"; sv.textContent = "احفظ التعديل"; sv.style.display = "none";
+      c2.onclick = function () {
+        var open = ed.style.display === "none";
+        ed.style.display = open ? "block" : "none";
+        sv.style.display = open ? "inline-block" : "none";
+        pre.style.display = open ? "none" : "block";
+      };
+      sv.onclick = function () {
+        var list2 = loadLib();
+        for (var i = 0; i < list2.length; i++) if (list2[i].id === it.id) list2[i].prompt = ed.value;
+        saveLib(list2); renderLib(); toast2("اتحفظ ✓");
+      };
+      c3.onclick = function () {
+        if (!confirm("تحذف البرومبت ده من المكتبة؟")) return;
+        saveLib(loadLib().filter(function (x) { return x.id !== it.id; }));
+        renderLib(); toast2("اتحذف");
+      };
+      acts.appendChild(c1); acts.appendChild(c2); acts.appendChild(c3);
+      row.appendChild(head); row.appendChild(pre); row.appendChild(ed); row.appendChild(sv); row.appendChild(acts);
+      box.appendChild(row);
+    });
+  }
+
+  function init() {
+    if (!$h("tab-helper") || $h("tab-helper").__init) return;
+    $h("tab-helper").__init = true;
+    renderModes(); renderQuick(); renderLib();
+    $h("h-build").onclick = function () {
+      $h("h-out").textContent = buildPrompt();
+      $h("h-out-card").hidden = false;
+      $h("h-out-card").scrollIntoView({ block: "start" });
+    };
+    $h("h-copy").onclick = function () { copyText($h("h-out").textContent); };
+    $h("h-copy2").onclick = function () { copyText($h("h-final").textContent); };
+    $h("h-copy3").onclick = function () { copyText($h("h-neg").textContent); };
+    $h("h-search").oninput = renderLib;
+    $h("h-extract").onclick = function () {
+      var raw = $h("h-paste").value;
+      if (!raw || raw.trim().length < 10) { toast2("الصق رد ChatGPT الأول"); return; }
+      var r = parseReply(raw);
+      $h("h-final").textContent = r.prompt || "(مالقيتش قسم PROMPT — الصق الرد كامل)";
+      $h("h-neg").textContent = r.negative || "(مفيش قسم NEGATIVE)";
+      var ol = $h("h-alts");
+      ol.innerHTML = "";
+      (r.alts.length ? r.alts : ["(مفيش بدائل في الرد)"]).forEach(function (a) {
+        var li = document.createElement("li"); li.textContent = a; ol.appendChild(li);
+      });
+      $h("h-expl").textContent = r.expl || "(مفيش شرح)";
+      $h("h-result").hidden = false;
+      state.last = r;
+    };
+    $h("h-save").onclick = function () {
+      var r = state.last;
+      if (!r) return;
+      var cfg = modeCfg();
+      var list = loadLib();
+      var d = new Date();
+      list.push({
+        id: "p" + d.getTime(),
+        title: (($h("h-product").value || "").trim() || cfg.label),
+        modeLabel: cfg.label,
+        prompt: r.prompt, negative: r.negative, alts: r.alts, expl: r.expl,
+        at: d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2)
+      });
+      saveLib(list); renderLib(); toast2("اتحفظ في المكتبة ✓");
+    };
+  }
+
+  if (document.readyState !== "loading") init(); else document.addEventListener("DOMContentLoaded", init);
+  setTimeout(init, 800);
+  setTimeout(init, 2200);
+})();
+</script>
+
 </body></html>
