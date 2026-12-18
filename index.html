@@ -4982,16 +4982,16 @@ function drawAdFrame(t) {
   for (var i = 0; i < 5; i++) if (frac >= SCENE_FR[i]) scene = i;
   var p = (frac - SCENE_FR[scene]) / (SCENE_FR[scene + 1] - SCENE_FR[scene]);
   drawScene(ctx, scene, p, t, W, H, u, vert, land, tpl, d, 1);
-  if (p > 0.88 && scene < 4) {
-    var np = (p - 0.88) / 0.12;
+  var __wipeDur = 0.15,
+    __sEnd = SCENE_FR[scene + 1] * dur;
+  if (scene < 4 && t >= __sEnd - __wipeDur) {
+    var np = clamp01((t - (__sEnd - __wipeDur)) / __wipeDur);
     var wE = np * np * (3 - 2 * np);
     var bc = adSceneBuffer(W, H);
     drawBackground(bc, W, H, t, tpl);
-    __adNoText = true;
     drawScene(bc, scene + 1, 0.02, t, W, H, u, vert, land, tpl, d, 1);
-    __adNoText = false;
     var wW = Math.max(3 * u, W * wE);
-    var soft = 110 * u;
+    var soft = 70 * u;
     bc.globalCompositeOperation = "destination-in";
     var gr = bc.createLinearGradient(W - wW - soft, 0, W - wW + soft * 0.35, 0);
     gr.addColorStop(0, "rgba(0,0,0,0)");
