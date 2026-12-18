@@ -1,5 +1,5 @@
 // اعلانات نادر — service worker (offline shell, network-first)
-const CACHE = 'nader-ads-v25';
+const CACHE = 'nader-ads-v26';
 const SHELL = ['./', './index.html', './manifest.webmanifest',
                './assets/icon-192.png', './assets/icon-512.png', './assets/favicon-32.png'];
 
