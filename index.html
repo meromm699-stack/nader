@@ -4428,6 +4428,7 @@ function wrapLines(ctx, text, maxW, maxLines) {
   return lines.length ? lines : [""];
 }
 function drawText(ctx, text, cx, cy, maxW, size, color, weight, maxLines, lineH, dir) {
+  if (__adNoText) return;
   var s = size,
     lines;
   while (s > 20) {
@@ -4838,6 +4839,7 @@ function drawProduct(ctx, cx, cy, w, h, rot, t, tpl) {
   ctx.restore();
 }
 function drawPill(ctx, text, cx, cy, fontSize, bg, fg, padX) {
+  if (__adNoText) return;
   setFont(ctx, fontSize, 700);
   var w = ctx.measureText(text).width + (padX || fontSize * 1.5),
     h = fontSize * 1.85;
@@ -4852,6 +4854,7 @@ function drawPill(ctx, text, cx, cy, fontSize, bg, fg, padX) {
   return w;
 }
 function drawNamePlate(ctx, text, cx, cy, maxW, size, u, weight) {
+  if (__adNoText) return;
   var layout = textLayout(ctx, text, maxW, size, 2, 1.25);
   setFont(ctx, layout.size, weight || 700);
   var widest = Math.max.apply(null, layout.lines.map(function (l) {
@@ -4904,6 +4907,7 @@ function drawDiscountBadge(ctx, d, cx, cy, u, tpl) {
   ctx.restore();
 }
 function drawPriceStrip(ctx, d, cx, cy, maxW, u, tpl, scale) {
+  if (__adNoText) return 0;
   if (!ad.showPrice || !d.price && !d.offer) return 0;
   var parts = [];
   if (d.price) parts.push(d.price);
@@ -4946,6 +4950,20 @@ function adData() {
     cta: $("m-cta").value
   };
 }
+var __adBuf = null,
+  __adNoText = false;
+function adSceneBuffer(W, H) {
+  if (!__adBuf) __adBuf = document.createElement("canvas");
+  if (__adBuf.width !== W || __adBuf.height !== H) {
+    __adBuf.width = W;
+    __adBuf.height = H;
+  }
+  var c = __adBuf.getContext("2d");
+  c.setTransform(1, 0, 0, 1, 0, 0);
+  c.globalAlpha = 1;
+  c.clearRect(0, 0, W, H);
+  return c;
+}
 var SCENE_FR = [0, 0.20, 0.45, 0.70, 0.85, 1];
 function drawAdFrame(t) {
   var ctx = adCtx,
@@ -4966,8 +4984,23 @@ function drawAdFrame(t) {
   drawScene(ctx, scene, p, t, W, H, u, vert, land, tpl, d, 1);
   if (p > 0.88 && scene < 4) {
     var np = (p - 0.88) / 0.12;
-    drawScene(ctx, scene + 1, 0.02, t, W, H, u, vert, land, tpl, d, np);
+    var wE = np * np * (3 - 2 * np);
+    var bc = adSceneBuffer(W, H);
+    drawBackground(bc, W, H, t, tpl);
+    __adNoText = true;
+    drawScene(bc, scene + 1, 0.02, t, W, H, u, vert, land, tpl, d, 1);
+    __adNoText = false;
+    var wW = Math.max(3 * u, W * wE);
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(W - wW, 0, wW, H);
+    ctx.clip();
+    ctx.drawImage(__adBuf, 0, 0);
+    ctx.restore();
+    ctx.fillStyle = adAccent();
+    ctx.fillRect(W - wW - 2 * u, 0, 4 * u, H);
   }
+  drawDiscountBadge(ctx, d, land ? W * 0.085 : W * 0.15, H * (vert ? 0.865 : 0.80), u, tpl);
   var dotY = H * (vert ? 0.132 : 0.94);
   for (var k = 0; k < 5; k++) {
     ctx.globalAlpha = k === scene ? 1 : 0.35;
@@ -5012,7 +5045,6 @@ function drawScene(ctx, scene, p, t, W, H, u, vert, land, tpl, d, alpha) {
     ctx.translate(-px, -py);
     drawProduct(ctx, px, py, prodW, prodH, Math.sin(t * 0.8) * 0.012, t, tpl);
     ctx.restore();
-    drawDiscountBadge(ctx, d, land ? W * 0.085 : W * 0.155, H * (vert ? 0.43 : 0.40), u, tpl);
   } else if (scene === 1) {
     var cam = lerp(0.94, 1.045, easeOut(p));
     var px2 = land ? W * 0.30 : cx,
@@ -5041,7 +5073,6 @@ function drawScene(ctx, scene, p, t, W, H, u, vert, land, tpl, d, alpha) {
     drawNamePlate(ctx, d.product, nx, ny, land ? W * 0.50 : W * 0.86, nameSize, u, 700);
     if (d.features[0]) drawText(ctx, d.features[0], nx, ny + nameLayout.height / 2 + 62 * u, land ? W * 0.46 : W * 0.78, 46 * u, tpl.dark ? tpl.muted : "#4a2436", 600, 1, 1.3);
     ctx.restore();
-    drawDiscountBadge(ctx, d, badgeX, badgeY + 170 * u, u, tpl);
   } else if (scene === 2) {
     drawText(ctx, "ليه هتحبه؟", land ? W * 0.66 : cx, H * (vert ? 0.165 : 0.14), land ? W * 0.52 : W * 0.80, 74 * u, tpl.ink, 700, 1, 1.25);
     var sx = land ? W * 0.20 : cx,
@@ -5093,7 +5124,6 @@ function drawScene(ctx, scene, p, t, W, H, u, vert, land, tpl, d, alpha) {
     ctx.translate(-px3, -py3);
     drawProduct(ctx, px3, py3, prodW * 1.02, prodH * 1.02, Math.sin(t * 0.75) * 0.012, t, tpl);
     ctx.restore();
-    drawDiscountBadge(ctx, d, land ? W * 0.085 : W * 0.155, H * (vert ? 0.285 : 0.27), u, tpl);
     if (ad.showPrice && (d.price || d.offer)) {
       drawPriceStrip(ctx, d, land ? W * 0.70 : cx, H * (land ? 0.48 : vert ? 0.705 : 0.76), land ? W * 0.52 : W * 0.88, u, tpl, 62);
       if (d.offer && d.price) drawText(ctx, "العرض ساري " + d.offer, land ? W * 0.70 : cx, H * (land ? 0.60 : vert ? 0.765 : 0.835), W * 0.80, 42 * u, tpl.ink, 700, 1, 1.3);
@@ -5118,7 +5148,6 @@ function drawScene(ctx, scene, p, t, W, H, u, vert, land, tpl, d, alpha) {
     drawNamePlate(ctx, d.brand, bx, brandY, land ? W * 0.50 : W * 0.86, 96 * u, u, 700);
     drawNamePlate(ctx, d.product, bx, brandY + brandLayout.height / 2 + 58 * u, land ? W * 0.46 : W * 0.80, 46 * u, u, 600);
     ctx.restore();
-    drawDiscountBadge(ctx, d, land ? W * 0.085 : W * 0.155, H * (vert ? 0.30 : 0.28), u, tpl);
     var priceY = land ? H * 0.62 : H * (vert ? 0.665 : 0.72);
     var stripH = drawPriceStrip(ctx, d, bx, priceY, land ? W * 0.52 : W * 0.88, u, tpl, 54);
     var ctaY = stripH ? priceY + stripH / 2 + 72 * u : land ? H * 0.68 : H * 0.70;
