@@ -386,6 +386,20 @@ table.rtable .price-in{min-width:120px}
   .safezone{max-width:100%;overflow:hidden}
   h1,h2,h3,h4,.sec,.sec-sub,.lbl,.tag{overflow-wrap:break-word}
 }
+
+/* ==== المعاينة جنب اختيار الستايل: sticky على الديسكتوب، مثبتة فوق على الموبايل ==== */
+@media (min-width:901px){
+  .tpl-grid{grid-template-columns:1fr;max-width:560px}
+  .maker-grid .preview-card{position:sticky;top:78px;align-self:start}
+}
+@media (max-width:900px){
+  .tabs{position:static}
+  .maker-grid .preview-card{position:sticky;top:0;z-index:35;order:-1;padding:8px 10px 10px;border-radius:0 0 16px 16px;background:var(--panel);box-shadow:0 10px 28px rgba(0,0,0,.5)}
+  .maker-grid .preview-card canvas{max-height:29vh;width:auto;max-width:100%;display:block;margin:0 auto}
+  .maker-grid .preview-card>p.note{display:none}
+  .maker-grid .preview-card .lbl{font-size:12px;margin:0 0 4px}
+  .maker-grid .preview-controls{margin-top:8px}
+}
 </style>
   <style data-hatch-cvm-bundle="" nonce=""></style>
 </head>
