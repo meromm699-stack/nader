@@ -686,8 +686,8 @@ table.rtable .price-in{min-width:120px}
 
 <!-- ============ PROMPT LIBRARY ============ -->
 <section class="tab" id="tab-prompts">
-  <h2 class="sec">مكتبة برومبتات احترافية — هيجزفيلد وأدوات فيديو AI</h2>
-  <p class="sec-sub">كل برومبت مبني بتركيبة ثابتة مجرّبة: قفل على شكل المنتج واللوجو، الحركة، الكاميرا والعدسة، الإضاءة، البيئة، الستايل، المدة والمقاس — ومعاه Negative Prompt قوي. اختر نوع المنتج ونوع اللقطة، وانسخ على طول.</p>
+  <h2 class="sec">برومبتات فيديو AI — انسخيها في هيجزفيلد</h2>
+  <p class="sec-sub">اختاري نوع المنتج ونوع اللقطة، والأداة بتطلعلك نص إنجليزي جاهز تنسخيه في هيجزفيلد أو أي أداة فيديو. النص الإنجليزي هو اللي بيتنسخ — مش لازم تقراه، ومقفول تحت لو حبيتي تبصي عليه. وكل جزء في التركيبة مكتوب تحت بالعربي بيقول وظيفته إيه.</p>
   <div class="card">
     <div class="grid3">
       <label class="f"><b>نوع المنتج</b>
@@ -725,13 +725,13 @@ table.rtable .price-in{min-width:120px}
           <option value="16:9">16:9 عرضي</option>
         </select></label>
       <label class="f"><b>وصف منتجك بالإنجليزي (اختياري)</b>
-        <input id="pr-custom" placeholder="e.g. black oud perfume bottle with gold cap" dir="ltr" style="text-align:left"></label>
+        <input id="pr-custom" placeholder="اكتب وصف المنتج — مثال: برفان عود أسود بغطا دهبي" dir="ltr" style="text-align:left"></label>
     </div>
-    <p class="note">لو كتبت وصف منتجك بالإنجليزي هيتحط في البرومبت بدل الوصف الجاهز. اكتبه إنجليزي بس — البرومبتات بتشتغل أحسن بالإنجليزي، وأي عربي هيتشال تلقائيًا عشان ما يبوّظش النتيجة.</p>
-    <div class="lbl">البرومبت الجاهز (انسخه في هيجزفيلد)</div>
-    <div class="copyline"><p class="en" id="pr-output">Use the uploaded product photo as the exact reference for the product. Product lock: keep the exact same luxury glass perfume bottle with a gold cap and an elegant label in every frame, identical shape, colors, materials, logo and label completely unchanged, no morphing, no redesign. Action: the product is revealed dramatically as light sweeps across it. Camera: one single camera movement only: a fast Crash Zoom In that starts on a medium shot of the product and lands on a tight close-up within the first second, then holds perfectly still, no pan, no orbit, no dolly travel. Lens: Clean Sharp lens character, 85mm focal length, f/4 aperture, product tack-sharp, background softly blurred. Lighting: warm golden side light with a strong rim light tracing the glass edges, deep soft shadows, lighting direction and intensity stay identical for the whole shot. Environment: dark reflective stone surface with soft golden mist in the background. Style: luxury cinematic product commercial, dark premium mood, photorealistic, ultra detailed, smooth motion, single continuous shot with no cuts. Duration 5 seconds, aspect ratio 9:16, vertical-safe composition with the product in the center and clean space around it.</p>
-      <button class="btn small" id="pr-copy">انسخ البرومبت</button></div>
-    <div class="lbl">Negative Prompt (اللي ما يظهرش أبدًا)</div>
+    <p class="note">لو كتبتِ وصف منتجك هيتحط في البرومبت بدل الوصف الجاهز. الإنجليزي بيشتغل أحسن في الأدوات دي، فلو كتبتِه عربي هيتشال تلقائيًا عشان ما يبوّظش النتيجة.</p>
+    <div class="lbl">النص الإنجليزي اللي هتنسخه</div>
+    <div class="btn-row"><button class="btn small" id="pr-copy">انسخ البرومبت</button></div>
+    <details><summary>شوف النص الإنجليزي (اختياري)</summary><p class="en" id="pr-output">Use the uploaded product photo as the exact reference for the product. Product lock: keep the exact same luxury glass perfume bottle with a gold cap and an elegant label in every frame, identical shape, colors, materials, logo and label completely unchanged, no morphing, no redesign. Action: the product is revealed dramatically as light sweeps across it. Camera: one single camera movement only: a fast Crash Zoom In that starts on a medium shot of the product and lands on a tight close-up within the first second, then holds perfectly still, no pan, no orbit, no dolly travel. Lens: Clean Sharp lens character, 85mm focal length, f/4 aperture, product tack-sharp, background softly blurred. Lighting: warm golden side light with a strong rim light tracing the glass edges, deep soft shadows, lighting direction and intensity stay identical for the whole shot. Environment: dark reflective stone surface with soft golden mist in the background. Style: luxury cinematic product commercial, dark premium mood, photorealistic, ultra detailed, smooth motion, single continuous shot with no cuts. Duration 5 seconds, aspect ratio 9:16, vertical-safe composition with the product in the center and clean space around it.</p></details>
+    <div class="lbl">قايمة الممنوعات — اللي ما يظهرش أبدًا (نص إنجليزي)</div>
     <div class="copyline"><p class="en" id="pr-negative">deformed or morphing product, changed logo or label, distorted unreadable text, extra objects, extra fingers or warped hands, flickering, jittery camera shake, sudden cuts, watermark, blurry, low quality, noisy, cartoon or CGI look</p>
       <button class="btn small ghost" id="pr-copy-neg">انسخ</button></div>
     <div class="btn-row">
@@ -3988,7 +3988,7 @@ function renderAd() {
     h += '</ul>';
     h += '<div class="lbl">برومبت Higgsfield (إنجليزي جاهز)</div>';
     h += '<div class="copyline"><p class="en">' + esc(s.prompt) + '</p>' + '<button class="btn small ghost" data-copy-text="' + esc(s.prompt) + '">انسخ</button></div>';
-    h += '<div class="lbl">Negative Prompt (اللي ما يظهرش)</div>';
+    h += '<div class="lbl">قايمة الممنوعات (نص إنجليزي)</div>';
     h += '<div class="copyline"><p class="en">' + esc(s.negative) + '</p>' + '<button class="btn small ghost" data-copy-text="' + esc(s.negative) + '">انسخ</button></div>';
     h += '<div class="lbl">بديل من غير موديل 3D</div><p class="note" style="margin:0">' + esc(s.alt) + '</p>';
     h += '</article>';
@@ -5167,15 +5167,16 @@ function drawScene(ctx, scene, p, t, W, H, u, vert, land, tpl, d, alpha) {
   }
   ctx.restore();
 }
+function arDigits(x) { return String(x == null ? '' : x).replace(/[0-9]/g, function (c) { return "٠١٢٣٤٥٦٧٨٩"[+c]; }).replace(/\./g, '٫'); }
 function adSyncUI() {
   var dur = adDuration();
   $("m-scrub").value = Math.round(ad.elapsed / dur * 1000);
-  $("m-time").textContent = ad.elapsed.toFixed(1) + " / " + dur + "s";
+  $("m-time").textContent = arDigits(ad.elapsed.toFixed(1)) + " / " + arDigits(dur) + "ث";
   $("m-play").textContent = ad.playing ? "⏸ وقّف" : "▶ شغّل";
   if (ad.exporting) {
     var pct = Math.round(clamp01(ad.elapsed / dur) * 100);
     __tunnel.setStyle($("m-export-bar"), "width", pct + "%");
-    $("m-export-status").textContent = "بنصدّر الفيديو… " + pct + "٪ — سيب الصفحة مفتوحة.";
+    $("m-export-status").textContent = "بنصدّر الفيديو… " + arDigits(pct) + "٪ — سيب الصفحة مفتوحة.";
   }
 }
 function adTick(stamp) {
@@ -5237,7 +5238,7 @@ function updateFormatNote() {
   var actualTxt = (Math.round(actual * 10) / 10).toString().replace(/\.0$/, "");
   var fmt = ad.mime.indexOf("video/mp4") === 0 ? "MP4" : "WebM";
   var audioText = ad.audioFile ? withAudio ? " والصوت المرفوع هيتركب على الفيديو." : " ⚠ المتصفح ده مش بيدعم تركيب الصوت هنا، فالتصدير هيكون صامت رغم رفع الصوت." : " من غير ملف صوت، النتيجة هتكون صامتة.";
-  note.textContent = "التصدير هيكون " + fmt + " بمقاس \u2066" + adCanvas.width + "×" + adCanvas.height + "\u2069" + " والمدة النهائية للفيديو حوالي " + actualTxt + " ثانية" + (adSpeed() !== 1 ? " (مدة الإعلان " + adDuration() + " ثانية ÷ سرعة " + adSpeed() + " — السرعة الأعلى بتقصّر الفيديو، والأهدى بتطوّله)." : ".") + audioText + (fmt === "WebM" ? " لو منصة رفضت WebM، حوّله MP4 بأي محوّل مجاني أو جرّب متصفحًا يدعم MP4." : "");
+  note.textContent = "التصدير هيكون " + fmt + " بمقاس \u2066" + adCanvas.width + "×" + adCanvas.height + "\u2069" + " والمدة النهائية للفيديو حوالي " + arDigits(actualTxt) + " ثانية" + (adSpeed() !== 1 ? " (مدة الإعلان " + arDigits(adDuration()) + " ثانية ÷ سرعة " + arDigits(adSpeed()) + " — السرعة الأعلى بتقصّر الفيديو، والأهدى بتطوّله)." : ".") + audioText + (fmt === "WebM" ? " لو منصة رفضت WebM، حوّله MP4 بأي محوّل مجاني أو جرّب متصفحًا يدعم MP4." : "");
 }
 function prepareAudioTrack() {
   if (!ad.audioFile || !audioExportSupported()) return null;
@@ -5392,7 +5393,7 @@ function showExportResult() {
   var sizeMb = (blob.size / 1048576).toFixed(1);
   var soundText = ad.audioIncluded ? "بالصوت المرفوع ✓" : ad.audioFile ? "⚠ صامت رغم رفع الصوت — المتصفح ما دعمش تركيبه" : "صامت — ما اترفعش ملف صوت";
   $("m-export-status").textContent = "خلص ✓ الفيديو جاهز تحت — شوفه واسمعه ونزّله وانشره.";
-  __tunnel.setInnerHTML($("m-result"), '<video controls playsinline src="' + ad.resultUrl + '"></video>' + '<div class="btn-row" style="justify-content:center">' + '<a class="btn" style="text-decoration:none;display:inline-flex;align-items:center;min-height:46px" ' + 'href="' + ad.resultUrl + '" download="my-ad.' + ext + '">نزّل الفيديو (' + ext.toUpperCase() + ')</a></div>' + '<p class="note" style="text-align:center">الصيغة: ' + ext.toUpperCase() + ' · المقاس: \u2066' + adCanvas.width + '×' + adCanvas.height + '\u2069' + ' · المدة: حوالي ' + (adDuration() / adSpeed()).toFixed(0) + ' ثانية · الحجم: ' + sizeMb + ' ميجا · الصوت: ' + soundText + '</p>', "innerHTML");
+  __tunnel.setInnerHTML($("m-result"), '<video controls playsinline src="' + ad.resultUrl + '"></video>' + '<div class="btn-row" style="justify-content:center">' + '<a class="btn" style="text-decoration:none;display:inline-flex;align-items:center;min-height:46px" ' + 'href="' + ad.resultUrl + '" download="my-ad.' + ext + '">نزّل الفيديو (' + ext.toUpperCase() + ')</a></div>' + '<p class="note" style="text-align:center">الصيغة: ' + ext.toUpperCase() + ' · المقاس: \u2066' + adCanvas.width + '×' + adCanvas.height + '\u2069' + ' · المدة: حوالي ' + arDigits((adDuration() / adSpeed()).toFixed(0)) + ' ثانية · الحجم: ' + arDigits(sizeMb) + ' ميجا · الصوت: ' + soundText + '</p>', "innerHTML");
   toast("الفيديو جاهز 🎬");
   ad.elapsed = 0;
   drawAdFrame(0.6);
@@ -5759,7 +5760,7 @@ var PROMPT_CRITERIA = [{
   fix: "Duration 5 seconds, aspect ratio 9:16, product centered with clean space around it"
 }, {
   key: "neg",
-  ar: "Negative Prompt ضد التشوه",
+  ar: "قايمة الممنوعات ضد التشوه",
   w: 10,
   re: /(negative prompt|negative:|avoid:)/i,
   fix: ""
@@ -5900,7 +5901,7 @@ function renderPrompt() {
   $("pr-negative").textContent = r.negative;
   return r;
 }
-var PROMPT_PARTS = [["قفل المنتج", "أهم جملة: بتجبر النموذج يحافظ على شكل المنتج واللوجو والليبل زي ما هم من غير تشويه أو إعادة تصميم."], ["الحركة", "إيه اللي بيحصل في اللقطة (رشة عطر، بخار، قطرة سيرم) — حركة واحدة واضحة، مش حركات كتير تتلخبط."], ["الكاميرا", "حركة كاميرا واحدة بس وبالاسم الحقيقي (Dolly In / 360 Orbit / Truck Left / Locked-off / Crash Zoom) مع سرعة وبداية ونهاية، عشان النموذج ما يخمّنش."], ["العدسة", "Clean Sharp هي عدسة المنتجات والإعلانات في هيجزفيلد، مع 85mm وفتحة f/4 لعزل ناعم للخلفية."], ["الإضاءة", "اتجاه النور وشدته مكتوبين وثابتين طول اللقطة، عشان الإضاءة ما تتغيرش في النص."], ["البيئة", "المكان والسطح اللي المنتج عليه — بيحدد إحساس الفخامة أو النضافة أو الشهية."], ["الستايل", "كلمات الستايل ثابتة في كل لقطات الإعلان الواحد، فاللقطات تبان من فيلم واحد مش متجمعة."], ["المدة والمقاس", "٥ أو ١٠ ثواني ومقاس الريلز \u20669:16\u2069، والمنتج في النص بعيد عن أزرار المنصة."], ["Negative", "قائمة الممنوعات: تشوه المنتج، تغيير اللوجو، نص مشوه، إيدين زيادة، اهتزاز، جودة ضعيفة."], ["ثبات اللقطات", "عدسة وإضاءة وستايل ثابتين في كل لقطات نفس المنتج هنا تلقائيًا — غيّر الحركة بس بين لقطة والتانية."]];
+var PROMPT_PARTS = [["قفل المنتج", "أهم جملة في البرومبت: بتجبر أداة الفيديو تحافظ على شكل المنتج واللوجو والليبل زي ما هم، من غير تشويه ولا إعادة تصميم."], ["الحركة", "إيه اللي بيحصل في اللقطة: رشة عطر، بخار، قطرة سيرم. حركة واحدة واضحة، مش كذا حركة في نفس الوقت."], ["الكاميرا", "حركة كاميرا واحدة بس: اقتراب سريع، دوران حوالين المنتج، مسح أفقي، أو كاميرا ثابتة — ببداية ونهاية واضحة عشان الأداة ما تخمّنش."], ["العدسة", "عدسة حادة مخصوصة لإعلانات المنتجات: المنتج في التركيز، والخلفية ناعمة ومشتتة."], ["الإضاءة", "اتجاه النور وشدته مكتوبين وثابتين طول اللقطة، عشان الإضاءة ما تتغيرش في نص الفيديو."], ["البيئة", "المكان والسطح اللي المنتج عليه — بيحدد إحساس الفخامة أو النضافة أو الشهية."], ["الستايل", "كلمات الستايل ثابتة في كل لقطات الإعلان، فاللقطات تبان من فيلم واحد مش متجمعة."], ["المدة والمقاس", "٥ أو ١٠ ثواني، ومقاس الريلز الطولي، والمنتج في النص بعيد عن أزرار المنصة."], ["الممنوعات", "قايمة اللي ما يظهرش: تشوه المنتج، تغيير اللوجو، نص مشوه، إيدين زيادة، اهتزاز، جودة ضعيفة."], ["ثبات اللقطات", "العدسة والإضاءة والستايل ثابتين في كل لقطات نفس المنتج تلقائيًا — غيّر الحركة بس بين لقطة والتانية."]];
 function initPrompts() {
   __tunnel.setInnerHTML($("pr-parts"), PROMPT_PARTS.map(function (p) {
     return '<div class="part-row"><b>' + esc(p[0]) + '</b><span>' + esc(p[1]) + '</span></div>';
