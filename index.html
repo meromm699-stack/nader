@@ -607,11 +607,12 @@ table.rtable .price-in{min-width:120px}
         <h3>٤ — المقاس والمدة والتصدير</h3>
         <div class="grid2">
           <label class="f"><b>مقاس الفيديو</b>
-            <select id="m-size">
-              <option value="1080x1920" selected="">طولي — ريلز / تيك توك (عرض ١٠٨٠ × طول ١٩٢٠)</option>
-              <option value="1080x1080">مربع — بوست (عرض ١٠٨٠ × طول ١٠٨٠)</option>
-              <option value="1920x1080">عرضي — يوتيوب (عرض ١٩٢٠ × طول ١٠٨٠)</option>
-            </select></label>
+            <select id="m-size" aria-describedby="m-size-note">
+              <option value="1080x1920" selected="">طولي — ريلز / تيك توك</option>
+              <option value="1080x1080">مربع — بوست</option>
+              <option value="1920x1080">عرضي — يوتيوب</option>
+            </select>
+            <span class="note" id="m-size-note" style="display:block;margin-top:6px">المقاس: عرض ١٠٨٠ × طول ١٩٢٠</span></label>
           <label class="f"><b>مدة الإعلان</b>
             <select id="m-duration">
               <option value="10">١٠ ثواني</option>
@@ -980,11 +981,12 @@ table.rtable .price-in{min-width:120px}
           <option value="15">١٥ ثانية</option>
         </select></label>
       <label class="f"><b>مقاس الفيديو</b>
-        <select id="s-size">
-          <option value="1080x1920" selected="">طولي — ريلز / تيك توك (عرض ١٠٨٠ × طول ١٩٢٠)</option>
-          <option value="1920x1080">عرضي — يوتيوب (عرض ١٩٢٠ × طول ١٠٨٠)</option>
-          <option value="1080x1080">مربع — بوست (عرض ١٠٨٠ × طول ١٠٨٠)</option>
-        </select></label>
+        <select id="s-size" aria-describedby="s-size-note">
+          <option value="1080x1920" selected="">طولي — ريلز / تيك توك</option>
+          <option value="1920x1080">عرضي — يوتيوب</option>
+          <option value="1080x1080">مربع — بوست</option>
+        </select>
+        <span class="note" id="s-size-note" style="display:block;margin-top:6px">المقاس: عرض ١٠٨٠ × طول ١٩٢٠</span></label>
     </div>
     <div class="btn-row">
       <button class="btn" id="s-copy">انسخ السكربت</button>
@@ -1906,7 +1908,7 @@ build()
     </div>
   </div>
 </section>
-<div class="build-stamp" id="app-version" style="margin:26px 0 8px;color:var(--muted);font-size:13px;text-align:center">الإصدار ١٩ · بناء ٢٠٢٦-١٢-١٨</div>
+<div class="build-stamp" id="app-version" style="margin:26px 0 8px;color:var(--muted);font-size:13px;text-align:center">الإصدار ٢٠ · بناء ٢٠٢٦-١٢-١٨</div>
 <div id="update-banner" role="status" aria-live="polite">
   <span>وصل تحديث جديد ✨ بياناتك المحفوظة على الجهاز هتفضل زي ما هي.</span>
   <button type="button" class="btn small" id="update-now">حدّث دلوقتي</button>
@@ -4178,6 +4180,7 @@ function renderScript() {
 document.querySelectorAll('input[name="scene"]').forEach(function (r) {
   r.addEventListener("change", renderScript);
 });
+syncSizeNotes();
 ["s-bg", "s-duration", "s-size"].forEach(function (id) {
   $(id).addEventListener("input", renderScript);
   $(id).addEventListener("change", renderScript);
@@ -5132,7 +5135,8 @@ function drawAdFrame(t) {
   }
   ctx.save();
   ctx.setTransform(1, 0, 0, 1, 0, 0);
-  drawDiscountBadge(ctx, d, land ? W * 0.085 : W * 0.15, H * (vert ? 0.865 : 0.80), u, tpl);
+  var __sq = !vert && !land;
+  drawDiscountBadge(ctx, d, land ? W * 0.085 : __sq ? W * 0.13 : W * 0.155, H * (vert ? 0.905 : __sq ? 0.93 : 0.80), u * (__sq ? 0.78 : 1), tpl);
   ctx.restore();
   var dotY = H * (vert ? 0.132 : 0.94);
   for (var k = 0; k < 5; k++) {
@@ -5154,6 +5158,8 @@ function drawScene(ctx, scene, p, t, W, H, u, vert, land, tpl, d, alpha) {
     prodH = (land ? 600 : 740) * u;
   var badgeX = land ? W * 0.085 : W * 0.155,
     badgeY = H * (vert ? 0.205 : 0.20);
+  var sq = !vert && !land;
+  var sqK = sq ? 0.74 : 1;
   if (scene === 0) {
     var zoom = lerp(0.88, 1.015, easeOut(p));
     var px = land ? W * 0.27 : cx,
@@ -5190,7 +5196,7 @@ function drawScene(ctx, scene, p, t, W, H, u, vert, land, tpl, d, alpha) {
   } else if (scene === 1) {
     var cam = lerp(0.94, 1.045, easeOut(p));
     var px2 = land ? W * 0.30 : cx,
-      py2 = land ? H * 0.52 : H * (vert ? 0.50 : 0.52);
+      py2 = land ? H * 0.52 : H * (vert ? 0.50 : 0.54);
     ctx.save();
     ctx.strokeStyle = hexA(acc, 0.45);
     ctx.lineWidth = 4 * u;
@@ -5204,7 +5210,7 @@ function drawScene(ctx, scene, p, t, W, H, u, vert, land, tpl, d, alpha) {
     ctx.translate(px2, py2);
     ctx.scale(cam, cam);
     ctx.translate(-px2, -py2);
-    drawProduct(ctx, px2, py2, prodW * 1.04, prodH * 1.04, Math.sin(t * 0.65) * 0.014, t, tpl);
+    drawProduct(ctx, px2, py2, prodW * 1.04 * sqK, prodH * 1.04 * sqK, Math.sin(t * 0.65) * 0.014, t, tpl);
     ctx.restore();
     var nx = land ? W * 0.71 : cx;
     var nameSize = (vert ? 88 : 72) * u;
@@ -5216,20 +5222,21 @@ function drawScene(ctx, scene, p, t, W, H, u, vert, land, tpl, d, alpha) {
     if (d.features[0]) drawText(ctx, d.features[0], nx, ny + nameLayout.height / 2 + 62 * u, land ? W * 0.46 : W * 0.78, 46 * u, tpl.dark ? tpl.muted : "#4a2436", 600, 1, 1.3);
     ctx.restore();
   } else if (scene === 2) {
-    drawText(ctx, "ليه هتحبه؟", land ? W * 0.66 : cx, H * (vert ? 0.165 : 0.14), land ? W * 0.52 : W * 0.80, 74 * u, tpl.ink, 700, 1, 1.25);
+    drawText(ctx, "ليه هتحبه؟", land ? W * 0.66 : cx, H * (vert ? 0.165 : sq ? 0.09 : 0.14), land ? W * 0.52 : W * 0.80, 74 * u, tpl.ink, 700, 1, 1.25);
     var sx = land ? W * 0.20 : cx,
-      sy = land ? H * 0.55 : H * (vert ? 0.345 : 0.37);
-    drawProduct(ctx, sx, sy, (land ? 350 : 420) * u, (land ? 455 : 520) * u, Math.sin(t * 0.7) * 0.012, t, tpl);
+      sy = land ? H * 0.55 : H * (vert ? 0.34 : 0.305);
+    drawProduct(ctx, sx, sy, (land ? 350 : 420) * u * (sq ? 0.60 : sqK), (land ? 455 : 520) * u * (sq ? 0.60 : sqK), Math.sin(t * 0.7) * 0.012, t, tpl);
     var feats = d.features.length ? d.features : ["جودة تستاهلها"];
     var cardW = land ? W * 0.56 : W * 0.86,
-      cardH = (land ? 116 : 126) * u;
-    var startY = land ? H * 0.34 : H * (vert ? 0.545 : 0.58);
+      cardH = (land ? 116 : vert ? 150 : 112) * u;
+    var startY = land ? H * 0.34 : H * (vert ? 0.585 : 0.545);
+    var cardGap = (land ? 24 : vert ? 32 : 18) * u;
     var cardX = land ? W * 0.66 : cx;
     feats.slice(0, 3).forEach(function (f, i) {
       var fpRaw = (p - (0.05 + i * 0.25)) / 0.20;
       if (fpRaw <= 0) return;
       var fp = easeOut(fpRaw);
-      var y = startY + i * (cardH + 24 * u);
+      var y = startY + i * (cardH + cardGap);
       ctx.save();
       ctx.globalAlpha = alpha;
       ctx.translate((1 - fp) * W * 0.05, 0);
@@ -5259,41 +5266,50 @@ function drawScene(ctx, scene, p, t, W, H, u, vert, land, tpl, d, alpha) {
   } else if (scene === 3) {
     drawNamePlate(ctx, d.product, land ? W * 0.70 : cx, H * (vert ? 0.165 : 0.10), land ? W * 0.50 : W * 0.84, (vert ? 62 : 56) * u, u, 700);
     var px3 = land ? W * 0.34 : cx,
-      py3 = land ? H * 0.52 : H * (vert ? 0.455 : 0.48);
+      py3 = land ? H * 0.52 : H * (vert ? 0.455 : 0.38);
     var burst = lerp(0.92, 1.02, easeOut(p / 0.35));
     ctx.save();
     ctx.translate(px3, py3);
     ctx.scale(burst, burst);
     ctx.translate(-px3, -py3);
-    drawProduct(ctx, px3, py3, prodW * 1.02, prodH * 1.02, Math.sin(t * 0.75) * 0.012, t, tpl);
+    drawProduct(ctx, px3, py3, prodW * 1.02 * sqK, prodH * 1.02 * sqK, Math.sin(t * 0.75) * 0.012, t, tpl);
     ctx.restore();
     if (ad.showPrice && (d.price || d.offer)) {
-      drawPriceStrip(ctx, d, land ? W * 0.70 : cx, H * (land ? 0.48 : vert ? 0.705 : 0.76), land ? W * 0.52 : W * 0.88, u, tpl, 62);
-      if (d.offer && d.price) drawText(ctx, "العرض ساري " + d.offer, land ? W * 0.70 : cx, H * (land ? 0.60 : vert ? 0.765 : 0.835), W * 0.80, 42 * u, tpl.ink, 700, 1, 1.3);
+      drawPriceStrip(ctx, d, land ? W * 0.70 : cx, H * (land ? 0.48 : vert ? 0.705 : 0.70), land ? W * 0.52 : W * 0.88, u, tpl, 62);
+      if (d.offer && d.price) drawText(ctx, "العرض ساري " + d.offer, land ? W * 0.70 : cx, H * (land ? 0.60 : vert ? 0.765 : 0.78), W * 0.80, 42 * u, tpl.ink, 700, 1, 1.3);
     } else {
-      drawText(ctx, d.features[0] || d.hook, land ? W * 0.70 : cx, H * (land ? 0.50 : 0.71), land ? W * 0.50 : W * 0.84, 64 * u, tpl.ink, 700, 2, 1.3);
+      drawText(ctx, d.features[0] || d.hook, land ? W * 0.70 : cx, H * (land ? 0.50 : vert ? 0.71 : 0.72), land ? W * 0.50 : W * 0.84, 64 * u, tpl.ink, 700, 2, 1.3);
     }
   } else {
     var px5 = land ? W * 0.28 : cx,
-      py5 = land ? H * 0.52 : H * (vert ? 0.425 : 0.45);
+      py5 = land ? H * 0.52 : H * (vert ? 0.43 : 0.50);
+    var sqK2 = land ? 1 : sq ? 0.60 : 1.14;
     var pop = lerp(0.94, 1.015, easeOut(p));
     ctx.save();
     ctx.translate(px5, py5);
     ctx.scale(pop, pop);
     ctx.translate(-px5, -py5);
-    drawProduct(ctx, px5, py5, (land ? 470 : 560) * u, (land ? 600 : 690) * u, Math.sin(t * 0.7) * 0.012, t, tpl);
+    drawProduct(ctx, px5, py5, (land ? 470 : 560) * u * sqK2, (land ? 600 : 690) * u * sqK2, Math.sin(t * 0.7) * 0.012, t, tpl);
     ctx.restore();
     var bx = land ? W * 0.70 : cx;
-    var brandLayout = textLayout(ctx, d.brand, land ? W * 0.50 : W * 0.86, 96 * u, 2, 1.2);
-    var brandY = H * (vert ? 0.15 : 0.13) + brandLayout.height / 2;
+    var brandSize = (land ? 96 : sq ? 76 : 96) * u;
+    var subSize = (land ? 46 : sq ? 40 : 46) * u;
+    var brandMaxW = land ? W * 0.50 : W * 0.86;
+    var brandLayout = textLayout(ctx, d.brand, brandMaxW, brandSize, 2, 1.25);
+    var brandY = H * (vert ? 0.115 : sq ? 0.075 : 0.13) + brandLayout.height / 2;
+    var brandTopMin = H * 0.03 + brandLayout.height / 2 + 20 * u;
+    if (brandY < brandTopMin) brandY = brandTopMin;
     ctx.save();
     ctx.translate(0, (1 - inE) * 28 * u);
-    drawNamePlate(ctx, d.brand, bx, brandY, land ? W * 0.50 : W * 0.86, 96 * u, u, 700);
-    drawNamePlate(ctx, d.product, bx, brandY + brandLayout.height / 2 + 58 * u, land ? W * 0.46 : W * 0.80, 46 * u, u, 600);
+    var brandPh = drawNamePlate(ctx, d.brand, bx, brandY, brandMaxW, brandSize, u, 700);
+    var subMaxW = land ? W * 0.46 : W * 0.80;
+    var subLayout = textLayout(ctx, d.product, subMaxW, subSize, 2, 1.25);
+    var subPh = subLayout.height + 34 * u;
+    drawNamePlate(ctx, d.product, bx, brandY + brandPh / 2 + 20 * u + subPh / 2, subMaxW, subSize, u, 600);
     ctx.restore();
-    var priceY = land ? H * 0.62 : H * (vert ? 0.665 : 0.72);
+    var priceY = land ? H * 0.62 : H * (vert ? 0.70 : sq ? 0.755 : 0.72);
     var stripH = drawPriceStrip(ctx, d, bx, priceY, land ? W * 0.52 : W * 0.88, u, tpl, 54);
-    var ctaY = stripH ? priceY + stripH / 2 + 72 * u : land ? H * 0.68 : H * 0.70;
+    var ctaY = stripH ? priceY + stripH / 2 + (sq ? 60 : 72) * u : land ? H * 0.68 : H * 0.70;
     var pulse = 1 + 0.025 * Math.sin(t * 3.2);
     ctx.save();
     ctx.translate(bx, ctaY);
@@ -5362,7 +5378,14 @@ function detectMime(withAudio) {
 function audioExportSupported() {
   return !!(window.AudioContext || window.webkitAudioContext) && detectMime(true);
 }
+function syncSizeNotes() {
+  var map = { "1080x1920": "المقاس: عرض ١٠٨٠ × طول ١٩٢٠", "1080x1080": "المقاس: عرض ١٠٨٠ × طول ١٠٨٠", "1920x1080": "المقاس: عرض ١٩٢٠ × طول ١٠٨٠" };
+  var a = $("m-size-note"), b = $("s-size-note");
+  if (a && $("m-size")) a.textContent = map[$("m-size").value] || "";
+  if (b && $("s-size")) b.textContent = map[$("s-size").value] || "";
+}
 function updateFormatNote() {
+  syncSizeNotes();
   var withAudio = !!ad.audioFile && audioExportSupported();
   ad.mime = detectMime(withAudio) || detectMime(false);
   var note = $("m-format-note");
