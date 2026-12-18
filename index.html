@@ -4991,14 +4991,16 @@ function drawAdFrame(t) {
     drawScene(bc, scene + 1, 0.02, t, W, H, u, vert, land, tpl, d, 1);
     __adNoText = false;
     var wW = Math.max(3 * u, W * wE);
-    ctx.save();
-    ctx.beginPath();
-    ctx.rect(W - wW, 0, wW, H);
-    ctx.clip();
+    var soft = 110 * u;
+    bc.globalCompositeOperation = "destination-in";
+    var gr = bc.createLinearGradient(W - wW - soft, 0, W - wW + soft * 0.35, 0);
+    gr.addColorStop(0, "rgba(0,0,0,0)");
+    gr.addColorStop(0.55, "rgba(0,0,0,.92)");
+    gr.addColorStop(1, "rgba(0,0,0,1)");
+    bc.fillStyle = gr;
+    bc.fillRect(0, 0, W, H);
+    bc.globalCompositeOperation = "source-over";
     ctx.drawImage(__adBuf, 0, 0);
-    ctx.restore();
-    ctx.fillStyle = adAccent();
-    ctx.fillRect(W - wW - 2 * u, 0, 4 * u, H);
   }
   drawDiscountBadge(ctx, d, land ? W * 0.085 : W * 0.15, H * (vert ? 0.865 : 0.80), u, tpl);
   var dotY = H * (vert ? 0.132 : 0.94);
