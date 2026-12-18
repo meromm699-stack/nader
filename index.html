@@ -4887,7 +4887,7 @@ function parseDiscount(d) {
 function drawDiscountBadge(ctx, d, cx, cy, u, tpl) {
   var pct = parseDiscount(d);
   if (!pct || !ad.showPrice) return;
-  var r = 88 * u;
+  var r = 96 * u;
   ctx.save();
   ctx.shadowColor = "rgba(0,0,0,.38)";
   ctx.shadowBlur = 24 * u;
@@ -4902,8 +4902,8 @@ function drawDiscountBadge(ctx, d, cx, cy, u, tpl) {
   ctx.setLineDash([13 * u, 10 * u]);
   ctx.stroke();
   ctx.setLineDash([]);
-  drawText(ctx, "خصم", cx, cy - 34 * u, r * 1.45, 34 * u, "#5c0a18", 700, 1, 1);
-  drawText(ctx, String(pct).replace(/[0-9]/g, function (c) { return "٠١٢٣٤٥٦٧٨٩"[+c]; }) + "٪", cx, cy + 28 * u, r * 1.55, 72 * u, "#5c0a18", 700, 1, 1);
+  drawText(ctx, "خصم", cx, cy - 36 * u, r * 1.5, 38 * u, "#5c0a18", 700, 1, 1);
+  drawText(ctx, String(pct).replace(/[0-9]/g, function (c) { return "٠١٢٣٤٥٦٧٨٩"[+c]; }) + "٪", cx, cy + 30 * u, r * 1.6, 80 * u, "#5c0a18", 700, 1, 1);
   ctx.restore();
 }
 function drawPriceStrip(ctx, d, cx, cy, maxW, u, tpl, scale) {
@@ -5002,7 +5002,10 @@ function drawAdFrame(t) {
     bc.globalCompositeOperation = "source-over";
     ctx.drawImage(__adBuf, 0, 0);
   }
+  ctx.save();
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
   drawDiscountBadge(ctx, d, land ? W * 0.085 : W * 0.15, H * (vert ? 0.865 : 0.80), u, tpl);
+  ctx.restore();
   var dotY = H * (vert ? 0.132 : 0.94);
   for (var k = 0; k < 5; k++) {
     ctx.globalAlpha = k === scene ? 1 : 0.35;
