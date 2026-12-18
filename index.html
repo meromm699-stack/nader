@@ -544,7 +544,8 @@ table.rtable .price-in{min-width:120px}
           <label class="f"><b>السعر قبل الخصم (اختياري)</b>
             <input id="m-old-price" value="١١٠٠ جنيه" maxlength="32" placeholder="مثال: ١١٠٠ جنيه"></label>
           <label class="f"><b>نسبة الخصم ٪ (اختياري)</b>
-            <input id="m-discount" type="number" min="0" max="95" value="25" inputmode="numeric"></label>
+            <input id="m-discount" type="number" min="0" max="95" value="25" inputmode="numeric">
+            <span class="note" id="m-price-note" style="display:block;margin-top:6px"></span></label>
         </div>
         <div class="grid2">
           <label class="f"><b>رقم التواصل في القفلة (اختياري)</b>
@@ -1908,7 +1909,7 @@ build()
     </div>
   </div>
 </section>
-<div class="build-stamp" id="app-version" style="margin:26px 0 8px;color:var(--muted);font-size:13px;text-align:center">الإصدار ٢٣ · بناء ٢٠٢٦-١٢-١٨</div>
+<div class="build-stamp" id="app-version" style="margin:26px 0 8px;color:var(--muted);font-size:13px;text-align:center">الإصدار ٢٤ · بناء ٢٠٢٦-١٢-١٨</div>
 <div id="update-banner" role="status" aria-live="polite">
   <span>وصل تحديث جديد ✨ بياناتك المحفوظة على الجهاز هتفضل زي ما هي.</span>
   <button type="button" class="btn small" id="update-now">حدّث دلوقتي</button>
@@ -5009,7 +5010,30 @@ function drawNamePlate(ctx, text, cx, cy, maxW, size, u, weight) {
   drawText(ctx, text, cx, cy, maxW, size, "#ffffff", weight || 700, 2, 1.25);
   return ph;
 }
+function priceNumber(v) {
+  var s = String(v == null ? "" : v).replace(/[٠-٩]/g, function (c) { return "٠١٢٣٤٥٦٧٨٩".indexOf(c); });
+  var m = s.match(/\d+(?:\.\d+)?/);
+  return m ? parseFloat(m[0]) : null;
+}
+
+// نسبة الخصم الحقيقية من السعرين. لو الأرقام مقلوبة (السعر الحالي ≥ القديم) بترجع 0
+function realDiscount(d) {
+  var now = priceNumber(d.price), before = priceNumber(d.oldPrice);
+  if (now == null || before == null || before <= 0 || now >= before) return 0;
+  return Math.round((before - now) / before * 100);
+}
+
+function priceNumbersInverted(d) {
+  var now = priceNumber(d.price), before = priceNumber(d.oldPrice);
+  return now != null && before != null && before > 0 && now >= before;
+}
+
 function parseDiscount(d) {
+  var real = realDiscount(d);
+  if (real > 0) return Math.min(95, real);
+  // مفيش سعرين → نستخدم النسبة المكتوبة بس لو مفيش سعرين نقدر نحسب منهم
+  var now = priceNumber(d.price), before = priceNumber(d.oldPrice);
+  if (now != null && before != null) return 0;
   var n = parseInt(d.discount, 10);
   if (!isNaN(n) && n > 0) return Math.min(95, n);
   var m = String(d.price + " " + d.offer).match(/(\d{1,2})\s*[٪%]/);
@@ -5019,6 +5043,10 @@ function drawDiscountBadge(ctx, d, cx, cy, u, tpl) {
   var pct = parseDiscount(d);
   if (!pct || !ad.showPrice) return;
   var r = 96 * u;
+  // ما تطلعش بره الكادر من أي ناحية
+  var W = ctx.canvas.width, H = ctx.canvas.height, pad = 10 * u;
+  cx = Math.max(r + pad, Math.min(W - r - pad, cx));
+  cy = Math.max(r + pad, Math.min(H - r - pad, cy));
   ctx.save();
   ctx.shadowColor = "rgba(0,0,0,.38)";
   ctx.shadowBlur = 24 * u;
@@ -5042,7 +5070,7 @@ function drawPriceStrip(ctx, d, cx, cy, maxW, u, tpl, scale) {
   if (!ad.showPrice || !d.price && !d.offer) return 0;
   var parts = [];
   if (d.price) parts.push(d.price);
-  if (d.oldPrice) parts.push("بدل " + d.oldPrice);
+  if (d.oldPrice && !priceNumbersInverted(d)) parts.push("بدل " + d.oldPrice);
   if (!d.price && d.offer) parts.push(d.offer);
   var text = parts.join("  ·  ");
   var font = fitOneLine(ctx, text, maxW - 76 * u, (scale || 58) * u, 700);
@@ -5165,7 +5193,7 @@ function drawScene(ctx, scene, p, t, W, H, u, vert, land, tpl, d, alpha) {
     var px = land ? W * 0.27 : cx,
       py = land ? H * 0.54 : H * (vert ? 0.605 : 0.665);
     var tx = land ? W * 0.70 : cx;
-    var hookMaxW = land ? W * 0.50 : W * 0.84;
+    var hookMaxW = land ? W * 0.64 : W * 0.84;
     var pS = !land && !vert ? 0.80 : 1;
     var prodTop = py - prodH * pS / 2;
     var hookSize = (land ? 82 : 98) * u;
@@ -5283,7 +5311,7 @@ function drawScene(ctx, scene, p, t, W, H, u, vert, land, tpl, d, alpha) {
   } else {
     var px5 = land ? W * 0.28 : cx,
       py5 = land ? H * 0.52 : H * (vert ? 0.43 : 0.50);
-    var sqK2 = land ? 1 : sq ? 0.60 : 1.14;
+    var sqK2 = land ? 1 : sq ? 0.60 : 1.0;
     var pop = lerp(0.94, 1.015, easeOut(p));
     ctx.save();
     ctx.translate(px5, py5);
@@ -5659,6 +5687,34 @@ function initMaker() {
     adRedraw();
     toast("رجعنا لهوكك الأصلي ✓");
   });
+  function updatePriceNote() {
+    var el = $("m-price-note");
+    if (!el) return;
+    var d = adData();
+    var now = priceNumber(d.price), before = priceNumber(d.oldPrice);
+    if (now != null && before != null) {
+      if (now >= before) {
+        el.style.color = "#c0392b";
+        el.textContent = "الأرقام مقلوبة: السعر الحالي (" + d.price + ") أكبر من السعر قبل الخصم (" + d.oldPrice + "). مش هيتحسب خصم ومش هتظهر شارة — بدّليهم أو صحّحيهم.";
+        return;
+      }
+      var real = realDiscount(d), typed = parseInt(d.discount, 10);
+      el.style.color = "#2d7a52";
+      el.textContent = "الخصم الحقيقي من الأرقام دي: " + String(real).replace(/[0-9]/g, function (c) { return "٠١٢٣٤٥٦٧٨٩"[+c]; }) + "٪" +
+        (!isNaN(typed) && typed > 0 && Math.abs(typed - real) > 2 ? " (النسبة المكتوبة " + typed + "٪ مش مطابقة — الشارة بتتحسب من الأرقام)" : "");
+      return;
+    }
+    el.style.color = "";
+    el.textContent = "";
+  }
+  ["m-price", "m-oldPrice", "m-discount"].forEach(function (id) {
+    var el = $(id);
+    if (!el) return;
+    el.addEventListener("input", updatePriceNote);
+    el.addEventListener("change", updatePriceNote);
+  });
+  updatePriceNote();
+
   $("m-size").addEventListener("change", function () {
     syncAdCanvasSize();
     adRedraw();
