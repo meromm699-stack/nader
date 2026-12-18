@@ -5029,10 +5029,10 @@ function drawScene(ctx, scene, p, t, W, H, u, vert, land, tpl, d, alpha) {
   if (scene === 0) {
     var zoom = lerp(0.88, 1.015, easeOut(p));
     var px = land ? W * 0.27 : cx,
-      py = land ? H * 0.54 : H * (vert ? 0.605 : 0.70);
+      py = land ? H * 0.54 : H * (vert ? 0.605 : 0.665);
     var tx = land ? W * 0.70 : cx;
     var hookMaxW = land ? W * 0.50 : W * 0.84;
-    var pS = !land && !vert ? 0.84 : 1;
+    var pS = !land && !vert ? 0.80 : 1;
     var prodTop = py - prodH * pS / 2;
     var hookSize = (land ? 82 : 98) * u;
     var layout = textLayout(ctx, d.hook, hookMaxW, hookSize, 3, 1.28);
