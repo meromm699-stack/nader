@@ -400,6 +400,13 @@ table.rtable .price-in{min-width:120px}
   .maker-grid .preview-card .lbl{font-size:12px;margin:0 0 4px}
   .maker-grid .preview-controls{margin-top:8px}
 }
+
+/* ==== كروت الستايلات: صف مضغوط، السواتش أفقي على جنب ==== */
+.tpl-grid label{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto;gap:2px 12px;align-items:center;padding:12px 14px 12px 46px;text-align:start;position:relative}
+.tpl-grid label .swatches{grid-row:1 / span 2;grid-column:1;display:flex;flex-direction:row;flex-wrap:nowrap;gap:5px;margin:0}
+.tpl-grid label .swatches i{width:20px;height:20px}
+.tpl-grid label b{grid-column:2;display:block;margin:0;font-size:16px}
+.tpl-grid label>span:not(.swatches){grid-column:2;display:block;font-size:13px;line-height:1.5}
 </style>
   <style data-hatch-cvm-bundle="" nonce=""></style>
 </head>
