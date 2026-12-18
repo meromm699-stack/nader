@@ -1908,7 +1908,7 @@ build()
     </div>
   </div>
 </section>
-<div class="build-stamp" id="app-version" style="margin:26px 0 8px;color:var(--muted);font-size:13px;text-align:center">الإصدار ٢١ · بناء ٢٠٢٦-١٢-١٨</div>
+<div class="build-stamp" id="app-version" style="margin:26px 0 8px;color:var(--muted);font-size:13px;text-align:center">الإصدار ٢٢ · بناء ٢٠٢٦-١٢-١٨</div>
 <div id="update-banner" role="status" aria-live="polite">
   <span>وصل تحديث جديد ✨ بياناتك المحفوظة على الجهاز هتفضل زي ما هي.</span>
   <button type="button" class="btn small" id="update-now">حدّث دلوقتي</button>
@@ -8138,7 +8138,7 @@ function hideUpdateBanner() {
 })();
 if ("serviceWorker" in navigator && window.self === window.top && /^https?:$/.test(window.location.protocol)) {
   window.addEventListener("load", function () {
-    navigator.serviceWorker.register("sw.js").then(function (reg) {
+    navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).then(function (reg) {
       function checkForUpdate() {
         try {
           reg.update();
@@ -8168,6 +8168,73 @@ if ("serviceWorker" in navigator && window.self === window.top && /^https?:$/.te
     });
   });
 }</script>
+
+<script>
+/* ===== تحديث تلقائي: النسخة الحية غير اللي شغالة → تحديث وريلود مرة واحدة ===== */
+(function () {
+  if (window.self !== window.top) return;
+  if (!/^https?:$/.test(window.location.protocol)) return;
+  var AR = "٠١٢٣٤٥٦٧٨٩";
+  function toLatin(v) { return String(v || "").replace(/[٠-٩]/g, function (d) { return String(AR.indexOf(d)); }); }
+  function runningVer() {
+    var el = document.getElementById("app-version");
+    var m = el && el.textContent.match(/الإصدار\s*([٠-٩0-9]+)/);
+    return m ? toLatin(m[1]) : "";
+  }
+  var KEY = "nader-auto-update-done";
+  var reloading = false;
+  function busy() {
+    var a = document.activeElement;
+    if (!a) return false;
+    var t = (a.tagName || "").toUpperCase();
+    return t === "INPUT" || t === "TEXTAREA" || t === "SELECT";
+  }
+  function saveNow() { try { if (typeof saveStateNow === "function") saveStateNow(); } catch (e) {} }
+  function go(live) {
+    if (reloading) return;
+    if (busy()) { setTimeout(function () { go(live); }, 2000); return; }
+    reloading = true;
+    saveNow();
+    var base = window.location.pathname;
+    window.location.replace(base + "?v=" + encodeURIComponent(live));
+  }
+  function activate(live) {
+    if (!("serviceWorker" in navigator)) { go(live); return; }
+    var done = false;
+    function once() { if (done) return; done = true; go(live); }
+    navigator.serviceWorker.getRegistration().then(function (reg) {
+      if (!reg) return null;
+      return reg.update().catch(function () {});
+    }).then(function () { setTimeout(once, 1600); }).catch(function () { once(); });
+    navigator.serviceWorker.addEventListener("controllerchange", once);
+    setTimeout(once, 4500);
+  }
+  function check() {
+    var run = runningVer();
+    if (!run || !navigator.onLine) return;
+    var url = window.location.pathname.replace(/[^\/]*$/, "") + "index.html?cb=" + Date.now();
+    fetch(url, { cache: "no-store" }).then(function (r) { return r.ok ? r.text() : ""; }).then(function (html) {
+      if (!html) return;
+      var m = html.match(/الإصدار\s*([٠-٩0-9]+)/);
+      if (!m) return;
+      var live = toLatin(m[1]);
+      if (!live || live === run) return;
+      var seen = "";
+      try { seen = sessionStorage.getItem(KEY) || ""; } catch (e) {}
+      if (seen === live) return;
+      try { sessionStorage.setItem(KEY, live); } catch (e) {}
+      activate(live);
+    }).catch(function () {});
+  }
+  window.__autoUpdateCheck = check;
+  function schedule() { setTimeout(check, 1200); }
+  if (document.readyState === "complete") schedule();
+  else window.addEventListener("load", schedule);
+  document.addEventListener("visibilitychange", function () {
+    if (document.visibilityState === "visible") check();
+  });
+})();
+</script>
 
 
 <script>
