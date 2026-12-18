@@ -1,10 +1,7 @@
-// اعلانات نادر — service worker. Auto-update, no stale builds.
-// Cache names are prefixed with 'nader-ads-' so this worker only ever deletes its own caches,
-// never another app's caches on the same origin (github.io).
-const PREFIX = 'nader-ads-';
-const VERSION = '2026-12-18-3';
-const CACHE = PREFIX + VERSION;
-const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './favicon-32.png'];
+// اعلانات نادر — service worker (offline shell, network-first)
+const CACHE = 'nader-ads-v2';
+const SHELL = ['./', './index.html', './manifest.webmanifest',
+               './assets/icon-192.png', './assets/icon-512.png', './assets/favicon-32.png'];
 
 self.addEventListener('install', (e) => {
   self.skipWaiting();
@@ -14,13 +11,9 @@ self.addEventListener('install', (e) => {
 self.addEventListener('activate', (e) => {
   e.waitUntil((async () => {
     const keys = await caches.keys();
-    await Promise.all(keys.filter((k) => k.indexOf(PREFIX) === 0 && k !== CACHE).map((k) => caches.delete(k)));
+    await Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k)));
     await self.clients.claim();
   })());
-});
-
-self.addEventListener('message', (e) => {
-  if (e.data === 'SKIP_WAITING') self.skipWaiting();
 });
 
 self.addEventListener('fetch', (e) => {
@@ -28,7 +21,7 @@ self.addEventListener('fetch', (e) => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
-  if (url.pathname.indexOf(self.registration.scope.replace(self.location.origin, '')) !== 0) return;
+  if (url.pathname.indexOf('./') !== 0) return;
 
   if (req.mode === 'navigate') {
     e.respondWith((async () => {
@@ -40,20 +33,22 @@ self.addEventListener('fetch', (e) => {
         return fresh;
       } catch (err) {
         const c = await caches.open(CACHE);
-        return (await c.match('./index.html')) || new Response('مفيش اتصال بالإنترنت.', {
-          status: 503, headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
+        return (await c.match('./index.html')) || (await c.match('./')) ||
+          new Response('مفيش اتصال بالإنترنت.', { status: 503, headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
       }
     })());
     return;
   }
-
   e.respondWith((async () => {
     const c = await caches.open(CACHE);
     const hit = await c.match(req);
-    const net = fetch(req).then((res) => {
-      if (res && res.ok) c.put(req, res.clone());
-      return res;
-    }).catch(() => hit);
-    return hit || net;
+    if (hit) return hit;
+    try {
+      const fresh = await fetch(req);
+      if (fresh && fresh.ok && fresh.type === 'basic') c.put(req, fresh.clone());
+      return fresh;
+    } catch (err) {
+      return new Response('', { status: 504 });
+    }
   })());
 });
