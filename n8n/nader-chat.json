@@ -1,124 +1,197 @@
 {
-  "name": "نادر — دردشة",
-  "nodes": [
-    {
-      "parameters": {
-        "httpMethod": "POST",
-        "path": "nader-chat",
-        "responseMode": "responseNode",
-        "options": { "allowedOrigins": "*" }
-      },
-      "id": "a1b2c3d4-0001-4000-8000-000000000001",
-      "name": "ويب هوك دردشة",
-      "type": "n8n-nodes-base.webhook",
-      "typeVersion": 2,
-      "position": [-260, 0],
-      "webhookId": "nader-chat-0001"
-    },
-    {
-      "parameters": {
-        "jsCode": "const body = ($json.body !== undefined ? $json.body : $json) || {};\nconst sys = String(body.system || 'أنت مساعد ذكي جوه تطبيق اعلانات نادر. رد بالعربي المصري باختصار ووضوح.').slice(0, 4000);\nconst msg = String(body.message || '').trim();\nconst hist = Array.isArray(body.history) ? body.history.slice(-6) : [];\nconst messages = [{ role: 'system', content: sys }];\nfor (const h of hist) {\n  if (!h) continue;\n  const role = h.role === 'assistant' ? 'assistant' : (h.role === 'user' ? 'user' : null);\n  const content = String(h.content || '').slice(0, 4000);\n  if (role && content) messages.push({ role, content });\n}\nif (msg) messages.push({ role: 'user', content: msg.slice(0, 8000) });\nconst model = String(body.model || 'gpt-4o-mini').trim() || 'gpt-4o-mini';\nreturn [{ json: { model, messages } }];"
-      },
-      "id": "a1b2c3d4-0002-4000-8000-000000000002",
-      "name": "جهّز الرسايل",
-      "type": "n8n-nodes-base.code",
-      "typeVersion": 2,
-      "position": [-40, 0]
-    },
-    {
-      "parameters": {
-        "method": "POST",
-        "url": "https://api.openai.com/v1/chat/completions",
-        "authentication": "genericCredentialType",
-        "genericAuthType": "httpHeaderAuth",
-        "sendBody": true,
-        "specifyBody": "json",
-        "jsonBody": "={{ JSON.stringify({ model: $json.model, messages: $json.messages }) }}",
-        "options": {}
-      },
-      "id": "a1b2c3d4-0003-4000-8000-000000000003",
-      "name": "OpenAI دردشة",
-      "type": "n8n-nodes-base.httpRequest",
-      "typeVersion": 4.2,
-      "position": [180, 0],
-      "onError": "continueRegularOutput",
-      "credentials": {
-        "httpHeaderAuth": { "id": "REPLACE_CRED_ID", "name": "Header Auth account 28" }
-      }
-    },
-    {
-      "parameters": {
-        "respondWith": "json",
-        "responseBody": "={{ JSON.stringify({ text: ($json.choices && $json.choices[0] && $json.choices[0].message && $json.choices[0].message.content) || '', model: $json.model || '', error: $json.error ? String(($json.error.message || $json.error.description || 'openai_error')).slice(0,200) : '' }) }}",
-        "options": {}
-      },
-      "id": "a1b2c3d4-0004-4000-8000-000000000004",
-      "name": "رد الدردشة",
-      "type": "n8n-nodes-base.respondToWebhook",
-      "typeVersion": 1.1,
-      "position": [400, 0]
-    },
-    {
-      "parameters": {
-        "httpMethod": "GET",
-        "path": "nader-models",
-        "responseMode": "responseNode",
-        "options": { "allowedOrigins": "*" }
-      },
-      "id": "a1b2c3d4-0005-4000-8000-000000000005",
-      "name": "ويب هوك النماذج",
-      "type": "n8n-nodes-base.webhook",
-      "typeVersion": 2,
-      "position": [-260, 220],
-      "webhookId": "nader-models-0005"
-    },
-    {
-      "parameters": {
-        "url": "https://api.openai.com/v1/models",
-        "authentication": "genericCredentialType",
-        "genericAuthType": "httpHeaderAuth",
-        "options": {}
-      },
-      "id": "a1b2c3d4-0006-4000-8000-000000000006",
-      "name": "OpenAI النماذج",
-      "type": "n8n-nodes-base.httpRequest",
-      "typeVersion": 4.2,
-      "position": [180, 220],
-      "onError": "continueRegularOutput",
-      "credentials": {
-        "httpHeaderAuth": { "id": "REPLACE_CRED_ID", "name": "Header Auth account 28" }
-      }
-    },
-    {
-      "parameters": {
-        "respondWith": "json",
-        "responseBody": "={{ JSON.stringify({ models: ($json.data || []).map(m => m.id), error: $json.error ? String(($json.error.message || 'openai_error')).slice(0,200) : '' }) }}",
-        "options": {}
-      },
-      "id": "a1b2c3d4-0007-4000-8000-000000000007",
-      "name": "رد النماذج",
-      "type": "n8n-nodes-base.respondToWebhook",
-      "typeVersion": 1.1,
-      "position": [400, 220]
+ "name": "نادر — دردشة",
+ "nodes": [
+  {
+   "parameters": {
+    "httpMethod": "POST",
+    "path": "nader-chat",
+    "responseMode": "responseNode",
+    "options": {
+     "allowedOrigins": "*"
     }
-  ],
-  "connections": {
-    "ويب هوك دردشة": {
-      "main": [[{ "node": "جهّز الرسايل", "type": "main", "index": 0 }]]
-    },
-    "جهّز الرسايل": {
-      "main": [[{ "node": "OpenAI دردشة", "type": "main", "index": 0 }]]
-    },
-    "OpenAI دردشة": {
-      "main": [[{ "node": "رد الدردشة", "type": "main", "index": 0 }]]
-    },
-    "ويب هوك النماذج": {
-      "main": [[{ "node": "OpenAI النماذج", "type": "main", "index": 0 }]]
-    },
-    "OpenAI النماذج": {
-      "main": [[{ "node": "رد النماذج", "type": "main", "index": 0 }]]
-    }
+   },
+   "id": "a1b2c3d4-0001-4000-8000-000000000001",
+   "name": "ويب هوك دردشة",
+   "type": "n8n-nodes-base.webhook",
+   "typeVersion": 2,
+   "position": [
+    -260,
+    0
+   ],
+   "webhookId": "nader-chat-0001"
   },
-  "settings": { "executionOrder": "v1" },
-  "active": false
+  {
+   "parameters": {
+    "jsCode": "const body = ($json.body !== undefined ? $json.body : $json) || {};\nconst sys = String(body.system || 'أنت مساعد ذكي جوه تطبيق اعلانات نادر. رد بالعربي المصري باختصار ووضوح.').slice(0, 4000);\nconst msg = String(body.message || '').trim();\nconst img = String(body.image || '').trim();\nconst hasImg = /^data:image\\/(jpeg|jpg|png|webp);base64,/.test(img);\nconst hist = Array.isArray(body.history) ? body.history.slice(-8) : [];\nconst messages = [{ role: 'system', content: sys }];\nfor (const h of hist) {\n  if (!h) continue;\n  const role = h.role === 'assistant' ? 'assistant' : (h.role === 'user' ? 'user' : null);\n  const content = String(h.content || '').slice(0, 4000);\n  if (role && content) messages.push({ role, content });\n}\nconst text = msg || (hasImg ? 'قيّم الصورة دي من ناحية الشكل والتناسق والجودة، وقولي إيه اللي يتظبط' : '');\nif (hasImg) {\n  messages.push({ role: 'user', content: [ { type: 'text', text: text || 'قيّم الصورة دي' }, { type: 'image_url', image_url: { url: img } } ] });\n} else if (text) {\n  messages.push({ role: 'user', content: text.slice(0, 8000) });\n}\nconst model = String(body.model || 'gpt-4o-mini').trim() || 'gpt-4o-mini';\nreturn [{ json: { model, messages } }];"
+   },
+   "id": "a1b2c3d4-0002-4000-8000-000000000002",
+   "name": "جهّز الرسايل",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    -40,
+    0
+   ]
+  },
+  {
+   "parameters": {
+    "method": "POST",
+    "url": "https://api.openai.com/v1/chat/completions",
+    "authentication": "genericCredentialType",
+    "genericAuthType": "httpHeaderAuth",
+    "sendBody": true,
+    "specifyBody": "json",
+    "jsonBody": "={{ JSON.stringify({ model: $json.model, messages: $json.messages }) }}",
+    "options": {}
+   },
+   "id": "a1b2c3d4-0003-4000-8000-000000000003",
+   "name": "OpenAI دردشة",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    180,
+    0
+   ],
+   "onError": "continueRegularOutput",
+   "credentials": {
+    "httpHeaderAuth": {
+     "id": "REPLACE_CRED_ID",
+     "name": "Header Auth account 28"
+    }
+   }
+  },
+  {
+   "parameters": {
+    "respondWith": "json",
+    "responseBody": "={{ JSON.stringify({ text: ($json.choices && $json.choices[0] && $json.choices[0].message && $json.choices[0].message.content) || '', model: $json.model || '', error: $json.error ? String(($json.error.message || $json.error.description || 'openai_error')).slice(0,200) : '' }) }}",
+    "options": {}
+   },
+   "id": "a1b2c3d4-0004-4000-8000-000000000004",
+   "name": "رد الدردشة",
+   "type": "n8n-nodes-base.respondToWebhook",
+   "typeVersion": 1.1,
+   "position": [
+    400,
+    0
+   ]
+  },
+  {
+   "parameters": {
+    "httpMethod": "GET",
+    "path": "nader-models",
+    "responseMode": "responseNode",
+    "options": {
+     "allowedOrigins": "*"
+    }
+   },
+   "id": "a1b2c3d4-0005-4000-8000-000000000005",
+   "name": "ويب هوك النماذج",
+   "type": "n8n-nodes-base.webhook",
+   "typeVersion": 2,
+   "position": [
+    -260,
+    220
+   ],
+   "webhookId": "nader-models-0005"
+  },
+  {
+   "parameters": {
+    "url": "https://api.openai.com/v1/models",
+    "authentication": "genericCredentialType",
+    "genericAuthType": "httpHeaderAuth",
+    "options": {}
+   },
+   "id": "a1b2c3d4-0006-4000-8000-000000000006",
+   "name": "OpenAI النماذج",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    180,
+    220
+   ],
+   "onError": "continueRegularOutput",
+   "credentials": {
+    "httpHeaderAuth": {
+     "id": "REPLACE_CRED_ID",
+     "name": "Header Auth account 28"
+    }
+   }
+  },
+  {
+   "parameters": {
+    "respondWith": "json",
+    "responseBody": "={{ JSON.stringify({ models: ($json.data || []).map(m => m.id), error: $json.error ? String(($json.error.message || 'openai_error')).slice(0,200) : '' }) }}",
+    "options": {}
+   },
+   "id": "a1b2c3d4-0007-4000-8000-000000000007",
+   "name": "رد النماذج",
+   "type": "n8n-nodes-base.respondToWebhook",
+   "typeVersion": 1.1,
+   "position": [
+    400,
+    220
+   ]
+  }
+ ],
+ "connections": {
+  "ويب هوك دردشة": {
+   "main": [
+    [
+     {
+      "node": "جهّز الرسايل",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "جهّز الرسايل": {
+   "main": [
+    [
+     {
+      "node": "OpenAI دردشة",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "OpenAI دردشة": {
+   "main": [
+    [
+     {
+      "node": "رد الدردشة",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "ويب هوك النماذج": {
+   "main": [
+    [
+     {
+      "node": "OpenAI النماذج",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "OpenAI النماذج": {
+   "main": [
+    [
+     {
+      "node": "رد النماذج",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ },
+ "settings": {
+  "executionOrder": "v1"
+ },
+ "active": false
 }
