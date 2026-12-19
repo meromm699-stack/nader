@@ -454,7 +454,7 @@ table.rtable .price-in{min-width:120px}
 .msg.me{align-self:flex-start;background:var(--amber);color:var(--amber-d);border-bottom-right-radius:5px}
 .msg.ai{align-self:flex-end;background:#20242e;color:var(--ink);border:1px solid var(--line);border-bottom-left-radius:5px}
 .msg.err{align-self:center;background:#2a1614;border:1px solid #6b2b23;color:#f0b7ae;font-size:14px}
-.msg .shot{display:block;margin-top:6px;font-size:13px;opacity:.8}
+.msg .img-note{display:block;margin-top:6px;font-size:13px;opacity:.8}
 .typing{align-self:flex-end;color:var(--muted);font-size:14px;padding:4px 8px}
 .typing i{font-style:normal;animation:chatblink 1.1s infinite}
 @keyframes chatblink{0%,100%{opacity:.25}50%{opacity:1}}
@@ -8827,7 +8827,7 @@ if ("serviceWorker" in navigator && window.self === window.top && /^https?:$/.te
     d.textContent = String(m.content == null ? '' : m.content);
     if (m.img) {
       var s = document.createElement('span');
-      s.className = 'shot';
+      s.className = 'img-note';
       s.textContent = '📷 صورة مرفقة';
       d.appendChild(s);
     }
