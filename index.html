@@ -432,17 +432,17 @@ table.rtable .price-in{min-width:120px}
   <style data-hatch-cvm-bundle="" nonce=""></style>
 <style>
 /* ===== ChatGPT chat ===== */
-.chat-wrap{display:grid;grid-template-columns:260px minmax(0,1fr);gap:14px;align-items:start}
-.chat-side{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:12px;display:flex;flex-direction:column;gap:10px;position:sticky;top:96px;max-height:74vh}
+.chat-wrap{display:grid;grid-template-columns:260px minmax(0,1fr);gap:14px;align-items:start;min-width:0}
+.chat-side{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:12px;display:flex;flex-direction:column;gap:10px;position:sticky;top:96px;max-height:74vh;min-width:0}
 .chat-side .new-btn{width:100%}
 .chat-side h4{margin:0;font-size:14px;color:var(--muted);font-weight:700}
-.chat-topics{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;overflow-y:auto;min-height:0}
+.chat-topics{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;overflow-y:auto;min-height:0;min-width:0}
 .chat-topic{display:flex;align-items:center;gap:8px;padding:9px 11px;border-radius:10px;border:1px solid transparent;background:var(--panel2);color:#d8dce4;font-size:14.5px;text-align:start;cursor:pointer;width:100%;min-height:44px}
 .chat-topic b{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1;min-width:0}
 .chat-topic small{color:var(--muted);font-size:12px;flex:none}
 .chat-topic.on{background:#241d0e;border-color:#ffd27a;color:var(--amber)}
 .chat-topic.on small{color:#c9a860}
-.chat-main{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px;display:flex;flex-direction:column;gap:12px;min-height:0}
+.chat-main{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px;display:flex;flex-direction:column;gap:12px;min-height:0;min-width:0}
 .chat-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .chat-title{font-size:20px;font-weight:800;margin:0;display:flex;align-items:center;gap:8px}
 .chat-title .dot{width:10px;height:10px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 4px rgba(55,200,180,.15)}
@@ -469,6 +469,7 @@ table.rtable .price-in{min-width:120px}
 .model-row label{font-size:14px;color:var(--muted);font-weight:700}
 .model-row select{background:var(--panel2);border:1px solid var(--line);border-radius:10px;color:var(--ink);padding:8px 10px;font-size:15px;min-height:44px;max-width:100%}
 .chat-note{font-size:13.5px;color:var(--muted);margin:0}
+#tab-chat{max-width:100%;overflow-x:hidden}
 @media(max-width:760px){
   .chat-wrap{grid-template-columns:1fr;gap:10px}
   .chat-side{position:static;max-height:none;flex-direction:row;align-items:center;overflow-x:auto;padding:10px;gap:8px}
@@ -2006,7 +2007,7 @@ build()
     </div>
   </div>
 </section>
-<div class="build-stamp" id="app-version" style="margin:26px 0 8px;color:var(--muted);font-size:13px;text-align:center">الإصدار ٢٨ · بناء ٢٠٢٦-١٢-١٩</div>
+<div class="build-stamp" id="app-version" style="margin:26px 0 8px;color:var(--muted);font-size:13px;text-align:center">الإصدار ٢٩ · بناء ٢٠٢٦-١٢-١٩</div>
 <div id="update-banner" role="status" aria-live="polite">
   <span>وصل تحديث جديد ✨ بياناتك المحفوظة على الجهاز هتفضل زي ما هي.</span>
   <button type="button" class="btn small" id="update-now">حدّث دلوقتي</button>
