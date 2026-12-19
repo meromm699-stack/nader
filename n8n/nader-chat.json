@@ -55,7 +55,7 @@
    "onError": "continueRegularOutput",
    "credentials": {
     "httpHeaderAuth": {
-     "id": "REPLACE_CRED_ID",
+     "id": "uduAw6lPNek2Uo99",
      "name": "Header Auth account 28"
     }
    }
@@ -112,7 +112,7 @@
    "onError": "continueRegularOutput",
    "credentials": {
     "httpHeaderAuth": {
-     "id": "REPLACE_CRED_ID",
+     "id": "uduAw6lPNek2Uo99",
      "name": "Header Auth account 28"
     }
    }
