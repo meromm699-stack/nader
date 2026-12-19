@@ -473,7 +473,8 @@ table.rtable .price-in{min-width:120px}
   .chat-wrap{grid-template-columns:1fr;gap:10px}
   .chat-side{position:static;max-height:none;flex-direction:row;align-items:center;overflow-x:auto;padding:10px;gap:8px}
   .chat-side h4{display:none}
-  .chat-side .new-btn{width:auto;flex:none;white-space:nowrap}
+  .chat-side .new-btn{width:46px;min-width:46px;height:46px;padding:0;flex:none;font-size:0;position:relative;display:grid;place-items:center}
+  .chat-side .new-btn::before{content:'+';font-size:26px;line-height:1;font-weight:800}
   .chat-topics{flex-direction:row;overflow-x:auto;overflow-y:hidden;gap:6px;padding-bottom:2px}
   .chat-topic{width:auto;white-space:nowrap}
   .chat-topic b{max-width:150px}
@@ -481,6 +482,7 @@ table.rtable .price-in{min-width:120px}
   .chat-log{min-height:46vh;max-height:none}
   .msg{max-width:92%}
   .chat-form button{padding-inline:14px}
+  .kb-hint{display:none}
 }
 </style>
 </head>
@@ -2000,11 +2002,11 @@ build()
         <button type="button" class="btn" id="chat-send">إرسال</button>
       </div>
       <input type="file" id="chat-file" accept="image/jpeg,image/png,image/webp" style="display:none">
-      <p class="chat-note">Enter يبعت · Shift+Enter سطر جديد · الصورة لحد ٤ ميجا</p>
+      <p class="chat-note"><span class="kb-hint">Enter يبعت · Shift+Enter سطر جديد · </span>الصورة لحد ٤ ميجا</p>
     </div>
   </div>
 </section>
-<div class="build-stamp" id="app-version" style="margin:26px 0 8px;color:var(--muted);font-size:13px;text-align:center">الإصدار ٢٧ · بناء ٢٠٢٦-١٢-١٩</div>
+<div class="build-stamp" id="app-version" style="margin:26px 0 8px;color:var(--muted);font-size:13px;text-align:center">الإصدار ٢٨ · بناء ٢٠٢٦-١٢-١٩</div>
 <div id="update-banner" role="status" aria-live="polite">
   <span>وصل تحديث جديد ✨ بياناتك المحفوظة على الجهاز هتفضل زي ما هي.</span>
   <button type="button" class="btn small" id="update-now">حدّث دلوقتي</button>
