@@ -469,7 +469,10 @@ table.rtable .price-in{min-width:120px}
 .model-row label{font-size:14px;color:var(--muted);font-weight:700}
 .model-row select{background:var(--panel2);border:1px solid var(--line);border-radius:10px;color:var(--ink);padding:8px 10px;font-size:15px;min-height:44px;max-width:100%}
 .chat-note{font-size:13.5px;color:var(--muted);margin:0}
-#tab-chat{max-width:100%;overflow-x:hidden}
+#chat-top{max-width:100%;overflow-x:hidden;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin:18px 0 22px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+#chat-top .chat-top-title{font-size:20px;margin:0 0 4px}
+#chat-top .sec-sub{margin:0 0 14px;font-size:14px}
+@media(max-width:760px){#chat-top{padding:12px;margin:14px 0 16px}#chat-top .chat-log{min-height:270px;max-height:46vh}}
 @media(max-width:760px){
   .chat-wrap{grid-template-columns:1fr;gap:10px}
   .chat-side{position:static;max-height:none;flex-direction:row;align-items:center;overflow-x:auto;padding:10px;gap:8px}
@@ -507,6 +510,48 @@ table.rtable .price-in{min-width:120px}
   </div>
   </header>
 
+<!-- ============ ChatGPT chat ============ -->
+<section class="chat-top" id="chat-top" aria-label="دردشة ChatGPT">
+  <h2 class="sec chat-top-title">دردشة ChatGPT</h2>
+  <p class="sec-sub">مساحة دردشة كاملة — كل موضوع بسجله لوحده، والكلام بيفضل في المتصفح. تقدري كمان ترفعي صورة وتاخدي رأي ChatGPT فيها.</p>
+  <div class="chat-wrap">
+    <aside class="chat-side" aria-label="المواضيع">
+      <button type="button" class="btn small new-btn" id="chat-new">+ موضوع جديد</button>
+      <h4>المواضيع</h4>
+      <ul class="chat-topics" id="chat-topics"></ul>
+    </aside>
+    <div class="chat-main">
+      <div class="chat-head">
+        <h3 class="chat-title"><span class="dot"></span> ChatGPT</h3>
+        <div class="chat-actions">
+          <button type="button" class="btn ghost small" id="chat-rename">إعادة تسمية</button>
+          <button type="button" class="btn ghost small" id="chat-delete">امسح الموضوع</button>
+        </div>
+      </div>
+      <div class="chat-log" id="chat-log" aria-live="polite">
+        <div class="chat-empty" id="chat-empty">مفيش رسايل لسه — اكتبي أول رسالة تحت.</div>
+      </div>
+      <div class="chat-attach" id="chat-attach">
+        <img id="chat-attach-img" alt="معاينة الصورة">
+        <span class="meta" id="chat-attach-name"></span>
+        <button type="button" class="btn ghost small" id="chat-attach-x">شيل</button>
+      </div>
+      <div class="model-row">
+        <label for="chat-model">النموذج</label>
+        <select id="chat-model"></select>
+      </div>
+      <p class="chat-note" id="chat-model-note"></p>
+      <div class="chat-form">
+        <button type="button" class="btn ghost cam-btn" id="chat-cam" aria-label="ارفعي صورة">📷</button>
+        <textarea id="chat-input" rows="1" placeholder="اكتبي رسالتك…" aria-label="رسالتك"></textarea>
+        <button type="button" class="btn" id="chat-send">إرسال</button>
+      </div>
+      <input type="file" id="chat-file" accept="image/jpeg,image/png,image/webp" style="display:none">
+      <p class="chat-note"><span class="kb-hint">Enter يبعت · Shift+Enter سطر جديد · </span>الصورة لحد ٤ ميجا</p>
+    </div>
+  </div>
+</section>
+
 <nav class="tabs" id="tabs" aria-label="أقسام التطبيق">
   <div class="tab-groups" role="tablist" aria-label="مجموعات الأقسام">
     <button type="button" data-group="folio" role="tab" aria-selected="false">بورتفوليو<small>أعمالك للعرض</small></button>
@@ -523,7 +568,6 @@ table.rtable .price-in{min-width:120px}
     <button type="button" data-tab="prompts" data-group="make" class="" role="tab" aria-selected="false">مكتبة البرومبتات</button>
     <button type="button" data-tab="helper" data-group="make" class="" role="tab" aria-selected="false">مساعد البرومبتات</button>
     <button type="button" data-tab="quality" data-group="make" class="" role="tab" aria-selected="false">فحص الجودة</button>
-    <button type="button" data-tab="chat" data-group="make" role="tab" aria-selected="false">دردشة ChatGPT 💬</button>
     <button type="button" data-tab="path" data-group="grow" role="tab" aria-selected="false" class="">مسار الاحتراف</button>
     <button type="button" data-tab="script" data-group="grow" role="tab" aria-selected="false" class="">سكربت بلندر</button>
     <button type="button" data-tab="library" data-group="grow" role="tab" aria-selected="false" class="">المكتبة الجاهزة</button>
@@ -1966,48 +2010,7 @@ build()
     </div>
   </div>
 </section>
-<!-- ============ ChatGPT chat ============ -->
-<section class="tab" id="tab-chat">
-  <h2 class="sec">دردشة ChatGPT</h2>
-  <p class="sec-sub">مساحة دردشة كاملة — كل موضوع بسجله لوحده، والكلام بيفضل في المتصفح. تقدري كمان ترفعي صورة وتاخدي رأي ChatGPT فيها.</p>
-  <div class="chat-wrap">
-    <aside class="chat-side" aria-label="المواضيع">
-      <button type="button" class="btn small new-btn" id="chat-new">+ موضوع جديد</button>
-      <h4>المواضيع</h4>
-      <ul class="chat-topics" id="chat-topics"></ul>
-    </aside>
-    <div class="chat-main">
-      <div class="chat-head">
-        <h3 class="chat-title"><span class="dot"></span> ChatGPT</h3>
-        <div class="chat-actions">
-          <button type="button" class="btn ghost small" id="chat-rename">إعادة تسمية</button>
-          <button type="button" class="btn ghost small" id="chat-delete">امسح الموضوع</button>
-        </div>
-      </div>
-      <div class="chat-log" id="chat-log" aria-live="polite">
-        <div class="chat-empty" id="chat-empty">مفيش رسايل لسه — اكتبي أول رسالة تحت.</div>
-      </div>
-      <div class="chat-attach" id="chat-attach">
-        <img id="chat-attach-img" alt="معاينة الصورة">
-        <span class="meta" id="chat-attach-name"></span>
-        <button type="button" class="btn ghost small" id="chat-attach-x">شيل</button>
-      </div>
-      <div class="model-row">
-        <label for="chat-model">النموذج</label>
-        <select id="chat-model"></select>
-      </div>
-      <p class="chat-note" id="chat-model-note"></p>
-      <div class="chat-form">
-        <button type="button" class="btn ghost cam-btn" id="chat-cam" aria-label="ارفعي صورة">📷</button>
-        <textarea id="chat-input" rows="1" placeholder="اكتبي رسالتك…" aria-label="رسالتك"></textarea>
-        <button type="button" class="btn" id="chat-send">إرسال</button>
-      </div>
-      <input type="file" id="chat-file" accept="image/jpeg,image/png,image/webp" style="display:none">
-      <p class="chat-note"><span class="kb-hint">Enter يبعت · Shift+Enter سطر جديد · </span>الصورة لحد ٤ ميجا</p>
-    </div>
-  </div>
-</section>
-<div class="build-stamp" id="app-version" style="margin:26px 0 8px;color:var(--muted);font-size:13px;text-align:center">الإصدار ٣٤ · بناء ٢٠٢٦-١٢-٢٠</div>
+<div class="build-stamp" id="app-version" style="margin:26px 0 8px;color:var(--muted);font-size:13px;text-align:center">الإصدار ٣٥ · بناء ٢٠٢٦-١٢-٢٠</div>
 <div id="update-banner" role="status" aria-live="polite">
   <span>وصل تحديث جديد ✨ بياناتك المحفوظة على الجهاز هتفضل زي ما هي.</span>
   <button type="button" class="btn small" id="update-now">حدّث دلوقتي</button>
