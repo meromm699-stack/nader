@@ -2007,7 +2007,7 @@ build()
     </div>
   </div>
 </section>
-<div class="build-stamp" id="app-version" style="margin:26px 0 8px;color:var(--muted);font-size:13px;text-align:center">الإصدار ٢٩ · بناء ٢٠٢٦-١٢-١٩</div>
+<div class="build-stamp" id="app-version" style="margin:26px 0 8px;color:var(--muted);font-size:13px;text-align:center">الإصدار ٣٠ · بناء ٢٠٢٦-١٢-٢٠</div>
 <div id="update-banner" role="status" aria-live="polite">
   <span>وصل تحديث جديد ✨ بياناتك المحفوظة على الجهاز هتفضل زي ما هي.</span>
   <button type="button" class="btn small" id="update-now">حدّث دلوقتي</button>
@@ -8363,6 +8363,7 @@ if ("serviceWorker" in navigator && window.self === window.top && /^https?:$/.te
     if (busy()) { setTimeout(function () { go(live); }, 2000); return; }
     reloading = true;
     saveNow();
+    try { sessionStorage.setItem("nader-updated-to", String(live)); } catch (e) {}
     var base = window.location.pathname;
     window.location.replace(base + "?v=" + encodeURIComponent(live));
   }
@@ -8382,19 +8383,27 @@ if ("serviceWorker" in navigator && window.self === window.top && /^https?:$/.te
     if (!run || !navigator.onLine) return;
     var doFetch = nativeFetch();
     if (!doFetch) return;
-    var url = window.location.pathname.replace(/[^\/]*$/, "") + "index.html?cb=" + Date.now();
-    doFetch(url, { cache: "no-store" }).then(function (r) { return r.ok ? r.text() : ""; }).then(function (html) {
-      if (!html) return;
-      var m = html.match(/الإصدار\s*([٠-٩0-9]+)/);
-      if (!m) return;
-      var live = toLatin(m[1]);
-      if (!live || live === run) return;
-      var seen = "";
-      try { seen = sessionStorage.getItem(KEY) || ""; } catch (e) {}
-      if (seen === live) return;
-      try { sessionStorage.setItem(KEY, live); } catch (e) {}
-      activate(live);
-    }).catch(function () {});
+    var baseDir = window.location.pathname.replace(/[^\/]*$/, "");
+    function fromIndex() {
+      var url = baseDir + "index.html?cb=" + Date.now();
+      return doFetch(url, { cache: "no-store" }).then(function (r) { return r.ok ? r.text() : ""; }).then(function (html) {
+        var m = html && html.match(/الإصدار\s*([٠-٩0-9]+)/);
+        return m ? toLatin(m[1]) : "";
+      });
+    }
+    var vurl = baseDir + "version.json?cb=" + Date.now();
+    doFetch(vurl, { cache: "no-store" })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) { var live = d && d.v ? toLatin(String(d.v)) : ""; return live || fromIndex(); })
+      .catch(function () { return fromIndex(); })
+      .then(function (live) {
+        if (!live || live === run) return;
+        var seen = "";
+        try { seen = sessionStorage.getItem(KEY) || ""; } catch (e) {}
+        if (seen === live) return;
+        try { sessionStorage.setItem(KEY, live); } catch (e) {}
+        activate(live);
+      });
   }
   window.__autoUpdateCheck = check;
   function schedule() { setTimeout(check, 1200); }
@@ -8403,6 +8412,25 @@ if ("serviceWorker" in navigator && window.self === window.top && /^https?:$/.te
   document.addEventListener("visibilitychange", function () {
     if (document.visibilityState === "visible") check();
   });
+  window.addEventListener("focus", function () { check(); });
+  setInterval(function () {
+    if (document.visibilityState === "visible") check();
+  }, 60000);
+  function updatedToast() {
+    var t = document.getElementById("toast");
+    if (!t) return;
+    t.textContent = "اتحدّث ✓";
+    t.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.classList.remove("show"); }, 3500);
+  }
+  try {
+    var justTo = sessionStorage.getItem("nader-updated-to") || "";
+    if (justTo && justTo === runningVer()) {
+      sessionStorage.removeItem("nader-updated-to");
+      setTimeout(updatedToast, 900);
+    }
+  } catch (e) {}
 })();
 </script>
 
