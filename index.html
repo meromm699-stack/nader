@@ -2014,7 +2014,7 @@ build()
     </div>
   </div>
 </section>
-<div class="build-stamp" id="app-version" style="margin:26px 0 8px;color:var(--muted);font-size:13px;text-align:center">الإصدار ٣٦ · بناء ٢٠٢٦-١٢-٢٠</div>
+<div class="build-stamp" id="app-version" style="margin:26px 0 8px;color:var(--muted);font-size:13px;text-align:center">الإصدار ٣٧ · بناء ٢٠٢٦-١٢-٢٠</div>
 <div id="update-banner" role="status" aria-live="polite">
   <span>وصل تحديث جديد ✨ بياناتك المحفوظة على الجهاز هتفضل زي ما هي.</span>
   <button type="button" class="btn small" id="update-now">حدّث دلوقتي</button>
@@ -8771,6 +8771,52 @@ if ("serviceWorker" in navigator && window.self === window.top && /^https?:$/.te
   if (document.readyState !== "loading") init(); else document.addEventListener("DOMContentLoaded", init);
   setTimeout(init, 800);
   setTimeout(init, 2200);
+})();
+</script>
+
+<script>
+/* ===== توفير المعالج: معاينة الإعلان بترسم بس لما تكون ظاهرة فعلاً ===== */
+(function () {
+  if (typeof ad === "undefined" || typeof adTick !== "function") return;
+  function needed() {
+    try {
+      if (ad.exporting) return true;
+      if (document.hidden) return false;
+      var sec = document.getElementById("tab-maker");
+      if (sec && sec.className.indexOf("on") < 0) return false;
+      var el = document.getElementById("ad-canvas");
+      if (!el || !el.getBoundingClientRect) return true;
+      var r = el.getBoundingClientRect();
+      if (!r.width || !r.height) return false;
+      var vh = window.innerHeight || 0;
+      return r.bottom > -120 && r.top < vh + 120;
+    } catch (e) { return true; }
+  }
+  var inner = adTick;
+  adTick = function (stamp) {
+    if (!ad.playing) return;
+    if (!needed()) { ad.raf = 0; return; }
+    return inner(stamp);
+  };
+  function resume() {
+    if (!ad.playing || ad.raf) return;
+    if (!needed()) return;
+    ad.lastStamp = 0;
+    ad.raf = requestAnimationFrame(adTick);
+  }
+  window.__adResume = resume;
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) resume(); });
+  window.addEventListener("scroll", resume, { passive: true });
+  window.addEventListener("resize", resume);
+  window.addEventListener("focus", resume);
+  var _at = window.activateTab;
+  if (typeof _at === "function") {
+    window.activateTab = function () {
+      var r = _at.apply(this, arguments);
+      setTimeout(resume, 0);
+      return r;
+    };
+  }
 })();
 </script>
 
