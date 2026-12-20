@@ -327,6 +327,8 @@ details.score-det{background:transparent;border:0;padding:0;margin:4px 0}
 details.score-det summary{font-size:14px;color:var(--amber);padding:6px 0;min-height:36px}
 :focus-visible{outline:3px solid var(--amber);outline-offset:2px;border-radius:6px}
 .brand-row{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.top-brand{padding:14px 0 0}
+.top-brand .brand-row{margin-bottom:8px}
 .brand-row img{width:62px;height:62px;border-radius:16px;border:1px solid var(--line);flex:none}
 .brand-row .brand-name{font-size:21px;font-weight:700;line-height:1.4}
 .brand-row .brand-name .en{direction:ltr;unicode-bidi:isolate;color:var(--amber)}
@@ -472,7 +474,7 @@ table.rtable .price-in{min-width:120px}
 #chat-top{max-width:100%;overflow-x:hidden;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin:18px 0 22px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
 #chat-top .chat-top-title{font-size:20px;margin:0 0 4px}
 #chat-top .sec-sub{margin:0 0 14px;font-size:14px}
-@media(max-width:760px){#chat-top{padding:12px;margin:14px 0 16px}#chat-top .chat-log{min-height:270px;max-height:46vh}}
+@media(max-width:760px){#chat-top{padding:12px;margin:12px 0 16px}#chat-top .sec-sub{display:none}#chat-top .chat-log{min-height:190px;max-height:38vh}#chat-top .chat-main{padding:12px;gap:9px}}
 @media(max-width:760px){
   .chat-wrap{grid-template-columns:1fr;gap:10px}
   .chat-side{position:static;max-height:none;flex-direction:row;align-items:center;overflow-x:auto;padding:10px;gap:8px}
@@ -493,7 +495,7 @@ table.rtable .price-in{min-width:120px}
 <body>
 <div class="wrap">
 
-<header class="hero">
+<div class="top-brand">
   <div class="brand-row">
     <img src="assets/icon-192.png" alt="شعار اعلانات نادر" width="62" height="62">
     <div>
@@ -501,15 +503,7 @@ table.rtable .price-in{min-width:120px}
       <div class="brand-sub">إعلانات فيديو احترافية — بلندر وهيجزفيلد وبورتفوليو وعملاء</div>
     </div>
   </div>
-  <h1>اصنع <span class="hl">إعلان فيديو جاهز للنشر</span> من هنا</h1>
-  <p class="lead">ارفع صورة المنتج (أو اشتغل من غير صورة)، اختر قالب، واكتب جملة البيع والمميزات — هتشوف إعلان متحرك قدامك وتقدر تنزّله فيديو للريلز والتيك توك على طول. وبعده أقسام بلندر وهيجزفيلد والعملاء لو عايز تطوّر أكتر.</p>
-    <div class="hero-cards">
-    <div class="hcard"><b>١ — اصنع إعلانك</b><span>صورة منتج + قالب جاهز + نصوصك = معاينة متحركة وفيديو جاهز للتنزيل.</span></div>
-    <div class="hcard"><b>٢ — طوّر ببلندر وهيجزفيلد</b><span>معالج إعلان وسكربت بلندر ومكتبة إضاءة وخامات لما تحب مستوى أعلى.</span></div>
-    <div class="hcard"><b>٣ — اعرض وبِع</b><span>بورتفوليو احترافي، و«صياد العملاء» يلاقيلك محلات وبراندات محتاجة إعلانك ويرتّبهم بدرجة فرصة ورسائل مخصصة.</span></div>
-  </div>
-  </header>
-
+</div>
 <!-- ============ ChatGPT chat ============ -->
 <section class="chat-top" id="chat-top" aria-label="دردشة ChatGPT">
   <h2 class="sec chat-top-title">دردشة ChatGPT</h2>
@@ -551,6 +545,16 @@ table.rtable .price-in{min-width:120px}
     </div>
   </div>
 </section>
+
+<header class="hero">
+  <h1>اصنع <span class="hl">إعلان فيديو جاهز للنشر</span> من هنا</h1>
+  <p class="lead">ارفع صورة المنتج (أو اشتغل من غير صورة)، اختر قالب، واكتب جملة البيع والمميزات — هتشوف إعلان متحرك قدامك وتقدر تنزّله فيديو للريلز والتيك توك على طول. وبعده أقسام بلندر وهيجزفيلد والعملاء لو عايز تطوّر أكتر.</p>
+    <div class="hero-cards">
+    <div class="hcard"><b>١ — اصنع إعلانك</b><span>صورة منتج + قالب جاهز + نصوصك = معاينة متحركة وفيديو جاهز للتنزيل.</span></div>
+    <div class="hcard"><b>٢ — طوّر ببلندر وهيجزفيلد</b><span>معالج إعلان وسكربت بلندر ومكتبة إضاءة وخامات لما تحب مستوى أعلى.</span></div>
+    <div class="hcard"><b>٣ — اعرض وبِع</b><span>بورتفوليو احترافي، و«صياد العملاء» يلاقيلك محلات وبراندات محتاجة إعلانك ويرتّبهم بدرجة فرصة ورسائل مخصصة.</span></div>
+  </div>
+  </header>
 
 <nav class="tabs" id="tabs" aria-label="أقسام التطبيق">
   <div class="tab-groups" role="tablist" aria-label="مجموعات الأقسام">
@@ -2010,7 +2014,7 @@ build()
     </div>
   </div>
 </section>
-<div class="build-stamp" id="app-version" style="margin:26px 0 8px;color:var(--muted);font-size:13px;text-align:center">الإصدار ٣٥ · بناء ٢٠٢٦-١٢-٢٠</div>
+<div class="build-stamp" id="app-version" style="margin:26px 0 8px;color:var(--muted);font-size:13px;text-align:center">الإصدار ٣٦ · بناء ٢٠٢٦-١٢-٢٠</div>
 <div id="update-banner" role="status" aria-live="polite">
   <span>وصل تحديث جديد ✨ بياناتك المحفوظة على الجهاز هتفضل زي ما هي.</span>
   <button type="button" class="btn small" id="update-now">حدّث دلوقتي</button>
