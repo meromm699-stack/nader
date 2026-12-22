@@ -606,6 +606,10 @@ table.rtable .price-in{min-width:120px}
           <button class="btn ghost" id="m-image-remove" style="display:none">شيل الصورة</button>
         </div>
         <p class="note" id="m-image-status">من غير صورة هنستخدم منتج مرسوم حسب القالب. أحلى نتيجة: صورة واضحة للمنتج لوحده على خلفية نضيفة، في نور كويس.</p>
+        <div id="m-bg-row" style="display:none">
+          <p class="note" id="m-bg-status" role="status"></p>
+          <button type="button" class="btn ghost small" id="m-bg-remove">شيل صورة الخلفية</button>
+        </div>
         <div class="grid2">
           <label class="f"><b>طريقة عرض الصورة</b>
             <select id="m-image-fit">
@@ -742,6 +746,20 @@ table.rtable .price-in{min-width:120px}
           <button class="btn ghost" id="m-cover">نزّل صورة غلاف PNG</button>
           <button class="btn ghost" id="m-export-cancel" style="display:none">إلغاء التصدير</button>
         </div>
+        <div id="m-price-gate" class="card" style="display:none;border-color:#c0392b">
+          <p class="note" id="m-price-gate-text" role="alert" style="color:#c0392b"></p>
+          <div class="btn-row">
+            <button type="button" class="btn small" id="m-price-gate-fix">راجع السعرين</button>
+            <button type="button" class="btn ghost small" id="m-price-gate-go">كمّل من غير شارة خصم</button>
+          </div>
+        </div>
+        <div id="m-empty-gate" class="card" style="display:none;border-color:#c0392b">
+          <p class="note" id="m-empty-gate-text" role="alert" style="color:#c0392b"></p>
+          <div class="btn-row">
+            <button type="button" class="btn small" id="m-empty-gate-fix">اكتب بيانات الإعلان</button>
+            <button type="button" class="btn ghost small" id="m-empty-gate-go">كمّل كده</button>
+          </div>
+        </div>
         <div class="progress" id="m-export-progress"><i id="m-export-bar"></i></div>
         <p class="note" id="m-export-status">التصدير بياخد نفس مدة الإعلان تقريبًا وبيحصل على جهازك — سيب الصفحة مفتوحة لحد ما يخلص. لو ما رفعتش صوت، النتيجة صامتة وتقدر تضيف صوت من مكتبة المنصة وانت بتنشر.</p>
         <div id="m-result"></div>
@@ -753,6 +771,7 @@ table.rtable .price-in{min-width:120px}
       <canvas id="ad-canvas" width="1080" height="1920" aria-label="معاينة الإعلان المتحرك بمقاس ⁦1080×1920⁩" style="--ad-ar: 0.5625;"></canvas>
       <div class="preview-controls">
         <button class="btn small" id="m-play">⏸ وقّف</button>
+          <button type="button" class="btn ghost small" id="m-motion" aria-pressed="false">⏸ إيقاف الحركة</button>
         <button class="btn small ghost" id="m-restart">من الأول</button>
         <input type="range" id="m-scrub" min="0" max="1000" value="0" aria-label="التنقل في الإعلان">
         <span class="preview-time" id="m-time">11.0 / 15s</span>
@@ -986,7 +1005,7 @@ table.rtable .price-in{min-width:120px}
 
 <!-- ============ TEST CERTIFICATE ============ -->
 <section class="tab" id="tab-cert">
-  <h2 class="sec">شهادة اختبار «اعلانات نادر» — فحص ١٨ ديسمبر ٢٠٢٦</h2>
+  <h2 class="sec">شهادة اختبار «اعلانات نادر» — الإصدار ٣٩ · فحص ٢١ ديسمبر ٢٠٢٦</h2>
   <p class="sec-sub">دي قائمة الاختبارات اللي اتعملت فعلًا على النسخة دي قبل تسليمها، بنتيجتها. أي حاجة ما اتجربتش مكتوبة صراحة تحت «حدود الاختبار» — مفيش ادعاء اختبار ما حصلش.</p>
   <div class="card">
     <h3>نتائج الاختبارات <span class="tag" id="cert-summary">16 من 18 ناجح</span></h3>
@@ -1968,6 +1987,90 @@ build()
     <input id="h-search" placeholder="دوّر بالاسم أو بكلمة في البرومبت">
     <div id="h-lib" class="hlib"></div>
   </div>
+<div class="card" id="gpt-image-card">
+    <h3>اعمل صورة إعلان بـ ChatGPT <span class="tag">أعلى جودة</span></h3>
+    <p class="note" style="margin-top:0">اختار حاجات بسيطة، وبعدين إما تدوس «اعمل الصورة دلوقتي» فتتعمل بوصلة n8n من هنا، أو تنسخ البرومبت وتلصقه في ChatGPT مجانًا وترفع الصورة. في الحالتين الصورة بتدخل صانع الإعلان على طول، كصورة منتج أو كخلفية.</p>
+    <div class="grid3">
+      <label class="f"><b>المنتج</b>
+        <input id="gpt-img-product" value="عطر عود فخم في إزازة زجاج وغطا دهبي" placeholder="مثال: سيرم فيتامين سي، برجر لحم، ساعة جلد"></label>
+      <label class="f"><b>نوع الصورة</b>
+        <select id="gpt-img-kind">
+          <option value="scene" selected>مشهد إعلاني كامل (الموصى به)</option>
+          <option value="product">المنتج لوحده بخلفية نضيفة</option>
+          <option value="background">خلفية من غير منتج</option>
+        </select></label>
+      <label class="f"><b>الستايل</b>
+        <select id="gpt-img-style">
+          <option value="luxury" selected>فخم دهبي (الموصى به)</option>
+          <option value="clean">نضيف فاتح وبسيط</option>
+          <option value="cinematic">غامق سينمائي</option>
+          <option value="warm">طبيعي دافي</option>
+          <option value="playful">ملوّن ومرح</option>
+          <option value="pro">احترافي هادي</option>
+        </select></label>
+    </div>
+    <div class="grid3">
+      <label class="f"><b>مقاس الصورة</b>
+        <select id="gpt-img-aspect">
+          <option value="9:16" selected>طولي — ريلز / تيك توك</option>
+          <option value="1:1">مربع — بوست</option>
+          <option value="16:9">عرضي — يوتيوب</option>
+        </select></label>
+      <label class="f"><b>الجودة</b>
+        <select id="gpt-img-quality">
+          <option value="max" selected>أعلى جودة ✓ (مختارة جاهز)</option>
+          <option value="fast">سريعة للتجربة بس</option>
+        </select></label>
+      <label class="f"><b>ملاحظة قصيرة (اختياري)</b>
+        <input id="gpt-img-note" placeholder="مثال: دخان عود خفيف، رخام أسود، ورق دهبي"></label>
+    </div>
+    <div class="lbl">برومبت الصورة — انسخه والصقه في ChatGPT</div>
+    <textarea class="master-box img-prompt" id="gpt-img-prompt" readonly dir="rtl" lang="ar" aria-label="برومبت صورة الإعلان الجاهز للنسخ في ChatGPT"></textarea>
+    <div class="btn-row">
+      <button type="button" class="btn" id="gpt-img-copy">انسخ برومبت الصورة ✓</button>
+      <button type="button" class="btn ghost small" id="gpt-img-download">نزّله ملف نصي</button>
+    </div>
+    <div class="lbl">أو اعملها من هنا على طول بوصلة n8n</div>
+    <div class="btn-row" style="margin-top:0">
+      <button type="button" class="btn" id="gpt-img-generate">اعمل الصورة دلوقتي ✨</button>
+    </div>
+    <p class="note" id="gpt-img-gen-status" role="status">كل صورة بتتكلف من رصيد OpenAI اللي على n8n، وفيه حد يومي للصور — فاعمل الصورة لما تكون جاهز لها فعلًا. النسخ واللصق في ChatGPT لسه بديل مجاني في أي وقت.</p>
+    <div id="gpt-img-result" style="display:none">
+      <img id="gpt-img-preview" alt="صورة الإعلان اللي اتعملت" style="display:block;margin:12px auto;max-width:100%;max-height:460px;border-radius:14px;border:1px solid var(--line)">
+      <div class="btn-row" style="justify-content:center">
+        <button type="button" class="btn" id="gpt-img-goto-maker">شوفها في صانع الإعلان 🎬</button>
+        <button type="button" class="btn ghost" id="gpt-img-download-img">نزّل الصورة</button>
+      </div>
+    </div>
+    <details id="gpt-img-settings" style="margin-top:14px">
+      <summary>إعدادات الوصلة (مرة واحدة بس)</summary>
+      <div class="body">
+        <label class="f"><b>لينك الويبهوك من n8n</b>
+          <input id="gpt-img-webhook" type="url" dir="ltr" style="text-align:left" autocomplete="off" spellcheck="false" placeholder="https://…/webhook/…"></label>
+        <label class="f"><b>مفتاح الحماية</b>
+          <input id="gpt-img-key" type="password" dir="ltr" style="text-align:left" autocomplete="off" spellcheck="false" placeholder="المفتاح اللي في ورك فلو n8n"></label>
+        <p class="note" id="gpt-img-conn-status" role="status"></p>
+        <p class="note">اللينك والمفتاح بيتحفظوا على الجهاز ده بس، ومش بيظهروا في كود التطبيق ولا في أي ملف أو تصدير أو مشاركة. ما تحطهمش على جهاز مش بتاعك. الورك فلو في n8n بيستقبل البرومبت والمقاس والجودة، وبيتأكد من المفتاح في هيدر <span class="mono">X-Nader-Key</span>، وبيرجّع الصورة نفسها أو JSON فيه <span class="mono">image</span> بصيغة data URL أو base64، ولازم يسمح بالطلبات من المتصفح (CORS) ويكون فيه حد يومي.</p>
+        <div class="btn-row">
+          <button type="button" class="btn ghost small" id="gpt-img-conn-clear">مسح إعدادات الوصلة</button>
+        </div>
+      </div>
+    </details>
+    <div class="lbl">الصورة خلصت في ChatGPT؟ دخّلها إعلانك</div>
+    <div class="grid2" style="align-items:end">
+      <label class="f" style="margin-bottom:0"><b>الصورة هتتستخدم إزاي؟</b>
+        <select id="gpt-img-use">
+          <option value="product" selected>صورة المنتج في الإعلان</option>
+          <option value="background">خلفية الإعلان كلها</option>
+        </select></label>
+      <div class="upload-row">
+        <label class="btn file-label" style="display:inline-flex;align-items:center;min-height:48px;cursor:pointer">
+          ارفع الصورة اللي عملتها<input type="file" id="gpt-img-file" aria-label="ارفع الصورة اللي عملتها في ChatGPT" accept="image/*"></label>
+      </div>
+    </div>
+    <p class="note" id="gpt-img-status" role="status">أول ما ترفعها هتظهر في معاينة «اصنع إعلانك» على طول، وهتتحفظ مع مشروعك على الجهاز حتى بعد قفل الصفحة.</p>
+    <p class="note"><b>بصراحة:</b> عندك طريقتين. المباشرة: «اعمل الصورة دلوقتي» بيبعت البرومبت لوصلة n8n بتاعتك وكل صورة بتتكلف من رصيد OpenAI وفيه حد يومي. والمجانية: انسخ البرومبت والصقه في حسابك على ChatGPT وارفع الصورة هنا. مفيش أي مفتاح مكتوب في التطبيق نفسه — المفتاح اللي بتكتبه في الإعدادات بيفضل على جهازك بس.</p>
+  </div>
 </section>
 
 <section class="tab" id="tab-prompt">
@@ -2014,7 +2117,7 @@ build()
     </div>
   </div>
 </section>
-<div class="build-stamp" id="app-version" style="margin:26px 0 8px;color:var(--muted);font-size:13px;text-align:center">الإصدار ٣٧ · بناء ٢٠٢٦-١٢-٢٠</div>
+<div class="build-stamp" id="app-version" style="margin:26px 0 8px;color:var(--muted);font-size:13px;text-align:center">الإصدار ٣٩ · بناء ٢٠٢٦-١٢-٢١</div>
 <div id="update-banner" role="status" aria-live="polite">
   <span>وصل تحديث جديد ✨ بياناتك المحفوظة على الجهاز هتفضل زي ما هي.</span>
   <button type="button" class="btn small" id="update-now">حدّث دلوقتي</button>
@@ -4033,6 +4136,7 @@ function activateTab(name, scroll) {
   document.querySelectorAll("section.tab").forEach(function (s) {
     s.classList.toggle("on", s.id === "tab-" + name);
   });
+  if (window.__adResume) setTimeout(window.__adResume, 0);
   var wrapEl = document.querySelector(".tab-subs-wrap");
   if (wrapEl) {
     var shown = 0;
@@ -4596,7 +4700,13 @@ var ad = {
   audioDest: null,
   audioGain: null,
   audioIncluded: false,
-  exportCancelled: false
+  exportCancelled: false,
+  bgImage: null,
+  bgImageData: "",
+  motionOff: false,
+  exportW: 0,
+  exportH: 0,
+  lastDrawStamp: 0
 };
 function adTpl() {
   var r = document.querySelector('input[name="m-template"]:checked');
@@ -4605,12 +4715,18 @@ function adTpl() {
 function adAccent() {
   return ad.accentOverride || adTpl().accent;
 }
-function syncAdCanvasSize() {
+function adFullSize() {
   var parts = ($("m-size").value || "1080x1920").split("x");
-  adCanvas.width = parseInt(parts[0], 10) || 1080;
-  adCanvas.height = parseInt(parts[1], 10) || 1920;
+  return { w: parseInt(parts[0], 10) || 1080, h: parseInt(parts[1], 10) || 1920 };
+}
+function syncAdCanvasSize(full) {
+  var fs = adFullSize();
+  // المعاينة بنص الدقة عشان المعالج والمروحة يهدوا؛ التصدير والغلاف بالدقة الكاملة
+  var k = full ? 1 : 0.5;
+  adCanvas.width = Math.round(fs.w * k);
+  adCanvas.height = Math.round(fs.h * k);
   __tunnel.setStyle(adCanvas, "--ad-ar", (adCanvas.width / adCanvas.height).toFixed(4));
-  __tunnel.setAttr(adCanvas, "aria-label", "معاينة الإعلان المتحرك بمقاس " + "\u2066" + adCanvas.width + "×" + adCanvas.height + "\u2069");
+  __tunnel.setAttr(adCanvas, "aria-label", "معاينة الإعلان المتحرك بمقاس " + "\u2066" + fs.w + "×" + fs.h + "\u2069");
 }
 function adDuration() {
   return parseInt($("m-duration").value, 10) || 15;
@@ -4725,6 +4841,18 @@ function seeded(i) {
   return x - Math.floor(x);
 }
 function drawBackground(ctx, W, H, t, tpl) {
+  if (ad.bgImage && ad.bgImage.complete && ad.bgImage.naturalWidth) {
+    var __sc = Math.max(W / ad.bgImage.naturalWidth, H / ad.bgImage.naturalHeight);
+    var __dw = ad.bgImage.naturalWidth * __sc, __dh = ad.bgImage.naturalHeight * __sc;
+    ctx.drawImage(ad.bgImage, (W - __dw) / 2, (H - __dh) / 2, __dw, __dh);
+    var __scrim = ctx.createLinearGradient(0, 0, 0, H);
+    __scrim.addColorStop(0, "rgba(5,5,10,.58)");
+    __scrim.addColorStop(0.5, "rgba(5,5,10,.34)");
+    __scrim.addColorStop(1, "rgba(5,5,10,.62)");
+    ctx.fillStyle = __scrim;
+    ctx.fillRect(0, 0, W, H);
+    return;
+  }
   var g = ctx.createLinearGradient(0, 0, W, H);
   g.addColorStop(0, tpl.bg1);
   g.addColorStop(1, tpl.bg2);
@@ -5134,15 +5262,10 @@ function priceNumbersInverted(d) {
 }
 
 function parseDiscount(d) {
+  // الشارة بتتحسب من سعرين صالحين بس: مفيش سعرين = مفيش شارة،
+  // حتى لو مكتوبة نسبة خصم — عشان ما تطلعش شارة مضللة من غير سعر.
   var real = realDiscount(d);
-  if (real > 0) return Math.min(95, real);
-  // مفيش سعرين → نستخدم النسبة المكتوبة بس لو مفيش سعرين نقدر نحسب منهم
-  var now = priceNumber(d.price), before = priceNumber(d.oldPrice);
-  if (now != null && before != null) return 0;
-  var n = parseInt(d.discount, 10);
-  if (!isNaN(n) && n > 0) return Math.min(95, n);
-  var m = String(d.price + " " + d.offer).match(/(\d{1,2})\s*[٪%]/);
-  return m ? parseInt(m[1], 10) : 0;
+  return real > 0 ? Math.min(95, real) : 0;
 }
 function drawDiscountBadge(ctx, d, cx, cy, u, tpl) {
   var pct = parseDiscount(d);
@@ -5269,7 +5392,7 @@ function drawAdFrame(t) {
   ctx.save();
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   var __sq = !vert && !land;
-  drawDiscountBadge(ctx, d, land ? W * 0.085 : __sq ? W * 0.13 : W * 0.155, H * (vert ? 0.905 : __sq ? 0.93 : 0.80), u * (__sq ? 0.78 : 1), tpl);
+  drawDiscountBadge(ctx, d, land ? W * 0.085 : __sq ? W * 0.13 : W * 0.155, H * (vert ? 0.885 : __sq ? 0.875 : 0.80), u * (__sq ? 0.78 : 1), tpl);
   ctx.restore();
   var dotY = H * (vert ? 0.132 : 0.94);
   for (var k = 0; k < 5; k++) {
@@ -5303,7 +5426,7 @@ function drawScene(ctx, scene, p, t, W, H, u, vert, land, tpl, d, alpha) {
     var prodTop = py - prodH * pS / 2;
     var hookSize = (land ? 82 : 98) * u;
     var layout = textLayout(ctx, d.hook, hookMaxW, hookSize, 3, 1.28);
-    var hookTop = H * (vert ? 0.155 : 0.14);
+    var hookTop = H * (vert ? 0.165 : land ? 0.15 : 0.16);
     var pillY = hookTop + 34 * u;
     var hookY = pillY + 58 * u + layout.height / 2;
     var hookGuard = 0;
@@ -5348,14 +5471,14 @@ function drawScene(ctx, scene, p, t, W, H, u, vert, land, tpl, d, alpha) {
     var nx = land ? W * 0.71 : cx;
     var nameSize = (vert ? 88 : 72) * u;
     var nameLayout = textLayout(ctx, d.product, land ? W * 0.50 : W * 0.86, nameSize, 2, 1.25);
-    var ny = H * (vert ? 0.155 : 0.095) + nameLayout.height / 2;
+    var ny = H * (vert ? 0.165 : land ? 0.12 : 0.135) + nameLayout.height / 2;
     ctx.save();
     ctx.translate(0, (1 - inE) * 30 * u);
     drawNamePlate(ctx, d.product, nx, ny, land ? W * 0.50 : W * 0.86, nameSize, u, 700);
     if (d.features[0]) drawText(ctx, d.features[0], nx, ny + nameLayout.height / 2 + 62 * u, land ? W * 0.46 : W * 0.78, 46 * u, tpl.dark ? tpl.muted : "#4a2436", 600, 1, 1.3);
     ctx.restore();
   } else if (scene === 2) {
-    drawText(ctx, "ليه هتحبه؟", land ? W * 0.66 : cx, H * (vert ? 0.165 : sq ? 0.09 : 0.14), land ? W * 0.52 : W * 0.80, 74 * u, tpl.ink, 700, 1, 1.25);
+    drawText(ctx, "ليه هتحبه؟", land ? W * 0.66 : cx, H * (vert ? 0.165 : sq ? 0.125 : 0.14), land ? W * 0.52 : W * 0.80, 74 * u, tpl.ink, 700, 1, 1.25);
     var sx = land ? W * 0.20 : cx,
       sy = land ? H * 0.55 : H * (vert ? 0.34 : 0.30);
     drawProduct(ctx, sx, sy, (land ? 350 : 420) * u * (sq ? 0.70 : sqK), (land ? 455 : 520) * u * (sq ? 0.70 : sqK), Math.sin(t * 0.7) * 0.012, t, tpl);
@@ -5397,7 +5520,7 @@ function drawScene(ctx, scene, p, t, W, H, u, vert, land, tpl, d, alpha) {
       ctx.restore();
     });
   } else if (scene === 3) {
-    drawNamePlate(ctx, d.product, land ? W * 0.70 : cx, H * (vert ? 0.165 : 0.10), land ? W * 0.50 : W * 0.84, (vert ? 62 : 56) * u, u, 700);
+    drawNamePlate(ctx, d.product, land ? W * 0.70 : cx, H * (vert ? 0.165 : 0.125), land ? W * 0.50 : W * 0.84, (vert ? 62 : 56) * u, u, 700);
     var px3 = land ? W * 0.34 : cx,
       py3 = land ? H * 0.52 : H * (vert ? 0.455 : 0.38);
     var burst = lerp(0.92, 1.02, easeOut(p / 0.35));
@@ -5429,7 +5552,7 @@ function drawScene(ctx, scene, p, t, W, H, u, vert, land, tpl, d, alpha) {
     var subSize = (land ? 46 : sq ? 40 : 46) * u;
     var brandMaxW = land ? W * 0.50 : W * 0.86;
     var brandLayout = textLayout(ctx, d.brand, brandMaxW, brandSize, 2, 1.25);
-    var brandY = H * (vert ? 0.115 : sq ? 0.075 : 0.13) + brandLayout.height / 2;
+    var brandY = H * (vert ? 0.13 : sq ? 0.115 : 0.14) + brandLayout.height / 2;
     var brandTopMin = H * 0.03 + brandLayout.height / 2 + 20 * u;
     if (brandY < brandTopMin) brandY = brandTopMin;
     ctx.save();
@@ -5466,12 +5589,31 @@ function adSyncUI() {
     $("m-export-status").textContent = "بنصدّر الفيديو… " + arDigits(pct) + "٪ — سيب الصفحة مفتوحة.";
   }
 }
+function adPreviewNeeded() {
+  if (ad.exporting) return true;
+  if (document.hidden) return false;
+  var sec = document.getElementById("tab-maker");
+  if (sec && sec.className.indexOf("on") < 0) return false;
+  var el = document.getElementById("ad-canvas");
+  if (!el || !el.getBoundingClientRect) return true;
+  var r = el.getBoundingClientRect();
+  if (!r.width || !r.height) return false;
+  var vh = window.innerHeight || 0;
+  return r.bottom > -120 && r.top < vh + 120;
+}
 function adTick(stamp) {
   if (!ad.playing) return;
+  if (!adPreviewNeeded()) { ad.raf = 0; ad.lastStamp = 0; return; }
   if (!ad.lastStamp) ad.lastStamp = stamp;
   var dt = (stamp - ad.lastStamp) / 1000;
   ad.lastStamp = stamp;
   ad.elapsed += dt * adSpeed();
+  // حد أقصى ٢٤ فريم في الثانية للمعاينة — التصدير بس بكامل القوة
+  if (!ad.exporting && stamp - (ad.lastDrawStamp || 0) < 41) {
+    ad.raf = requestAnimationFrame(adTick);
+    return;
+  }
+  ad.lastDrawStamp = stamp;
   var dur = adDuration();
   if (ad.elapsed >= dur) {
     if (ad.exporting) {
@@ -5488,6 +5630,7 @@ function adTick(stamp) {
   ad.raf = requestAnimationFrame(adTick);
 }
 function adPlay(on) {
+  if (on && ad.motionOff && !ad.exporting) on = false;
   ad.playing = on;
   ad.lastStamp = 0;
   cancelAnimationFrame(ad.raf);
@@ -5532,7 +5675,7 @@ function updateFormatNote() {
   var actualTxt = (Math.round(actual * 10) / 10).toString().replace(/\.0$/, "");
   var fmt = ad.mime.indexOf("video/mp4") === 0 ? "MP4" : "WebM";
   var audioText = ad.audioFile ? withAudio ? " والصوت المرفوع هيتركب على الفيديو." : " ⚠ المتصفح ده مش بيدعم تركيب الصوت هنا، فالتصدير هيكون صامت رغم رفع الصوت." : " من غير ملف صوت، النتيجة هتكون صامتة.";
-  note.textContent = "التصدير هيكون " + fmt + " بمقاس عرض " + arDigits(adCanvas.width) + " × طول " + arDigits(adCanvas.height) + " والمدة النهائية للفيديو حوالي " + arDigits(actualTxt) + " ثانية" + (adSpeed() !== 1 ? " (مدة الإعلان " + arDigits(adDuration()) + " ثانية ÷ سرعة " + arDigits(adSpeed()) + " — السرعة الأعلى بتقصّر الفيديو، والأهدى بتطوّله)." : ".") + audioText + (fmt === "WebM" ? " لو منصة رفضت WebM، حوّله MP4 بأي محوّل مجاني أو جرّب متصفحًا يدعم MP4." : "");
+  note.textContent = "التصدير هيكون " + fmt + " بمقاس عرض " + arDigits(adFullSize().w) + " × طول " + arDigits(adFullSize().h) + " والمدة النهائية للفيديو حوالي " + arDigits(actualTxt) + " ثانية" + (adSpeed() !== 1 ? " (مدة الإعلان " + arDigits(adDuration()) + " ثانية ÷ سرعة " + arDigits(adSpeed()) + " — السرعة الأعلى بتقصّر الفيديو، والأهدى بتطوّله)." : ".") + audioText + (fmt === "WebM" ? " لو منصة رفضت WebM، حوّله MP4 بأي محوّل مجاني أو جرّب متصفحًا يدعم MP4." : "");
 }
 function prepareAudioTrack() {
   if (!ad.audioFile || !audioExportSupported()) return null;
@@ -5571,12 +5714,61 @@ function stopExportAudio() {
     } catch (e) {}
   }
 }
+
+function invalidateExportResult() {
+  if (ad.exporting) return;
+  var r = $("m-result");
+  if (r && r.innerHTML) __tunnel.setInnerHTML(r, "", "innerHTML");
+  if (ad.resultUrl) { try { URL.revokeObjectURL(ad.resultUrl); } catch (e) {} ad.resultUrl = ""; }
+  var st = $("m-export-status");
+  if (st && /خلص/.test(st.textContent || "")) st.textContent = "غيّرت حاجة في الإعلان — صدّر تاني عشان النتيجة تبقى على آخر تعديل.";
+}
+function emptyAdProblem() {
+  var d = adData();
+  var has = $("m-product").value.trim() || $("m-brand").value.trim() || $("m-hook").value.trim() ||
+    d.features.length || d.price || ad.imageData || ad.bgImageData;
+  return has ? "" : "الإعلان فاضي: ما كتبتش اسم منتج ولا هوك ولا مميزات ولا سعر، فالفيديو هيطلع بكلام عام. اكتب بياناتك الأول، أو كمّل كده لو قصدك تجربة.";
+}
+function priceGateProblem() {
+  var d = adData();
+  var now = priceNumber(d.price), before = priceNumber(d.oldPrice);
+  var typed = parseInt(d.discount, 10);
+  if (now != null && before != null && now >= before)
+    return "السعرين مقلوبين: الحالي (" + d.price + ") أكبر من اللي قبل الخصم (" + d.oldPrice + ")، فمفيش خصم حقيقي ومش هتظهر شارة. راجع السعرين، أو كمّل من غير شارة خصم.";
+  if (!isNaN(typed) && typed > 0 && realDiscount(d) === 0)
+    return "مكتوبة نسبة خصم " + typed + "٪ بس مفيش سعرين صالحين يتحسب منهم، فالشارة مش هتظهر عشان ما تبقاش مضللة. اكتب السعر الحالي والسعر قبل الخصم، أو كمّل من غير شارة خصم.";
+  return "";
+}
+var __gateBypass = false;
 function startExport() {
   if (ad.exporting) return;
+  if (!__gateBypass) {
+    var pp = priceGateProblem();
+    if (pp) {
+      $("m-price-gate-text").textContent = pp;
+      __tunnel.setStyle($("m-price-gate"), "display", "block");
+      $("m-price-gate").scrollIntoView({ behavior: "smooth", block: "center" });
+      return;
+    }
+    var ep = emptyAdProblem();
+    if (ep) {
+      $("m-empty-gate-text").textContent = ep;
+      __tunnel.setStyle($("m-empty-gate"), "display", "block");
+      $("m-empty-gate").scrollIntoView({ behavior: "smooth", block: "center" });
+      return;
+    }
+  }
+  __gateBypass = false;
+  __tunnel.setStyle($("m-price-gate"), "display", "none");
+  __tunnel.setStyle($("m-empty-gate"), "display", "none");
   if (!adCanvas.captureStream || !detectMime(false)) {
     updateFormatNote();
     return;
   }
+  syncAdCanvasSize(true);
+  ad.exportW = adCanvas.width;
+  ad.exportH = adCanvas.height;
+  drawAdFrame(0);
   var audioTrack = prepareAudioTrack();
   ad.audioIncluded = !!audioTrack;
   ad.mime = detectMime(ad.audioIncluded) || detectMime(false);
@@ -5659,6 +5851,7 @@ function cancelExport() {
 }
 function showExportResult() {
   ad.exporting = false;
+  syncAdCanvasSize(false);
   $("m-export").disabled = false;
   $("m-play").disabled = false;
   $("m-cover").disabled = false;
@@ -5687,7 +5880,7 @@ function showExportResult() {
   var sizeMb = (blob.size / 1048576).toFixed(1);
   var soundText = ad.audioIncluded ? "بالصوت المرفوع ✓" : ad.audioFile ? "⚠ صامت رغم رفع الصوت — المتصفح ما دعمش تركيبه" : "صامت — ما اترفعش ملف صوت";
   $("m-export-status").textContent = "خلص ✓ الفيديو جاهز تحت — شوفه واسمعه ونزّله وانشره.";
-  __tunnel.setInnerHTML($("m-result"), '<video controls playsinline src="' + ad.resultUrl + '"></video>' + '<div class="btn-row" style="justify-content:center">' + '<a class="btn" style="text-decoration:none;display:inline-flex;align-items:center;min-height:46px" ' + 'href="' + ad.resultUrl + '" download="my-ad.' + ext + '">نزّل الفيديو (' + ext.toUpperCase() + ')</a></div>' + '<p class="note" style="text-align:center">الصيغة: ' + ext.toUpperCase() + ' · المقاس: عرض ' + arDigits(adCanvas.width) + ' × طول ' + arDigits(adCanvas.height) + ' ' + ' · المدة: حوالي ' + arDigits((adDuration() / adSpeed()).toFixed(0)) + ' ثانية · الحجم: ' + arDigits(sizeMb) + ' ميجا · الصوت: ' + soundText + '</p>', "innerHTML");
+  __tunnel.setInnerHTML($("m-result"), '<video controls playsinline src="' + ad.resultUrl + '"></video>' + '<div class="btn-row" style="justify-content:center">' + '<a class="btn" style="text-decoration:none;display:inline-flex;align-items:center;min-height:46px" ' + 'href="' + ad.resultUrl + '" download="my-ad.' + ext + '">نزّل الفيديو (' + ext.toUpperCase() + ')</a></div>' + '<p class="note" style="text-align:center">الصيغة: ' + ext.toUpperCase() + ' · المقاس: عرض ' + arDigits(ad.exportW || adFullSize().w) + ' × طول ' + arDigits(ad.exportH || adFullSize().h) + ' ' + ' · المدة: حوالي ' + arDigits((adDuration() / adSpeed()).toFixed(0)) + ' ثانية · الحجم: ' + arDigits(sizeMb) + ' ميجا · الصوت: ' + soundText + '</p>', "innerHTML");
   toast("الفيديو جاهز 🎬");
   ad.elapsed = 0;
   drawAdFrame(0.6);
@@ -5708,7 +5901,7 @@ var HOOK_IDEAS = [function (p) {
 }];
 function syncHookCount() {
   var n = $("m-hook").value.length;
-  $("m-hook-count").textContent = n.toLocaleString("ar-EG") + " / ٩٠ حرف — الهوك القصير أقوى، والنص بيتصغر تلقائيًا لو طال.";
+  $("m-hook-count").textContent = n.toLocaleString("ar-EG") + " / ٩٠ حرف — الهوك القصير أقوى، والنص بيتصغر تلقائيًا لو طال." + (n >= 90 ? " ⚠ وصلت لآخر حد، وأي حرف زيادة هيتقطع — اختصر الهوك." : "");
 }
 function setAdImageFromData(dataUrl, label) {
   var img = __tunnel.Image();
@@ -5809,10 +6002,16 @@ function initMaker() {
         (!isNaN(typed) && typed > 0 && Math.abs(typed - real) > 2 ? " (النسبة المكتوبة " + typed + "٪ مش مطابقة — الشارة بتتحسب من الأرقام)" : "");
       return;
     }
+    var typed = parseInt(d.discount, 10);
+    if (!isNaN(typed) && typed > 0) {
+      el.style.color = "#c0392b";
+      el.textContent = "مكتوبة نسبة خصم " + typed + "٪ بس مفيش سعرين صالحين، فشارة الخصم مش هتظهر. اكتبي السعر الحالي والسعر قبل الخصم عشان تتحسب صح.";
+      return;
+    }
     el.style.color = "";
     el.textContent = "";
   }
-  ["m-price", "m-oldPrice", "m-discount"].forEach(function (id) {
+  ["m-price", "m-old-price", "m-discount"].forEach(function (id) {
     var el = $(id);
     if (!el) return;
     el.addEventListener("input", updatePriceNote);
@@ -5905,13 +6104,70 @@ function initMaker() {
     adSyncUI();
   });
   $("m-export").addEventListener("click", startExport);
+  $("m-price-gate-fix").addEventListener("click", function () {
+    __tunnel.setStyle($("m-price-gate"), "display", "none");
+    $("m-price").focus();
+    $("m-price").scrollIntoView({ behavior: "smooth", block: "center" });
+  });
+  $("m-price-gate-go").addEventListener("click", function () { __gateBypass = true; startExport(); });
+  $("m-empty-gate-fix").addEventListener("click", function () {
+    __tunnel.setStyle($("m-empty-gate"), "display", "none");
+    $("m-product").focus();
+    $("m-product").scrollIntoView({ behavior: "smooth", block: "center" });
+  });
+  $("m-empty-gate-go").addEventListener("click", function () { __gateBypass = true; startExport(); });
+  // أي تغيير في بيانات الإعلان يلغي نتيجة تصدير قديمة
+  var __makerSec = $("tab-maker");
+  if (__makerSec) {
+    __makerSec.addEventListener("input", invalidateExportResult);
+    __makerSec.addEventListener("change", invalidateExportResult);
+  }
+  var __clearBtn = $("clear-saved");
+  if (__clearBtn) __clearBtn.addEventListener("click", function () { setTimeout(invalidateExportResult, 60); });
+  // زرار إيقاف الحركة + احترام تقليل الحركة
+  function syncMotionButton() {
+    var b = $("m-motion");
+    if (!b) return;
+    b.textContent = ad.motionOff ? "▶ شغّل الحركة" : "⏸ إيقاف الحركة";
+    b.setAttribute("aria-pressed", ad.motionOff ? "true" : "false");
+  }
+  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) ad.motionOff = true;
+  syncMotionButton();
+  $("m-motion").addEventListener("click", function () {
+    ad.motionOff = !ad.motionOff;
+    syncMotionButton();
+    if (ad.motionOff) { adPlay(false); drawAdFrame(ad.elapsed); }
+    else adPlay(true);
+  });
+  function __adResume() {
+    if (!ad.playing || ad.raf || ad.motionOff) return;
+    if (!adPreviewNeeded()) return;
+    ad.lastStamp = 0;
+    ad.raf = requestAnimationFrame(adTick);
+  }
+  window.__adResume = __adResume;
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) __adResume(); });
+  window.addEventListener("scroll", __adResume, { passive: true });
+  window.addEventListener("resize", __adResume);
+  window.addEventListener("focus", __adResume);
+  $("m-bg-remove").addEventListener("click", function () {
+    ad.bgImage = null;
+    ad.bgImageData = "";
+    __tunnel.setStyle($("m-bg-row"), "display", "none");
+    invalidateExportResult();
+    adRedraw();
+    if (typeof scheduleSave === "function") scheduleSave();
+  });
   $("m-export-cancel").addEventListener("click", cancelExport);
   $("m-cover").addEventListener("click", function () {
     var wasPlaying = ad.playing;
     adPlay(false);
+    syncAdCanvasSize(true);
     drawAdFrame(adDuration() * 0.16);
     adCanvas.toBlob(function (blob) {
       if (!blob) {
+        syncAdCanvasSize(false);
+        drawAdFrame(ad.elapsed);
         toast("صورة الغلاف ما طلعتش، جرّب تاني");
         return;
       }
@@ -5925,6 +6181,7 @@ function initMaker() {
         a.remove();
       }, 400);
       toast("صورة الغلاف نزلت ✓");
+      syncAdCanvasSize(false);
       drawAdFrame(ad.elapsed);
       if (wasPlaying) adPlay(true);
     }, "image/png");
@@ -6327,8 +6584,8 @@ function initQa() {
   });
   renderQa();
 }
-var CERT_TESTS = [["١) البورتفوليو — إضافة وتعديل وحذف وتثبيت", "في متصفح الاختبار: الضغط من غير عنوان أظهر سبب الرفض بالعربي ووجّه التركيز لخانة العنوان. بعدها اتضافت ٣ أعمال فعليًا وظهرت في المعاينة فورًا، واتثبّت عمل في «أفضل الأعمال»، واتعدّل عنوان عمل تاني وظهر التعديل، واتحذف عمل ثالث. صفر فشل صامت.", "ناجح ✓"], ["٢) الحفظ التلقائي بعد إعادة التحميل", "بعد إضافة الأعمال والاسم، اتعادت تحميل الصفحة فرجع الاسم والـ٣ أعمال والقسم الحالي من حفظ الجهاز، وظهرت رسالة الاسترجاع. الحفظ يشمل مسودة صانع الإعلان والبورتفوليو والمشاريع والعملاء والتقدم، وفيه زر مسح بتأكيد من خطوتين.", "ناجح ✓"], ["٣) التنقل بالمجموعات", "التنقل بقى ٤ مجموعات واضحة (اصنع/طوّر/اعرض/شغل) وأقسام فرعية بتتلف في صفوف من غير قص. فحص المتصفح على موبايل 390px وكمبيوتر 1440px: صفر Overflow أفقي وصفر عناصر مقصوصة وصفر أخطاء كونسول، والتبويب النشط دهبي واضح.", "ناجح ✓"], ["٤) تصدير قالب العطر فعليًا", "إعلان عطر ١٠ ثواني اتصدّر في متصفح الاختبار وظهرت معاينة الفيديو ورابط تنزيل MP4 بمقاس 1080×1920. من غير ملف صوت، النتيجة اتوصفت صراحة إنها صامتة.", "ناجح ✓"], ["٥) قالب العرض والتخفيض بعد الإصلاح", "اتفحص مشهد السعر والقفلة بصريًا واتصدّر القالب فعليًا: المنتج كبير وحاضر في المشهدين، دايرة خصم رقمية صغيرة في ركن آمن، شريط السعر سطر واحد «٨٣٠ جنيه · بدل ١١٠٠ جنيه» من غير لف، والقفلة فيها البراند والسعر وزر النداء ورقم التواصل بترتيب صحيح.", "ناجح ✓"], ["٦) الهوك والتقييم الذاتي", "اقتراح الهوك بقى له زر تراجع يرجّع نص المستخدم، والهوك له حد أقصى ٩٠ حرف وعدّاد وتصغير تلقائي للنص من غير تداخل مع شارة البراند. التقييم الذاتي بيبدأ «غير مقيّم» ٠٪، وكل بنوده «لسه ما قيّمتش» لحد ما المستخدم يقيّم بنفسه.", "ناجح ✓"], ["٧) صياد العملاء — مزامنة النشاط", "اتغيّر نشاط البحث إلى «كافيهات ومطاعم» واتضاف عميل اختبار من غير لمس خانة نشاط العميل، فطلعت درجة فرصته ٧٧/١٠٠ وهي درجة الكافيهات بالحساب (نشاط ٢٢ + صفحة نشيطة ٢٠ + ضعف واضح ٢٠ + قرب ١٥)، مش درجة العطور. الرسائل بتتبني على نشاط العميل المسجل نفسه.", "ناجح ✓"], ["٨) منتقي زاوية الكاميرا", "اتفحصت ٢٤ تركيبة آليًا (٦ منتجات × ٤ أهداف) وكلها طلعت زاوية وعدسة وحركة وسبب. هدف الهوك للأكل بقى زاوية بطل ٤٥° بعدسة 50mm واقتراب سريع يبين الطبق والبخار، مش ماكرو يخفي الأكلة.", "ناجح ✓"], ["٩) فحوص آلية للمحتوى المولّد", "٧٢ تركيبة برومبت (٦ منتجات × ٦ لقطات × بصورة/من غير) صفر عربي جواها، وبرومبت ضعيف خد ٠/١٠٠ في الفاحص. روابط بحث صياد العملاء ٨٠٠ رابط https، ورسائله ١٩٢ رسالة من غير بلايسهولدرات أو قيم ناقصة.", "ناجح ✓"], ["١٠) البلايسهولدرات ومعاينة النموذج", "ما بقاش فيه [اسمك] أو [اسم المحل] أو «اسمك هنا» في أي نص مولّد. معاينة البورتفوليو من غير بيانات بتقول صراحة «نموذج للمعاينة فقط» وبتعرض وصفًا عامًا بدل ما تبان عميلًا حقيقيًا.", "ناجح ✓"], ["١١) الصورة والصوت الاختياريان", "تحكم الصورة (احتواء/ملء، حجم، تحريك يمين وشمال وفوق وتحت، إعادة ضبط) والصوت (رفع، مستوى، إزالة، تحذير صامت) موجود ومربوط بالتصدير. رفع ملف حقيقي من جهاز المستخدم ما اتجربش بأداة الاختبار الآلي، فده تأكيده أول تجربة على الجهاز.", "جزئي — موضّح تحت"], ["١٢) مقاسات المعاينة التلاتة وأرقامها", "اتبدّل المقاس فعليًا في متصفح الاختبار: المربع \u20661080×1080\u2069 ظهر مربعًا كاملًا من غير فراغات سودا ولا قص للمنتج، والعرضي \u20661920×1080\u2069 ظهر عريضًا، والطولي \u20661080×1920\u2069 رجع طوليًا. أرقام المقاس معزولة باتجاه LTR فبتتقرأ صح في كل النصوص والقوائم.", "ناجح ✓"], ["١٣) تباين اسم المنتج في القوالب", "اتفحص مشهد ظهور المنتج بصريًا في كوزمتكس الناعم والعرض والتخفيض والساعة: اسم المنتج أبيض على لوحة داكنة في التلاتة، مقروء بوضوح ومش محجوب بحزام الساعة ولا بالوردي ولا بالأصفر. اللوحة الداكنة مطبقة في القوالب الستة وفي مشاهد الظهور والسعر والقفلة.", "ناجح ✓"], ["١٤) اللون المخصص ما بيتمسحش", "اتختار لون أخضر مخصص وبعدين اتبدّل القالب لعطر فخم: اللون فضل أخضر في المعاينة وظهر تنبيه «القالب اتغيّر ولونك المخصص فضل زي ما هو»، والرجوع للون القالب بقى بزر صريح بس.", "ناجح ✓"], ["١٥) تاريخ التسليم الغلط بيترفض", "اتكتب ميعاد تسليم بسنة 52026 واتداس «ضيف المشروع»: المشروع ما اتضافش وظهرت رسالة عربي واضحة إن السنة لازم تكون بين ٢٠٢٠ و١٠ سنين قدام، والتركيز راح لخانة التاريخ. التواريخ المستوردة أو المسترجعة الغلط بتتنضف تلقائيًا.", "ناجح ✓"], ["١٦) السرعة والمدة النهائية", "مدة ١٠ ثواني بسرعة ١٫٢٥ ظهر قبل التصدير: «المدة النهائية للفيديو حوالي 8 ثانية (مدة الإعلان 10 ثانية ÷ سرعة 1.25)»، وخيارات السرعة مكتوب جنبها إن الأسرع بيقصّر الفيديو والأهدى بيطوّله.", "ناجح ✓"], ["١٧) خدمات البورتفوليو وشريط التبويبات", "خدمتين في البورتفوليو ظهروا كل واحدة في سطر وبطاقة لوحدها في المعاينة. على عرض لاب كل تبويبات المجموعة باينة من غير تمرير، وآخر تبويب في مجموعة «شغل» (صياد العملاء) اتداس وفتح؛ ولو الشاشة ضاقت وبقى فيه تبويبات مخفية، الشريط بيتمرر بعجلة الماوس والسحب بالماوس وأسهم على الطرفين وشريط تمرير باين، والتبويب النشط بيتمرر لمكانه تلقائيًا.", "ناجح ✓"], ["١٨) زر التثبيت وشريط التحديث", "زر «ثبّت التطبيق» باين في أول شاشة، والضغط عليه في متصفح الاختبار (اللي ما عرضش تثبيتًا) فتح شرح الإضافة للشاشة الرئيسية لآيفون وأندرويد والكمبيوتر؛ ولو المتصفح عرض التثبيت بيفتح نافذته، وبعد التثبيت الزر بيقول «مثبت ✓». التحديث التلقائي بيفحص عند الفتح وكل ٣٠ دقيقة وبيعرض شريط «وصل تحديث جديد» بزراري «حدّث دلوقتي» و«بعدين»، وبيحفظ البيانات قبل أي تحديث فما بتضيعش. التثبيت والأوفلاين الفعليين بيتأكدوا بعد الرفع على موبايل المستخدمة.", "جزئي — موضّح تحت"]];
-var CERT_LIMITS = ["رفع صورة منتج أو ملف صوت حقيقي من موبايل المستخدم ما اتجربش هنا لأن أداة الاختبار الآلي ما بتملاش حقول الملفات؛ اتجرب مسار المنتج المرسوم والتصدير والتحذيرات، وأول رفع على الجهاز هو التأكيد النهائي. تركيب الصوت بيحصل بس لو المتصفح يدعم تسجيل الصوت مع الصورة، ولو لا، التطبيق بيحذّر إن النتيجة صامتة.", "التثبيت الفعلي على الشاشة الرئيسية والشغل أوفلاين والتحديث التلقائي على الاستضافة الحقيقية بيتأكدوا بعد الرفع على موبايل المستخدمة، لأنهم بيحتاجوا الموقع المرفوع نفسه؛ هنا اتجرب زر التثبيت وشرحه ومنطق شريط التحديث والحفظ قبله. ملف sw.js لازم يبقى جنب index.html في الجذر ونسخته تتغير مع كل تحديث، وmanifest بأيقونات 192 و512 وmaskable واسم «اعلانات نادر».", "البرومبتات ما اتولّدتش فعليًا جوه هيجزفيلد (بيحتاج حساب ورصيد)، وسكربتات بلندر ما اشتغلتش جوه برنامج بلندر نفسه؛ اتفحصت صياغتها وتركيباتها آليًا واتراجعت ضد التوثيق الرسمي، وأول توليد وتشغيل حقيقيين عند المستخدم.", "صيغة الفيديو على جهاز المستخدم ممكن تكون MP4 أو WebM حسب المتصفح، والتطبيق بيقول الصيغة وحالة الصوت قبل التصدير وبعده. الحفظ التلقائي على نفس الجهاز والمتصفح؛ التصدير/الاستيراد هو النسخة الاحتياطية للنقل أو لو اتمسحت بيانات المتصفح.", "صياد العملاء ما بيستخرجش بيانات خاصة ومش بيعمل scraping: روابطه بحث عامة، والمستخدم بيسجّل بيانات العمل المنشورة علنًا بنفسه، وفتح واتساب بيجهّز الرسالة بس والإرسال قراره بعد مراجعتها وتخصيصها."];
+var CERT_TESTS = [["١) تصدير فعلي من التلات مقاسات", "في متصفح حقيقي ٢١ ديسمبر: اتصدّر إعلان ١٠ ثواني طولي 1080×1920 (٢٫٣ ميجا، ١٠٫٠١ ثانية) ومربع 1080×1080 (١٫٩ ميجا، ١٠٫٠٦) وعرضي 1920×1080 (٢٫٧ ميجا، ١٠٫٠٨)، واتفحص أول وآخر فريم من الملفات نفسها: البراند والهوك والمنتج والسعر والشارة كلهم جوه الكادر في التلاتة.", "ناجح ✓"], ["٢) شارة الخصم من غير سعر", "نسبة خصم ٩٠٪ من غير أي سعر: الشارة ما ظهرتش، وظهر تحذير عربي، والتصدير وقف عند بوابة «راجع السعرين / كمّل من غير شارة خصم». الشارة بتتحسب من سعرين صالحين بس.", "ناجح ✓"], ["٣) نتيجة تصدير قديمة", "بعد كل تصدير من التلات مقاسات، تغيير الهوك شال النتيجة القديمة ورابط التنزيل وظهر تنبيه «صدّر تاني».", "ناجح ✓"], ["٤) المروحة والأداء", "المعاينة بنص الدقة وبحد أقصى ٢٤ فريم: اتقاس ٤٢ رسمة في ٢٫١ ثانية وهي باينة، وصفر رسم في قسم تاني، وصفر والصفحة مخفية، وصفر مع «إيقاف الحركة»، وبترجع تشتغل لما تبان. التصدير والغلاف بالدقة الكاملة.", "ناجح ✓"], ["٥) صورة إعلان بـChatGPT", "برومبت صورة بأعلى جودة اتولّد، ووصلة n8n اتجربت بمحاكاة من غير أي طلب مدفوع: الصورة رجعت ودخلت الإعلان، والمفتاح التجريبي فضل على الجهاز بس ومظهرش في الصفحة، ومسح الإعدادات شاله.", "ناجح ✓"], ["٦) إضافات النسخة الحية محفوظة", "دردشة ChatGPT، مساعد البرومبتات، البرومبت الاحترافي، مكتبة البرومبتات، التحديث التلقائي وحماية الشغل، الجداول المتجاوبة، ملاحظات المقاس والمدة والسعر — كلها موجودة، والتبويبات الـ١٥ اتفتحت كلها من غير خطأ.", "ناجح ✓"], ["٧) موبايل وأخطاء", "عرض موبايل 390px: صفر Overflow أفقي. صفر أخطاء صفحة في الاختبار (غير أيقونات وخط خارجي مش موجودين في بيئة الاختبار المحلية).", "ناجح ✓"], ["٨) اللي لسه ما اتجربش", "طلب صورة حقيقي مدفوع من الوصلة، تجربة اللاب الحقيقي للمروحة، رفع صورة وصوت حقيقيين من الجهاز، والتثبيت والأوفلاين بعد الرفع — دي تأكيدها أول تجربة حقيقية.", "جزئي — موضّح تحت"]];
+var CERT_LIMITS = ["طلب توليد صورة حقيقي من وصلة n8n ما اتعملش في الاختبار عشان ما يتصرفش من رصيد OpenAI؛ اتجربت المحاكاة بس. أول صورة حقيقية بعد تفعيل الورك فلو هي التأكيد.", "هدوء المروحة على اللاب الحقيقي بيتأكد بتجربة الجهاز نفسه؛ اللي اتقاس هنا عدد مرات الرسم والدقة في متصفح الاختبار.", "رفع صورة منتج أو ملف صوت حقيقي من الجهاز، والتثبيت على الموبايل والأوفلاين، بيتأكدوا بعد الرفع على الجهاز الحقيقي."];
 function renderCert() {
   var passed = CERT_TESTS.filter(function (t) {
     return t[2] === "ناجح ✓";
@@ -8021,6 +8278,7 @@ function collectState() {
       showPrice: ad.showPrice,
       accentOverride: ad.accentOverride,
       imageData: ad.imageData,
+      bgImageData: ad.bgImageData,
       hookBefore: ad.hookBefore,
       hookIdx: ad.hookIdx
     }
@@ -8122,6 +8380,7 @@ function restoreState() {
     ad.hookBefore = state.ad.hookBefore || "";
     ad.hookIdx = parseInt(state.ad.hookIdx, 10) || 0;
     if (state.ad.imageData && pfSafeImg(state.ad.imageData)) setAdImageFromData(state.ad.imageData, "صورة المنتج اتسترجعت من حفظ الجهاز ✓");
+    if (state.ad.bgImageData && pfSafeImg(state.ad.bgImageData) && typeof setAdBackgroundFromData === "function") setAdBackgroundFromData(state.ad.bgImageData, "صورة الخلفية اتسترجعت من حفظ الجهاز ✓");
   }
   syncAdCanvasSize();
   $("m-accent").value = ad.accentOverride || adTpl().accent;
@@ -8328,7 +8587,288 @@ if ("serviceWorker" in navigator && window.self === window.top && /^https?:$/.te
       window.location.replace(window.location.pathname + "?v=" + Date.now());
     });
   });
-}</script>
+}
+/* ===== v39: صورة إعلان بـChatGPT — توليد بوصلة n8n أو نسخ ولصق ===== */
+var GPT_STYLES={
+ luxury:{ar:"فخم دهبي",en:"luxury gold and deep black, premium cinematic product film look"},
+ clean:{ar:"نضيف فاتح وبسيط",en:"clean bright minimal look, soft daylight, lots of negative space"},
+ cinematic:{ar:"غامق سينمائي",en:"dark cinematic mood, dramatic rim light, deep shadows"},
+ warm:{ar:"طبيعي دافي",en:"warm natural look, golden-hour window light, cozy real-life setting"},
+ playful:{ar:"ملوّن ومرح",en:"colorful playful look, bold saturated colors, energetic pop style"},
+ pro:{ar:"احترافي هادي",en:"calm professional look, neutral tones, clean corporate product style"}
+};
+var IMG_CONN_KEY="nader-img-connection-v1";
+var IMG_ASPECTS={
+ "9:16":{ar:"طولي 9:16 (ريلز / تيك توك)",px:"1080x1920",
+   en:"vertical 9:16 portrait composition, exactly 1080x1920 pixels",
+   space:"clean empty space in the top third for the headline and in the bottom fifth for the price and call to action"},
+ "1:1":{ar:"مربع 1:1 (بوست)",px:"1080x1080",
+   en:"square 1:1 composition, exactly 1080x1080 pixels",
+   space:"clean empty space along the top edge for the headline and along the bottom edge for the price"},
+ "16:9":{ar:"عرضي 16:9 (يوتيوب)",px:"1920x1080",
+   en:"wide 16:9 landscape composition, exactly 1920x1080 pixels",
+   space:"the subject on one side and clean empty space on the other side for the headline and price"}
+};
+function setAdBackgroundFromData(dataUrl,label){
+ var img=new Image();
+ img.onload=function(){
+   ad.bgImage=img;ad.bgImageData=dataUrl;
+   $("m-bg-row").style.display="";
+   $("m-bg-status").textContent=label||
+     "فيه صورة خلفية شغالة على الإعلان ✓ النص أبيض فوقها عشان يفضل مقروء.";
+   adRedraw();
+ };
+ img.onerror=function(){toast("صورة الخلفية دي ما اتقرتش، جرّب صورة تانية");};
+ img.src=dataUrl;
+}
+function gptImageInput(){
+ return {product:($("gpt-img-product").value||"").trim()||"المنتج",
+  kind:$("gpt-img-kind").value,style:$("gpt-img-style").value,
+  aspect:$("gpt-img-aspect").value,quality:$("gpt-img-quality").value,
+  note:($("gpt-img-note").value||"").trim()};
+}
+function buildImagePrompt(o){
+ var st=GPT_STYLES[o.style]||GPT_STYLES.luxury;
+ var asp=IMG_ASPECTS[o.aspect]||IMG_ASPECTS["9:16"];
+ var lines=[];
+ if(o.kind==="background"){
+   lines.push("اعمل لي صورة خلفية إعلان احترافية من غير أي منتج، لمنتج هو: "+o.product+".");
+   lines.push("المشهد: منصة عرض فاضية في النص (سطح أو قاعدة شيك) حوالينها ديكور وإضاءة إعلانية، والنص فاضي تمامًا عشان هحط صورة المنتج عليه بعدين. ممنوع أي منتج أو إزازة أو علبة في الصورة.");
+ }else if(o.kind==="product"){
+   lines.push("اعمل لي صورة منتج احترافية للمنتج ده لوحده: "+o.product+".");
+   lines.push("المنتج كبير وواضح في نص الكادر بالظبط، على خلفية نضيفة سادة وناعمة من غير ديكور مشتت، وحوافه حادة وواضحة عشان أقدر أستخدمه في إعلان على طول.");
+ }else{
+   lines.push("اعمل لي صورة مشهد إعلاني كامل للمنتج ده: "+o.product+".");
+   lines.push("المنتج هو البطل: كبير وواضح وحاضر في نص الكادر، على منصة عرض شيك وحوالينه ديكور قليل ومدروس يخدم المنتج وما يسرقش العين منه.");
+ }
+ lines.push("الستايل: "+st.ar+" — "+st.en+".");
+ lines.push("المقاس بالظبط: "+asp.ar+"، "+asp.en+". ما تغيّرش المقاس ولا تقص الصورة.");
+ lines.push("مساحة النص: سيب "+asp.space+" — المساحات دي فاضية ونضيفة عشان هكتب عليها كلام الإعلان بعدين.");
+ lines.push("الإضاءة: إضاءة إعلانية احترافية، نور رئيسي ناعم وخط نور خلفي يرسم حواف المنتج، ظلال ناعمة، وانعكاس شيك على السطح. Commercial advertising lighting, soft key light, strong rim light, 85mm lens, f/4, sharp focus on the product.");
+ if(o.quality==="max")
+   lines.push("الجودة: أعلى جودة ممكنة وأعلى تفاصيل — خامات حقيقية، تفاصيل دقيقة باينة، ألوان غنية وصحيحة، من غير ضوضاء ولا تشويش ولا ضبابية. Highest quality, ultra detailed, photorealistic commercial product photography, crisp textures, no noise, no blur.");
+ else
+   lines.push("الجودة: جودة سريعة للتجربة بس، بس المنتج يفضل واضح وحاد.");
+ if(o.note)lines.push("ملاحظة مني لازم تتحقق: "+o.note+".");
+ lines.push("ممنوع نهائيًا: أي كلام أو حروف أو أرقام أو أسعار مكتوبة في الصورة، أي لوجو أو علامة تجارية (مشوهة أو حقيقية)، أيدي أو أصابع أو وشوش زيادة، منتج مشوه أو مكرر، عناصر مقصوصة عند الحواف، وعلامة مائية. No text, no letters, no numbers, no logo, no watermark, no hands, no extra fingers, no faces, no deformed or duplicated product, nothing cropped at the edges.");
+ lines.push("لو اسم المنتج بالعربي، افهمه ونفّذ الصورة على أساسه من غير ما تكتب أي كلمة عربي أو إنجليزي جوه الصورة.");
+ return lines.join("\n");
+}
+function renderGptImage(){
+ var box=$("gpt-img-prompt");if(!box)return;
+ box.value=buildImagePrompt(gptImageInput());
+}
+function imgConnLoad(){
+ try{
+   var raw=localStorage.getItem(IMG_CONN_KEY);
+   var c=raw?JSON.parse(raw):null;
+   return {url:(c&&c.url)||"",key:(c&&c.key)||""};
+ }catch(e){return {url:"",key:""};}
+}
+function imgConnSave(){
+ var c={url:$("gpt-img-webhook").value.trim(),key:$("gpt-img-key").value};
+ try{localStorage.setItem(IMG_CONN_KEY,JSON.stringify(c));}catch(e){}
+ syncImgConnStatus();
+}
+function syncImgConnStatus(){
+ var el=$("gpt-img-conn-status");if(!el)return;
+ var c=imgConnLoad();
+ el.textContent=(c.url&&c.key)
+  ?"الوصلة متظبطة على الجهاز ده ✓ اللينك والمفتاح محفوظين هنا بس، ومش بيظهروا في أي ملف أو تصدير."
+  :"لسه الوصلة مش متظبطة — حط لينك الويبهوك ومفتاح الحماية مرة واحدة، أو استخدم النسخ واللصق المجاني.";
+}
+function imgGenStatus(msg,ok){
+ var el=$("gpt-img-gen-status");
+ el.textContent=msg;
+ el.className="note"+(ok===false?" warn":"");
+}
+function normalizeImageData(dataUrl,cb){
+ var img=new Image();
+ img.onload=function(){
+   var max=1600,sc=Math.min(1,max/Math.max(img.naturalWidth,img.naturalHeight));
+   if(sc>=1&&dataUrl.length<2000000){cb(dataUrl);return;}
+   var c=document.createElement("canvas");
+   c.width=Math.round(img.naturalWidth*sc);c.height=Math.round(img.naturalHeight*sc);
+   c.getContext("2d").drawImage(img,0,0,c.width,c.height);
+   cb(c.toDataURL("image/jpeg",0.88));
+ };
+ img.onerror=function(){cb("");};
+ img.src=dataUrl;
+}
+var gptLastImage="";
+function useGeneratedImage(dataUrl,sourceLabel){
+ normalizeImageData(dataUrl,function(clean){
+   if(!clean){imgGenStatus("الصورة وصلت بس ما اتقرتش كصورة صحيحة. جرّب تاني، أو استخدم النسخ واللصق وارفع الصورة بنفسك.",false);return;}
+   gptLastImage=clean;
+   var use=$("gpt-img-use").value;
+   if(use==="background")
+     setAdBackgroundFromData(clean,"صورة الخلفية دخلت الإعلان ✓ النص أبيض فوقها عشان يفضل مقروء.");
+   else
+     setAdImageFromData(clean,"الصورة دخلت الإعلان كصورة منتج ✓ تقدر تكبّرها وتحرّكها من التحكم اللي تحت.");
+   $("gpt-img-preview").src=clean;
+   $("gpt-img-result").style.display="";
+   $("gpt-img-status").textContent=sourceLabel+" ودخلت صانع الإعلان "+
+     (use==="background"?"كخلفية":"كصورة منتج")+"، واتحفظت مع مشروعك على الجهاز ✓";
+   imgGenStatus(sourceLabel+" ✓ شوفها تحت، أو نزّلها، أو افتح صانع الإعلان وصدّر الفيديو.",true);
+   scheduleSave();
+ });
+}
+function imageFromWebhookResponse(res){
+ var type=(res.headers.get("content-type")||"").toLowerCase();
+ if(type.indexOf("image/")===0){
+   return res.blob().then(function(b){
+     return new Promise(function(resolve){
+       var r=new FileReader();
+       r.onload=function(){resolve(r.result);};
+       r.onerror=function(){resolve("");};
+       r.readAsDataURL(b);
+     });
+   });
+ }
+ return res.text().then(function(text){
+   var data=null;
+   try{data=JSON.parse(text);}catch(e){}
+   if(Array.isArray(data))data=data[0];
+   if(data&&data.data&&!data.image)data=data.data;
+   if(!data)return "";
+   var v=data.image||data.image_base64||data.imageData||data.base64||data.b64_json||data.url||data.imageUrl||"";
+   if(!v||typeof v!=="string")return "";
+   if(/^data:image\//.test(v))return v;
+   if(/^https?:\/\//.test(v)){
+     return fetch(v).then(function(r){
+       if(!r.ok)throw new Error("img-url");
+       return r.blob();
+     }).then(function(b){
+       return new Promise(function(resolve){
+         var r=new FileReader();
+         r.onload=function(){resolve(r.result);};
+         r.onerror=function(){resolve("");};
+         r.readAsDataURL(b);
+       });
+     });
+   }
+   if(/^[A-Za-z0-9+/=]+$/.test(v.replace(/\s/g,""))&&v.length>20)
+     return "data:image/png;base64,"+v.replace(/\s/g,"");
+   return "";
+ });
+}
+var imgGenBusy=false;
+function generateAdImage(){
+ if(imgGenBusy)return;
+ var c=imgConnLoad();
+ if(!c.url||!c.key){
+   imgGenStatus("الوصلة مش متظبطة لسه. افتح «إعدادات الوصلة» تحت وحط لينك الويبهوك ومفتاح الحماية مرة واحدة — أو انسخ البرومبت والصقه في ChatGPT مجانًا وارفع الصورة هنا.",false);
+   var det=$("gpt-img-settings");if(det)det.open=true;
+   return;
+ }
+ if(!/^https:\/\//i.test(c.url)&&!/^http:\/\/(localhost|127\.0\.0\.1)(:|\/|$)/i.test(c.url)){
+   imgGenStatus("لينك الوصلة لازم يبدأ بـ https:// عشان المفتاح يتبعت بأمان. راجع اللينك في إعدادات الوصلة.",false);
+   return;
+ }
+ var o=gptImageInput(),asp=IMG_ASPECTS[o.aspect]||IMG_ASPECTS["9:16"];
+ var btn=$("gpt-img-generate");
+ imgGenBusy=true;btn.disabled=true;btn.textContent="بنعمل الصورة…";
+ var started=Date.now();
+ imgGenStatus("بنعمل الصورة دلوقتي على أعلى جودة… ده بياخد عادة من نص دقيقة لدقيقتين، سيب الصفحة مفتوحة.",true);
+ var ticker=setInterval(function(){
+   var sec=Math.round((Date.now()-started)/1000);
+   imgGenStatus("بنعمل الصورة… عدى "+arDigits(sec)+" ثانية. سيب الصفحة مفتوحة لحد ما تخلص.",true);
+ },5000);
+ function done(){
+   clearInterval(ticker);imgGenBusy=false;
+   btn.disabled=false;btn.textContent="اعمل الصورة دلوقتي ✨";
+ }
+ var ctrl=window.AbortController?new AbortController():null;
+ var timer=ctrl?setTimeout(function(){ctrl.abort();},180000):0;
+ fetch(c.url,{
+   method:"POST",
+   headers:{"Content-Type":"application/json",
+     "X-Nader-Key":c.key,"Authorization":"Bearer "+c.key},
+   body:JSON.stringify({
+     prompt:buildImagePrompt(o),product:o.product,kind:o.kind,
+     style:o.style,aspect:o.aspect,size:(o.aspect==="1:1"?"square":o.aspect==="16:9"?"landscape":"portrait"),px:asp.px,
+     quality:o.quality==="max"?"high":"low",note:o.note,
+     source:"اعلانات nader"}),
+   signal:ctrl?ctrl.signal:undefined
+ }).then(function(res){
+   clearTimeout(timer);
+   if(res.status===401||res.status===403){
+     done();imgGenStatus("مفتاح الحماية غلط أو الوصلة رفضت الطلب. راجع المفتاح في إعدادات الوصلة، واتأكد إنه نفس المفتاح اللي في ورك فلو n8n. النسخ واللصق شغال كبديل مجاني.",false);return null;
+   }
+   if(res.status===429){
+     done();imgGenStatus("الحد اليومي للصور خلص النهاردة. جرّب بكرة، أو اعمل الصورة بالنسخ واللصق في ChatGPT وارفعها هنا.",false);return null;
+   }
+   if(!res.ok){
+     done();imgGenStatus("السيرفر رد بخطأ ("+res.status+"). اتأكد إن ورك فلو الصور في n8n شغال ومفعّل، وجرّب تاني. النسخ واللصق شغال كبديل مجاني.",false);return null;
+   }
+   return imageFromWebhookResponse(res);
+ }).then(function(dataUrl){
+   if(dataUrl===null)return;
+   done();
+   if(!dataUrl){
+     imgGenStatus("السيرفر رد بس من غير صورة مفهومة. الورك فلو لازم يرجّع الصورة نفسها أو JSON فيه image بصيغة data URL أو base64. النسخ واللصق شغال كبديل مجاني.",false);
+     return;
+   }
+   useGeneratedImage(dataUrl,"الصورة اتعملت من الوصلة");
+ }).catch(function(err){
+   clearTimeout(timer);done();
+   if(err&&err.name==="AbortError")
+     imgGenStatus("السيرفر ما ردش في ٣ دقايق فوقفنا الطلب. ممكن الصورة تكون بتتعمل لسه على السيرفر — استنى شوية وجرّب تاني، أو استخدم النسخ واللصق.",false);
+   else
+     imgGenStatus("السيرفر ما ردش. اتأكد إن اللينك صح، وإن ورك فلو n8n مفعّل وبيسمح بالطلبات من المتصفح (CORS)، وإن النت شغال. النسخ واللصق شغال كبديل مجاني.",false);
+ });
+}
+function initGptImage(){
+ ["gpt-img-product","gpt-img-kind","gpt-img-style","gpt-img-aspect",
+  "gpt-img-quality","gpt-img-note"].forEach(function(id){
+   $(id).addEventListener("input",renderGptImage);
+   $(id).addEventListener("change",renderGptImage);});
+ $("gpt-img-kind").addEventListener("change",function(){
+   $("gpt-img-use").value=this.value==="background"?"background":"product";});
+ $("gpt-img-copy").addEventListener("click",function(){
+   copyText($("gpt-img-prompt").value,"برومبت الصورة اتنسخ ✓ الصقه في ChatGPT");});
+ $("gpt-img-download").addEventListener("click",function(){
+   download("chatgpt-image-prompt.txt",$("gpt-img-prompt").value);});
+ $("gpt-img-generate").addEventListener("click",generateAdImage);
+ $("gpt-img-file").addEventListener("change",function(e){
+   var f=e.target.files[0];e.target.value="";
+   if(!f)return;
+   if(f.type.indexOf("image/")!==0){toast("الملف ده مش صورة");return;}
+   if(fileTooBig(f,25))return;
+   readImageFile(f,function(dataUrl){
+     useGeneratedImage(dataUrl,"الصورة اللي رفعتها وصلت");
+   },1920);});
+ $("gpt-img-download-img").addEventListener("click",function(){
+   if(!gptLastImage)return;
+   var a=document.createElement("a");
+   a.href=gptLastImage;
+   a.download="nader-ad-image."+(gptLastImage.indexOf("image/png")>-1?"png":"jpg");
+   document.body.appendChild(a);a.click();
+   setTimeout(function(){a.remove();},300);});
+ $("gpt-img-goto-maker").addEventListener("click",function(){
+   activateTab("maker");});
+ /* connection settings: this device only, never the project state */
+ var c=imgConnLoad();
+ $("gpt-img-webhook").value=c.url;$("gpt-img-key").value=c.key;
+ ["gpt-img-webhook","gpt-img-key"].forEach(function(id){
+   $(id).addEventListener("input",imgConnSave);
+   $(id).addEventListener("change",imgConnSave);});
+ $("gpt-img-conn-clear").addEventListener("click",function(){
+   try{localStorage.removeItem(IMG_CONN_KEY);}catch(e){}
+   $("gpt-img-webhook").value="";$("gpt-img-key").value="";
+   syncImgConnStatus();toast("إعدادات الوصلة اتمسحت من الجهاز ده ✓");});
+ syncImgConnStatus();
+ renderGptImage();
+}
+
+initGptImage();
+
+window.ad = ad; window.adTick = adTick; window.adPlay = adPlay;
+window.activateTab = activateTab; window.drawAdFrame = drawAdFrame;
+window.adDuration = adDuration; window.parseDiscount = parseDiscount; window.adData = adData;
+window.setAdBackgroundFromData = setAdBackgroundFromData;
+syncAdCanvasSize(false); adRedraw();
+</script>
 
 <script>
 /* ===== تحديث تلقائي: النسخة الحية غير اللي شغالة → تحديث وريلود مرة واحدة ===== */
@@ -9090,4 +9630,10 @@ if ("serviceWorker" in navigator && window.self === window.top && /^https?:$/.te
   renderAll();
 })();
 </script>
+<style id="v39-fixes">
+/* v39: sticky tabs must not cover headings */
+section[id^="tab-"],section[id^="tab-"] h2,section[id^="tab-"] h3{scroll-margin-top:150px}
+/* v39: Arabic letters must stay connected in text boxes and cards */
+textarea,input,select,.card,.hcard{overflow-wrap:break-word;word-break:normal}
+</style>
 </body></html>
