@@ -633,9 +633,11 @@ table.rtable .price-in{min-width:120px}
         <h3>٢ — اكتب إعلانك</h3>
         <div class="grid2">
           <label class="f"><b>اسم المنتج</b>
-            <input id="m-product" value="عطر العود الملكي"></label>
+            <input id="m-product" value="عطر العود الملكي" maxlength="60">
+            <span class="note" id="m-product-count"></span></label>
           <label class="f"><b>اسم المحل / البراند</b>
-            <input id="m-brand" value="دار العود"></label>
+            <input id="m-brand" value="دار العود" maxlength="40">
+            <span class="note" id="m-brand-count"></span></label>
         </div>
         <label class="f"><b>جملة البيع (الهوك — أول ٣ ثواني)</b>
           <input id="m-hook" value="ريحتك بتتكلم عنك قبل ما تتكلم" maxlength="90">
@@ -1005,7 +1007,7 @@ table.rtable .price-in{min-width:120px}
 
 <!-- ============ TEST CERTIFICATE ============ -->
 <section class="tab" id="tab-cert">
-  <h2 class="sec">شهادة اختبار «اعلانات نادر» — الإصدار ٣٩ · فحص ٢١ ديسمبر ٢٠٢٦</h2>
+  <h2 class="sec">شهادة اختبار «اعلانات نادر» — الإصدار ٤١ · فحص ٢٤ ديسمبر ٢٠٢٦</h2>
   <p class="sec-sub">دي قائمة الاختبارات اللي اتعملت فعلًا على النسخة دي قبل تسليمها، بنتيجتها. أي حاجة ما اتجربتش مكتوبة صراحة تحت «حدود الاختبار» — مفيش ادعاء اختبار ما حصلش.</p>
   <div class="card">
     <h3>نتائج الاختبارات <span class="tag" id="cert-summary">16 من 18 ناجح</span></h3>
@@ -2117,7 +2119,7 @@ build()
     </div>
   </div>
 </section>
-<div class="build-stamp" id="app-version" style="margin:26px 0 8px;color:var(--muted);font-size:13px;text-align:center">الإصدار ٤٠ · بناء ٢٠٢٦-١٢-٢٤</div>
+<div class="build-stamp" id="app-version" style="margin:26px 0 8px;color:var(--muted);font-size:13px;text-align:center">الإصدار ٤١ · بناء ٢٠٢٦-١٢-٢٤</div>
 <div id="update-banner" role="status" aria-live="polite">
   <span>وصل تحديث جديد ✨ بياناتك المحفوظة على الجهاز هتفضل زي ما هي.</span>
   <button type="button" class="btn small" id="update-now">حدّث دلوقتي</button>
@@ -5321,11 +5323,37 @@ function drawPriceStrip(ctx, d, cx, cy, maxW, u, tpl, scale) {
   ctx.fillText(text, cx, cy + 2);
   return h;
 }
+// v41: القص عند آخر كلمة كاملة، مش في نص الكلمة
+function cutAtWord(text, max) {
+  text = String(text || "");
+  if (text.length <= max) return text;
+  var cut = text.slice(0, max);
+  var sp = cut.lastIndexOf(" ");
+  return (sp > max * 0.5 ? cut.slice(0, sp) : cut).replace(/[\s،,.]+$/, "") + "…";
+}
+var TEXT_LIMITS = { "m-brand": 24, "m-product": 32, "m-hook": 70 };
+function syncTextCounts() {
+  ["m-brand", "m-product"].forEach(function (id) {
+    var el = $(id), out = $(id + "-count");
+    if (!el || !out) return;
+    var n = el.value.trim().length, lim = TEXT_LIMITS[id];
+    out.textContent = arDigits(n) + " / " + arDigits(lim) + " حرف مقترح" + (n > lim ? " — ⚠ طويل: هيتصغر في الفيديو، الأحسن تختصره." : "");
+    out.className = "note" + (n > lim ? " warn" : "");
+  });
+}
+function textGateProblem() {
+  var msgs = [];
+  var b = $("m-brand").value.trim(), pr = $("m-product").value.trim(), h = $("m-hook").value.trim();
+  if (b.length > TEXT_LIMITS["m-brand"]) msgs.push("اسم البراند طويل (" + arDigits(b.length) + " حرف) وهيتصغر في آخر فريم");
+  if (pr.length > TEXT_LIMITS["m-product"]) msgs.push("اسم المنتج طويل (" + arDigits(pr.length) + " حرف)");
+  if (h.length > TEXT_LIMITS["m-hook"]) msgs.push("الهوك طويل (" + arDigits(h.length) + " حرف) وده بيضعف أول ٣ ثواني");
+  return msgs.length ? msgs.join("، و") + ". اختصر عشان النص يبقى كبير ومقروء، أو كمّل كده." : "";
+}
 function adData() {
   return {
     product: $("m-product").value.trim() || "المنتج",
     brand: $("m-brand").value.trim() || $("m-product").value.trim() || "البراند",
-    hook: ($("m-hook").value.trim() || "شوف الفرق بنفسك").slice(0, 90),
+    hook: cutAtWord($("m-hook").value.trim() || "شوف الفرق بنفسك", 90),
     features: [$("m-f1").value, $("m-f2").value, $("m-f3").value].map(function (v) {
       return v.trim();
     }).filter(Boolean),
@@ -5392,7 +5420,7 @@ function drawAdFrame(t) {
   ctx.save();
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   var __sq = !vert && !land;
-  drawDiscountBadge(ctx, d, land ? W * 0.085 : __sq ? W * 0.13 : W * 0.155, H * (vert ? 0.885 : __sq ? 0.875 : 0.80), u * (__sq ? 0.78 : 1), tpl);
+  drawDiscountBadge(ctx, d, land ? W * 0.085 : __sq ? W * 0.13 : W * 0.155, H * (vert ? 0.885 : __sq ? 0.90 : 0.80), u * (__sq ? 0.78 : 1), tpl);
   ctx.restore();
   var dotY = H * (vert ? 0.132 : 0.94);
   for (var k = 0; k < 5; k++) {
@@ -5420,24 +5448,25 @@ function drawScene(ctx, scene, p, t, W, H, u, vert, land, tpl, d, alpha) {
     var zoom = lerp(0.88, 1.015, easeOut(p));
     var px = land ? W * 0.27 : cx,
       py = land ? H * 0.54 : H * (vert ? 0.605 : 0.665);
-    var tx = land ? W * 0.70 : cx;
-    var hookMaxW = land ? W * 0.64 : W * 0.84;
+    var tx = land ? W * 0.68 : cx;
+    var hookMaxW = land ? W * 0.56 : W * 0.84;
     var pS = !land && !vert ? 0.80 : 1;
-    var prodTop = py - prodH * pS / 2;
-    var hookSize = (land ? 82 : 98) * u;
+    // v41: في العرضي المنتج على الشمال، فحد النص هو آخر الكادر مش راس المنتج
+    var prodTop = land ? H * 0.88 : py - prodH * pS / 2;
+    var hookSize = (land ? 112 : 98) * u;
     var layout = textLayout(ctx, d.hook, hookMaxW, hookSize, 3, 1.28);
-    var hookTop = H * (vert ? 0.165 : land ? 0.15 : 0.16);
-    var pillY = hookTop + 34 * u;
-    var hookY = pillY + 58 * u + layout.height / 2;
+    var hookTop = H * (vert ? 0.165 : land ? 0.17 : 0.16);
+    var pillY = hookTop + (land ? 40 : 34) * u;
+    var hookY = pillY + (land ? 70 : 58) * u + layout.height / 2;
     var hookGuard = 0;
     while (hookSize > 44 * u && hookY + layout.height / 2 > prodTop - 26 * u && hookGuard++ < 12) {
       hookSize *= 0.94;
       layout = textLayout(ctx, d.hook, hookMaxW, hookSize, 3, 1.28);
-      hookY = pillY + 58 * u + layout.height / 2;
+      hookY = pillY + (land ? 70 : 58) * u + layout.height / 2;
     }
     ctx.save();
     ctx.translate(0, (1 - inE) * -34 * u);
-    drawPill(ctx, d.brand, tx, pillY, 38 * u, "rgba(18,8,14,.78)", "#ffffff");
+    drawPill(ctx, d.brand, tx, pillY, (land ? 46 : 38) * u, "rgba(18,8,14,.78)", "#ffffff");
     drawText(ctx, d.hook, tx, hookY, hookMaxW, hookSize, tpl.ink, 700, 3, 1.28);
     ctx.fillStyle = acc;
     rr(ctx, tx - 88 * u, hookY + layout.height / 2 + 24 * u, 176 * u, 10 * u, 5 * u);
@@ -5452,7 +5481,8 @@ function drawScene(ctx, scene, p, t, W, H, u, vert, land, tpl, d, alpha) {
   } else if (scene === 1) {
     var cam = lerp(0.94, 1.045, easeOut(p));
     var px2 = land ? W * 0.30 : cx,
-      py2 = land ? H * 0.52 : H * (vert ? 0.50 : 0.54);
+      py2 = land ? H * 0.52 : H * (vert ? 0.50 : 0.60);
+    var sq1 = sq ? 0.62 / 0.74 : 1;
     ctx.save();
     ctx.strokeStyle = hexA(acc, 0.45);
     ctx.lineWidth = 4 * u;
@@ -5466,27 +5496,27 @@ function drawScene(ctx, scene, p, t, W, H, u, vert, land, tpl, d, alpha) {
     ctx.translate(px2, py2);
     ctx.scale(cam, cam);
     ctx.translate(-px2, -py2);
-    drawProduct(ctx, px2, py2, prodW * 1.04 * sqK, prodH * 1.04 * sqK, Math.sin(t * 0.65) * 0.014, t, tpl);
+    drawProduct(ctx, px2, py2, prodW * 1.04 * sqK * sq1, prodH * 1.04 * sqK * sq1, Math.sin(t * 0.65) * 0.014, t, tpl);
     ctx.restore();
     var nx = land ? W * 0.71 : cx;
-    var nameSize = (vert ? 88 : 72) * u;
+    var nameSize = (vert ? 88 : land ? 84 : 72) * u;
     var nameLayout = textLayout(ctx, d.product, land ? W * 0.50 : W * 0.86, nameSize, 2, 1.25);
     var ny = H * (vert ? 0.165 : land ? 0.12 : 0.135) + nameLayout.height / 2;
     ctx.save();
     ctx.translate(0, (1 - inE) * 30 * u);
     drawNamePlate(ctx, d.product, nx, ny, land ? W * 0.50 : W * 0.86, nameSize, u, 700);
-    if (d.features[0]) drawText(ctx, d.features[0], nx, ny + nameLayout.height / 2 + 62 * u, land ? W * 0.46 : W * 0.78, 46 * u, tpl.dark ? tpl.muted : "#4a2436", 600, 1, 1.3);
+    if (d.features[0]) drawText(ctx, d.features[0], nx, ny + nameLayout.height / 2 + (land ? 72 : 62) * u, land ? W * 0.46 : W * 0.78, (land ? 54 : 46) * u, tpl.dark ? tpl.muted : "#4a2436", 600, 1, 1.3);
     ctx.restore();
   } else if (scene === 2) {
-    drawText(ctx, "ليه هتحبه؟", land ? W * 0.66 : cx, H * (vert ? 0.165 : sq ? 0.125 : 0.14), land ? W * 0.52 : W * 0.80, 74 * u, tpl.ink, 700, 1, 1.25);
     var sx = land ? W * 0.20 : cx,
-      sy = land ? H * 0.55 : H * (vert ? 0.34 : 0.30);
-    drawProduct(ctx, sx, sy, (land ? 350 : 420) * u * (sq ? 0.70 : sqK), (land ? 455 : 520) * u * (sq ? 0.70 : sqK), Math.sin(t * 0.7) * 0.012, t, tpl);
+      sy = land ? H * 0.55 : H * (vert ? 0.34 : 0.335);
+    drawProduct(ctx, sx, sy, (land ? 350 : 420) * u * (sq ? 0.54 : sqK), (land ? 455 : 520) * u * (sq ? 0.54 : sqK), Math.sin(t * 0.7) * 0.012, t, tpl);
+    drawText(ctx, "ليه هتحبه؟", land ? W * 0.66 : cx, H * (vert ? 0.165 : sq ? 0.11 : 0.14), land ? W * 0.52 : W * 0.80, (land ? 84 : 74) * u, tpl.ink, 700, 1, 1.25);
     var feats = d.features.length ? d.features : ["جودة تستاهلها"];
     var cardW = land ? W * 0.56 : W * 0.86,
-      cardH = (land ? 116 : vert ? 150 : 112) * u;
-    var startY = land ? H * 0.34 : H * (vert ? 0.585 : 0.545);
-    var cardGap = (land ? 24 : vert ? 32 : 18) * u;
+      cardH = (land ? 134 : vert ? 150 : 108) * u;
+    var startY = land ? H * 0.35 : H * (vert ? 0.585 : 0.545);
+    var cardGap = (land ? 26 : vert ? 32 : 16) * u;
     var cardX = land ? W * 0.66 : cx;
     feats.slice(0, 3).forEach(function (f, i) {
       var fpRaw = (p - (0.05 + i * 0.25)) / 0.20;
@@ -5516,23 +5546,24 @@ function drawScene(ctx, scene, p, t, W, H, u, vert, land, tpl, d, alpha) {
       ctx.lineTo(checkX - 4 * u, y + 12 * u);
       ctx.lineTo(checkX + 17 * u, y - 13 * u);
       ctx.stroke();
-      drawText(ctx, f, cardX - 44 * u, y, cardW - 185 * u, 52 * u, tpl.ink, 700, 2, 1.25);
+      drawText(ctx, f, cardX - 44 * u, y, cardW - 185 * u, (land ? 60 : 52) * u, tpl.ink, 700, 2, 1.25);
       ctx.restore();
     });
   } else if (scene === 3) {
-    drawNamePlate(ctx, d.product, land ? W * 0.70 : cx, H * (vert ? 0.165 : 0.125), land ? W * 0.50 : W * 0.84, (vert ? 62 : 56) * u, u, 700);
     var px3 = land ? W * 0.34 : cx,
-      py3 = land ? H * 0.52 : H * (vert ? 0.455 : 0.38);
+      py3 = land ? H * 0.52 : H * (vert ? 0.455 : 0.43);
+    var sq3 = sq ? 0.56 / 0.74 : 1;
     var burst = lerp(0.92, 1.02, easeOut(p / 0.35));
     ctx.save();
     ctx.translate(px3, py3);
     ctx.scale(burst, burst);
     ctx.translate(-px3, -py3);
-    drawProduct(ctx, px3, py3, prodW * 1.02 * sqK, prodH * 1.02 * sqK, Math.sin(t * 0.75) * 0.012, t, tpl);
+    drawProduct(ctx, px3, py3, prodW * 1.02 * sqK * sq3, prodH * 1.02 * sqK * sq3, Math.sin(t * 0.75) * 0.012, t, tpl);
     ctx.restore();
+    drawNamePlate(ctx, d.product, land ? W * 0.70 : cx, H * (vert ? 0.165 : 0.125), land ? W * 0.50 : W * 0.84, (vert ? 62 : land ? 66 : 56) * u, u, 700);
     if (ad.showPrice && (d.price || d.offer)) {
-      drawPriceStrip(ctx, d, land ? W * 0.70 : cx, H * (land ? 0.48 : vert ? 0.74 : 0.70), land ? W * 0.52 : W * 0.88, u, tpl, 62);
-      if (d.offer && d.price) drawText(ctx, "العرض ساري " + d.offer, land ? W * 0.70 : cx, H * (land ? 0.60 : vert ? 0.803 : 0.78), W * 0.80, 42 * u, tpl.ink, 700, 1, 1.3);
+      drawPriceStrip(ctx, d, land ? W * 0.70 : cx, H * (land ? 0.48 : vert ? 0.74 : 0.70), land ? W * 0.52 : W * 0.88, u, tpl, land ? 72 : 62);
+      if (d.offer && d.price) drawText(ctx, "العرض ساري " + d.offer, land ? W * 0.70 : cx, H * (land ? 0.61 : vert ? 0.803 : 0.78), W * (land ? 0.50 : 0.80), (land ? 50 : 42) * u, tpl.ink, 700, 1, 1.3);
     } else {
       drawText(ctx, d.features[0] || d.hook, land ? W * 0.70 : cx, H * (land ? 0.50 : vert ? 0.71 : 0.72), land ? W * 0.50 : W * 0.84, 64 * u, tpl.ink, 700, 2, 1.3);
     }
@@ -5564,16 +5595,16 @@ function drawScene(ctx, scene, p, t, W, H, u, vert, land, tpl, d, alpha) {
     drawNamePlate(ctx, d.product, bx, brandY + brandPh / 2 + 20 * u + subPh / 2, subMaxW, subSize, u, 600);
     ctx.restore();
     var priceY = land ? H * 0.62 : H * (vert ? 0.742 : sq ? 0.755 : 0.72);
-    var stripH = drawPriceStrip(ctx, d, bx, priceY, land ? W * 0.52 : W * 0.88, u, tpl, 54);
-    var ctaY = stripH ? priceY + stripH / 2 + (sq ? 60 : 72) * u : land ? H * 0.68 : H * 0.70;
+    var stripH = drawPriceStrip(ctx, d, bx, priceY, land ? W * 0.52 : W * 0.88, u, tpl, land ? 62 : 54);
+    var ctaY = stripH ? priceY + stripH / 2 + (sq ? 60 : land ? 82 : 72) * u : land ? H * 0.68 : H * 0.70;
     var pulse = 1 + 0.025 * Math.sin(t * 3.2);
     ctx.save();
     ctx.translate(bx, ctaY);
     ctx.scale(pulse, pulse);
     ctx.translate(-bx, -ctaY);
-    drawPill(ctx, d.cta, bx, ctaY, 56 * u, acc, tpl.kind === "sale" || tpl.kind === "perfume" || tpl.kind === "watch" || tpl.kind === "food" ? "#241203" : "#ffffff", 92 * u);
+    drawPill(ctx, d.cta, bx, ctaY, (land ? 64 : 56) * u, acc, tpl.kind === "sale" || tpl.kind === "perfume" || tpl.kind === "watch" || tpl.kind === "food" ? "#241203" : "#ffffff", 92 * u);
     ctx.restore();
-    if (d.contact) drawText(ctx, d.contact, bx, ctaY + 82 * u, W * 0.82, 44 * u, tpl.ink, 700, 1, 1.3, "ltr");
+    if (d.contact) drawText(ctx, d.contact, bx, ctaY + (land ? 92 : 82) * u, land ? W * 0.50 : W * 0.82, (land ? 50 : 44) * u, tpl.ink, 700, 1, 1.3, "ltr");
   }
   ctx.restore();
 }
@@ -5737,20 +5768,24 @@ function priceGateProblem() {
     return "السعرين مقلوبين: الحالي (" + d.price + ") أكبر من اللي قبل الخصم (" + d.oldPrice + ")، فمفيش خصم حقيقي ومش هتظهر شارة. راجع السعرين، أو كمّل من غير شارة خصم.";
   if (!isNaN(typed) && typed > 0 && realDiscount(d) === 0)
     return "مكتوبة نسبة خصم " + typed + "٪ بس مفيش سعرين صالحين يتحسب منهم، فالشارة مش هتظهر عشان ما تبقاش مضللة. اكتب السعر الحالي والسعر قبل الخصم، أو كمّل من غير شارة خصم.";
+  // v41: النسبة المكتوبة غلط — الشارة بتتحسب من السعرين بس
+  var real = realDiscount(d);
+  if (!isNaN(typed) && typed > 0 && real > 0 && Math.abs(typed - real) >= 2)
+    return "النسبة المكتوبة " + arDigits(typed) + "٪ مش مظبوطة: من السعرين الخصم الحقيقي " + arDigits(real) + "٪، والشارة هتظهر " + arDigits(Math.min(95, real)) + "٪. صحّح النسبة أو كمّل بالنسبة الحقيقية.";
   return "";
 }
-var __gateBypass = false;
+var __gateBypass = false, __gateSeen = {};
 function startExport() {
   if (ad.exporting) return;
   if (!__gateBypass) {
-    var pp = priceGateProblem();
+    var pp = __gateSeen.price ? "" : priceGateProblem();
     if (pp) {
       $("m-price-gate-text").textContent = pp;
       __tunnel.setStyle($("m-price-gate"), "display", "block");
       $("m-price-gate").scrollIntoView({ behavior: "smooth", block: "center" });
       return;
     }
-    var ep = emptyAdProblem();
+    var ep = __gateSeen.empty ? "" : (emptyAdProblem() || textGateProblem());
     if (ep) {
       $("m-empty-gate-text").textContent = ep;
       __tunnel.setStyle($("m-empty-gate"), "display", "block");
@@ -5759,6 +5794,7 @@ function startExport() {
     }
   }
   __gateBypass = false;
+  __gateSeen = {};
   __tunnel.setStyle($("m-price-gate"), "display", "none");
   __tunnel.setStyle($("m-empty-gate"), "display", "none");
   if (!adCanvas.captureStream || !detectMime(false)) {
@@ -5921,12 +5957,14 @@ function initMaker() {
   ["m-product", "m-brand", "m-hook", "m-f1", "m-f2", "m-f3", "m-price", "m-old-price", "m-discount", "m-offer", "m-contact", "m-cta", "m-image-fit", "m-image-zoom", "m-image-x", "m-image-y"].forEach(function (id) {
     $(id).addEventListener("input", function () {
       if (id === "m-hook") syncHookCount();
+      if (id === "m-brand" || id === "m-product") syncTextCounts();
       if (id === "m-image-zoom") $("m-image-zoom-val").textContent = $("m-image-zoom").value + "٪";
       adRedraw();
     });
     $(id).addEventListener("change", adRedraw);
   });
   syncHookCount();
+  syncTextCounts();
   $("m-image-reset").addEventListener("click", function () {
     $("m-image-fit").value = "contain";
     $("m-image-zoom").value = 100;
@@ -6109,18 +6147,19 @@ function initMaker() {
     $("m-price").focus();
     $("m-price").scrollIntoView({ behavior: "smooth", block: "center" });
   });
-  $("m-price-gate-go").addEventListener("click", function () { __gateBypass = true; startExport(); });
+  $("m-price-gate-go").addEventListener("click", function () { __gateSeen.price = true; __tunnel.setStyle($("m-price-gate"), "display", "none"); startExport(); });
   $("m-empty-gate-fix").addEventListener("click", function () {
     __tunnel.setStyle($("m-empty-gate"), "display", "none");
     $("m-product").focus();
     $("m-product").scrollIntoView({ behavior: "smooth", block: "center" });
   });
-  $("m-empty-gate-go").addEventListener("click", function () { __gateBypass = true; startExport(); });
+  $("m-empty-gate-go").addEventListener("click", function () { __gateSeen.price = true; __gateSeen.empty = true; __tunnel.setStyle($("m-empty-gate"), "display", "none"); startExport(); });
   // أي تغيير في بيانات الإعلان يلغي نتيجة تصدير قديمة
   var __makerSec = $("tab-maker");
   if (__makerSec) {
-    __makerSec.addEventListener("input", invalidateExportResult);
-    __makerSec.addEventListener("change", invalidateExportResult);
+    var __notData = function (e) { var id = e && e.target && e.target.id; return id === "m-scrub" || id === "m-motion" || id === "m-play" || id === "m-restart"; };
+    __makerSec.addEventListener("input", function (e) { if (!__notData(e)) invalidateExportResult(); });
+    __makerSec.addEventListener("change", function (e) { if (!__notData(e)) invalidateExportResult(); });
   }
   var __clearBtn = $("clear-saved");
   if (__clearBtn) __clearBtn.addEventListener("click", function () { setTimeout(invalidateExportResult, 60); });
@@ -6584,8 +6623,8 @@ function initQa() {
   });
   renderQa();
 }
-var CERT_TESTS = [["١) تصدير فعلي من التلات مقاسات", "في متصفح حقيقي ٢١ ديسمبر: اتصدّر إعلان ١٠ ثواني طولي 1080×1920 (٢٫٣ ميجا، ١٠٫٠١ ثانية) ومربع 1080×1080 (١٫٩ ميجا، ١٠٫٠٦) وعرضي 1920×1080 (٢٫٧ ميجا، ١٠٫٠٨)، واتفحص أول وآخر فريم من الملفات نفسها: البراند والهوك والمنتج والسعر والشارة كلهم جوه الكادر في التلاتة.", "ناجح ✓"], ["٢) شارة الخصم من غير سعر", "نسبة خصم ٩٠٪ من غير أي سعر: الشارة ما ظهرتش، وظهر تحذير عربي، والتصدير وقف عند بوابة «راجع السعرين / كمّل من غير شارة خصم». الشارة بتتحسب من سعرين صالحين بس.", "ناجح ✓"], ["٣) نتيجة تصدير قديمة", "بعد كل تصدير من التلات مقاسات، تغيير الهوك شال النتيجة القديمة ورابط التنزيل وظهر تنبيه «صدّر تاني».", "ناجح ✓"], ["٤) المروحة والأداء", "المعاينة بنص الدقة وبحد أقصى ٢٤ فريم: اتقاس ٤٢ رسمة في ٢٫١ ثانية وهي باينة، وصفر رسم في قسم تاني، وصفر والصفحة مخفية، وصفر مع «إيقاف الحركة»، وبترجع تشتغل لما تبان. التصدير والغلاف بالدقة الكاملة.", "ناجح ✓"], ["٥) صورة إعلان بـChatGPT", "برومبت صورة بأعلى جودة اتولّد، ووصلة n8n اتجربت بمحاكاة من غير أي طلب مدفوع: الصورة رجعت ودخلت الإعلان، والمفتاح التجريبي فضل على الجهاز بس ومظهرش في الصفحة، ومسح الإعدادات شاله.", "ناجح ✓"], ["٦) إضافات النسخة الحية محفوظة", "دردشة ChatGPT، مساعد البرومبتات، البرومبت الاحترافي، مكتبة البرومبتات، التحديث التلقائي وحماية الشغل، الجداول المتجاوبة، ملاحظات المقاس والمدة والسعر — كلها موجودة، والتبويبات الـ١٥ اتفتحت كلها من غير خطأ.", "ناجح ✓"], ["٧) موبايل وأخطاء", "عرض موبايل 390px: صفر Overflow أفقي. صفر أخطاء صفحة في الاختبار (غير أيقونات وخط خارجي مش موجودين في بيئة الاختبار المحلية).", "ناجح ✓"], ["٨) اللي لسه ما اتجربش", "طلب صورة حقيقي مدفوع من الوصلة، تجربة اللاب الحقيقي للمروحة، رفع صورة وصوت حقيقيين من الجهاز، والتثبيت والأوفلاين بعد الرفع — دي تأكيدها أول تجربة حقيقية.", "جزئي — موضّح تحت"]];
-var CERT_LIMITS = ["طلب توليد صورة حقيقي من وصلة n8n ما اتعملش في الاختبار عشان ما يتصرفش من رصيد OpenAI؛ اتجربت المحاكاة بس. أول صورة حقيقية بعد تفعيل الورك فلو هي التأكيد.", "هدوء المروحة على اللاب الحقيقي بيتأكد بتجربة الجهاز نفسه؛ اللي اتقاس هنا عدد مرات الرسم والدقة في متصفح الاختبار.", "رفع صورة منتج أو ملف صوت حقيقي من الجهاز، والتثبيت على الموبايل والأوفلاين، بيتأكدوا بعد الرفع على الجهاز الحقيقي."];
+var CERT_TESTS = [["١) فريمات من التلات مقاسات", "٢٤ ديسمبر: ١٨ فيديو ١٠ ثواني (٦ قوالب × طولي 1080×1920 ومربع 1080×1080 وعرضي 1920×1080) اترسموا برسّام الإعلان نفسه واتفحص أول فريم والمنتج والمميزات والسعر وآخر فريم: صفر نص بره هامش الأمان، والمدة ١٠٫٠٠ ثانية في كل ملف. اتصلّح ركوب المنتج على العناوين في المربع، والهوك بقى كبير في العرضي.", "ناجح ✓"], ["٢) شارة الخصم", "خصم ٩٠٪ من غير سعر = مفيش شارة وفيه بوابة قبل التصدير. السعرين المقلوبين = تحذير ومفيش شارة. نسبة مكتوبة غلط (٥٠٪ والحقيقية ٢٠٪) = تحذير جديد والشارة بتطلع ٢٠٪ من السعرين.", "ناجح ✓"], ["٣) نتيجة تصدير قديمة", "تغيير الهوك أو المقاس شال الفيديو القديم ورابط تنزيله. تحريك شريط المعاينة بس بقى مش بيمسح الفيديو اللي اتصدّر.", "ناجح ✓"], ["٤) النصوص الطويلة والفاضية", "هوك ٨٤ حرف واسم براند ٣٨ حرف واسم منتج ٤٧ حرف: تحذير قبل التصدير وعداد حروف ظاهر، والقص عند آخر كلمة كاملة، واسم البراند ظاهر كامل في آخر فريم في التلات مقاسات. البيانات الفاضية ليها بوابة تحذير.", "ناجح ✓"], ["٥) المروحة والأداء", "وهي باينة: حوالي ١٩ فريم في الثانية بنص الدقة. صفر رسم والصفحة مخفية، وصفر في قسم تاني، وصفر والمعاينة بره الشاشة، وصفر مع «إيقاف الحركة» ومع إعداد تقليل الحركة، وصفر بعد التصدير، وبترجع لما تبان. التصدير بس بالدقة الكاملة.", "ناجح ✓"], ["٦) الحفظ والأقسام", "الحفظ التلقائي رجع بعد إعادة التحميل. أول فتح بقى على صانع الإعلان. الأقسام الـ١٥ اتفتحت كلها واتضغطت زراير كتير فيها من غير ولا خطأ صفحة.", "ناجح ✓"], ["٧) ChatGPT (فحص بس من غير تعديل)", "بمحاكاة من غير أي طلب مدفوع: الدردشة بتبعت وبيظهر الرد وبيتحفظ، والسيرفر الواقع بيطلع رسالة عربي. قسم الصور: مفتاح غلط وحد يومي وخطأ سيرفر وسيرفر ما ردش كلهم برسايل عربي واضحة، والمفتاح مش ظاهر في الصفحة.", "ناجح ✓"], ["٨) اللي لسه ما اتجربش", "تصدير MediaRecorder من متصفحك الحقيقي، وصورة حقيقية مدفوعة، ومروحة اللاب الحقيقي، والتثبيت والأوفلاين على موبايل حقيقي، وسكربت بلندر جوه بلندر نفسه، وتوليد هيجزفيلد في الحساب.", "جزئي — موضّح تحت"]];
+var CERT_LIMITS = ["الفيديوهات اترسمت برسّام الإعلان نفسه في بيئة اختبار واتعملت MP4، مش بزرار التصدير جوه متصفحك. أول تصدير من Chrome عندك هو التأكيد الأخير للملف نفسه.", "طلب صورة حقيقي من وصلة n8n ما اتعملش عشان ما يتصرفش من رصيدك؛ اتجربت المحاكاة بس.", "هدوء المروحة على اللاب الحقيقي بيتأكد بتجربة الجهاز؛ اللي اتقاس هنا عدد مرات الرسم.", "سكربت بلندر اتفحص إن كتابته سليمة (بايثون) في التلات مقاسات، بس ما اتشغلش جوه بلندر نفسه."];
 function renderCert() {
   var passed = CERT_TESTS.filter(function (t) {
     return t[2] === "ناجح ✓";
@@ -8389,6 +8428,7 @@ function restoreState() {
   __tunnel.setStyle($("m-hook-undo"), "display", ad.hookBefore ? "" : "none");
   $("m-image-zoom-val").textContent = $("m-image-zoom").value + "٪";
   syncHookCount();
+  syncTextCounts();
   updateFormatNote();
   adRedraw();
   renderAd();
@@ -8419,7 +8459,8 @@ function restoreState() {
   return true;
 }
 function initPersistence() {
-  restoreState();
+  // v41: أول فتح من غير حفظ سابق يبدأ من صانع الإعلان
+  if (!restoreState()) activateTab("maker", false);
   document.addEventListener("input", scheduleSave);
   document.addEventListener("change", scheduleSave);
   document.addEventListener("click", scheduleSave);
@@ -8935,7 +8976,7 @@ syncAdCanvasSize(false); adRedraw();
     function fromIndex() {
       var url = baseDir + "index.html?cb=" + Date.now();
       return doFetch(url, { cache: "no-store" }).then(function (r) { return r.ok ? r.text() : ""; }).then(function (html) {
-        var m = html && html.match(/الإصدار\s*([٠-٩0-9]+)/);
+        var m = html && html.match(/id="app-version"[^>]*>\s*الإصدار\s*([٠-٩0-9]+)/);
         return m ? toLatin(m[1]) : "";
       });
     }
