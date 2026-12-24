@@ -9364,7 +9364,7 @@ syncAdCanvasSize(false); adRedraw();
 (function () {
   var HOOK = 'https://server10.ahmedelserafy.com/webhook/nader-chat';
   var SYSTEM = 'أنت مساعد ذكي جوه تطبيق «اعلانات نادر» بتاع مروة. التطبيق بيساعد على صناعة إعلانات فيديو للمنتجات: سكربتات إعلانات، بلندر، هيجزفيلد، بورتفوليو، وصيد عملاء. ردّ بالعربي المصري، باختصار ووضوح، وابدأ بالإجابة على طول من غير مقدمات. ساعدها في الإعلانات والأفكار والتصوير والمونتاج، وأي سؤال تاني برضه جاوب عليه.';
-  var MODELS = [{"id": "gpt-6.2-sol", "note": "المتوازن — الافتراضي للدردشة العادية", "vision": true}, {"id": "gpt-6.3-astra", "note": "الأقوى — للتفكير العميق والمهام الصعبة", "vision": true}, {"id": "gpt-6.1-terra", "note": "سريع — كويس في الكتابة الطبيعية والصور", "vision": true}, {"id": "gpt-6-luna", "note": "الأرخص والأسرع — لما تكتر الطلبات", "vision": true}];
+  var MODELS = [{"id": "gpt-6.3-astra", "note": "الأقوى — الافتراضي، للإعلانات والبرومبتات", "vision": true}, {"id": "gpt-6.2-sol", "note": "المتوازن — للدردشة العادية", "vision": true}, {"id": "gpt-6.1-terra", "note": "سريع — كويس في الكتابة الطبيعية والصور", "vision": true}, {"id": "gpt-6-luna", "note": "الأرخص والأسرع — لما تكتر الطلبات", "vision": true}];
   var DEFAULT_IMG_PROMPT = 'قيّم الصورة دي من ناحية الشكل والتناسق والجودة، وقولي إيه اللي يتظبط';
   var LS = 'nader.chat.v2';
   var KEEP = 8;
@@ -9419,6 +9419,8 @@ syncAdCanvasSize(false); adRedraw();
     o.value = m.id; o.textContent = m.id + ' — ' + m.note;
     modelEl.appendChild(o);
   });
+  /* v40: الأقوى بقى الافتراضي — بينقل الأجهزة القديمة مرة واحدة بس، وبعدها اختيارك هو اللي بيمشي */
+  try { if (!localStorage.getItem('nader.chat.default.v40')) { state.model = MODELS[0].id; localStorage.setItem('nader.chat.default.v40', '1'); save(); } } catch (e) {}
   if (state.model && MODELS.some(function (m) { return m.id === state.model; })) modelEl.value = state.model;
   else if (MODELS.length) modelEl.value = MODELS[0].id;
   state.model = modelEl.value;
