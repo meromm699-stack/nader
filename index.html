@@ -217,6 +217,8 @@ details .body{color:#d8dce4;font-size:15px;padding-bottom:12px}
 .maker-grid{display:grid;grid-template-columns:minmax(0,1fr) 370px;gap:18px;align-items:start}
 .preview-card{position:sticky;top:78px;background:var(--panel);border:1px solid var(--line);
   border-radius:var(--radius);padding:14px}
+#am-canvas{display:block;margin:0 auto;background:#000;border-radius:12px;width:min(100%,calc(min(66vh,660px)*var(--ad-ar,0.5625)));height:auto;aspect-ratio:var(--ad-ar,0.5625);box-shadow:0 18px 50px rgba(0,0,0,.55)}
+@media(max-width:860px){#am-canvas{width:min(100%,calc(min(56vh,560px)*var(--ad-ar,0.5625)))}}
 #ad-canvas{display:block;margin:0 auto;background:#000;border-radius:12px;
   width:min(100%,calc(min(66vh,660px)*var(--ad-ar,0.5625)));height:auto;
   aspect-ratio:var(--ad-ar,0.5625);
@@ -567,6 +569,8 @@ table.rtable .price-in{min-width:120px}
     <button type="button" class="tab-arrow" id="tab-arrow-start" aria-label="تبويبات سابقة" disabled="">›</button>
   <div class="tab-subs" id="tab-subs" role="tablist" aria-label="أقسام المجموعة الحالية">
     <button type="button" data-tab="maker" data-group="make" class="" role="tab" aria-selected="false">اصنع إعلانك 🎬</button>
+    <button type="button" data-tab="adscript" data-group="make" role="tab" aria-selected="false">كلام إعلان ٣٠ث 🎙️</button>
+    <button type="button" data-tab="montage" data-group="make" role="tab" aria-selected="false">إعلان من صورك 🎞️</button>
     <button type="button" data-tab="wizard" data-group="make" class="" role="tab" aria-selected="false">معالج الإعلان</button>
     <button type="button" data-tab="prompts" data-group="make" class="" role="tab" aria-selected="false">مكتبة البرومبتات</button>
     <button type="button" data-tab="helper" data-group="make" class="" role="tab" aria-selected="false">مساعد البرومبتات</button>
@@ -780,6 +784,161 @@ table.rtable .price-in{min-width:120px}
     </div>
   </div>
 </section>
+<!-- ============ كلام إعلان تجاري ٣٠ ثانية ============ -->
+<section class="tab" id="tab-adscript">
+  <h2 class="sec">كلام إعلان تجاري — ٣٠ ثانية</h2>
+  <p class="sec-sub">اكتب بيانات المنتج، وخد سكربت إعلان كامل بالتوقيت: الكلام اللي يتقال، والنص اللي يظهر على الشاشة، واللقطة المناسبة، وبرومبت هيجزفيلد جاهز لكل لقطة. وتقدر تبعت الكلام لصانع الإعلان أو لإعلان الصور بضغطة.</p>
+  <div class="card">
+    <div class="grid2">
+      <label class="f"><b>اسم المنتج</b>
+        <input id="as-product" maxlength="60" value="عطر العود الملكي" placeholder="مثال: سيروم فيتامين سي"></label>
+      <label class="f"><b>نوع المنتج</b>
+        <select id="as-type">
+          <option value="perfume" selected>عطر</option>
+          <option value="serum">سيرم / كوزمتكس</option>
+          <option value="jewelry">مجوهرات / خاتم</option>
+          <option value="watch">ساعة</option>
+          <option value="food">أكل / كافيه</option>
+          <option value="shoe">حذاء / منتج تقني</option>
+        </select></label>
+      <label class="f"><b>أقوى ميزة (بكلام بسيط)</b>
+        <input id="as-benefit" maxlength="70" value="ثبات يدوم طول اليوم" placeholder="مثال: بشرة أنضر في أسبوعين"></label>
+      <label class="f"><b>العميل المستهدف (اختياري)</b>
+        <input id="as-audience" maxlength="60" placeholder="مثال: شباب بيحبوا الريحة الفخمة"></label>
+      <label class="f"><b>ميزة ١</b><input id="as-f1" maxlength="50" value="ريحة فخمة تلفت الانتباه"></label>
+      <label class="f"><b>ميزة ٢</b><input id="as-f2" maxlength="50" value="زجاجة شيك تنفع هدية"></label>
+      <label class="f"><b>ميزة ٣ (اختياري)</b><input id="as-f3" maxlength="50" value="مناسب لكل يوم وكل مناسبة"></label>
+      <label class="f"><b>العرض القصير (اختياري)</b><input id="as-offer" maxlength="40" value="لفترة محدودة" placeholder="مثال: الشحن مجاني"></label>
+      <label class="f"><b>السعر الحالي (اختياري)</b><input id="as-price" maxlength="20" value="٨٣٠ جنيه" placeholder="مثال: ٨٣٠ جنيه"></label>
+      <label class="f"><b>السعر قبل الخصم (اختياري)</b><input id="as-old" maxlength="20" value="١١٠٠ جنيه" placeholder="مثال: ١١٠٠ جنيه"></label>
+      <label class="f"><b>اسم المحل / البراند</b><input id="as-brand" maxlength="40" value="دار العود"></label>
+      <label class="f"><b>رقم التواصل (اختياري)</b><input id="as-phone" maxlength="20" inputmode="tel" placeholder="مثال: 0100 123 4567"></label>
+      <label class="f"><b>نبرة الإعلان</b>
+        <select id="as-tone">
+          <option value="lux" selected>فخم وهادي</option>
+          <option value="hype">حماسي وسريع</option>
+          <option value="friendly">ودود وقريب</option>
+          <option value="fun">خفيف ومضحك</option>
+        </select></label>
+      <label class="f"><b>زر النداء في الآخر</b>
+        <select id="as-cta">
+          <option selected>اطلب دلوقتي</option>
+          <option>ابعت واتساب</option>
+          <option>زورنا في المحل</option>
+          <option>احجز مكانك</option>
+        </select></label>
+      <label class="f"><b>مدة الإعلان</b>
+        <select id="as-dur">
+          <option value="30" selected>٣٠ ثانية</option>
+          <option value="15">١٥ ثانية</option>
+        </select></label>
+    </div>
+    <div class="btn-row">
+      <button class="btn" id="as-ai" type="button">اكتب الكلام بالذكاء الاصطناعي ✨</button>
+      <button class="btn ghost" id="as-local" type="button">سكربت فوري من غير نت</button>
+    </div>
+    <div class="progress" id="as-load" style="display:none"><i id="as-load-bar" style="width:12%"></i></div>
+    <p class="note" id="as-status">الذكاء الاصطناعي بيكتب كلام جديد لمنتجك (بياخد من ١٠ لـ٣٠ ثانية). السكربت الفوري بيطلع على طول من غير نت — ولو دوست عليه تاني بيطلعلك صيغة تانية.</p>
+  </div>
+  <div id="as-out" style="display:none">
+    <div class="card">
+      <h3 id="as-title">سكربت الإعلان</h3>
+      <p class="note" id="as-meta"></p>
+      <div id="as-beats"></div>
+      <div class="lbl">الكابشن والهاشتاجات</div>
+      <div class="copyline"><p id="as-caption" style="white-space:pre-line"></p><button class="btn small ghost" data-copy="as-caption">انسخ</button></div>
+      <div class="btn-row">
+        <button class="btn" id="as-copy" type="button">انسخ السكربت كله</button>
+        <button class="btn ghost" id="as-download" type="button">نزّله ملف نصي</button>
+        <button class="btn ghost" id="as-to-maker" type="button">حط الكلام في «اصنع إعلانك»</button>
+        <button class="btn ghost" id="as-to-montage" type="button">اعمل بيه إعلان من صورك</button>
+      </div>
+      <p class="note">نصيحة: اقرا الكلام بصوت عالي مع ساعة الموبايل. لو عدّى المدة، شيل كلمتين من أطول مقطع بدل ما تسرّع في الكلام.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ إعلان من صورك وفيديوهاتك — تجميع تلقائي ============ -->
+<section class="tab" id="tab-montage">
+  <h2 class="sec">إعلان من صورك وفيديوهاتك — تجميع تلقائي</h2>
+  <p class="sec-sub">ارفع لحد ٨ صور أو فيديوهات للمنتج من موبايلك، والتطبيق يعمل الإعلان لوحده: يختار أحسن لحظة في كل فيديو، ويقصّ الكادر على أهم حاجة فيه، ويرتّب اللقطات وينقّل بينهم بنعومة، ويحط الاسم والسعر والخصم وقفلة البراند فوقهم.</p>
+  <div class="maker-grid">
+    <div>
+      <div class="card">
+        <h3>١ — الصور والفيديوهات</h3>
+        <div class="upload-row">
+          <label class="btn file-label" style="display:inline-flex;align-items:center;min-height:46px;cursor:pointer">
+            ارفع صور أو فيديوهات<input type="file" id="am-files" aria-label="ارفع صور أو فيديوهات المنتج" accept="image/*,video/*" multiple></label>
+          <button class="btn ghost" id="am-autosort" type="button" style="display:none">رتّبهم أوتوماتيك</button>
+          <button class="btn ghost" id="am-clear" type="button" style="display:none">شيل الكل</button>
+        </div>
+        <p class="note" id="am-info">أحسن نتيجة: ٣ لـ٥ لقطات واضحة للمنتج في نور كويس. الفيديو بيتحلّل على جهازك ومش بيترفع لأي مكان.</p>
+        <div id="am-list"></div>
+      </div>
+      <div class="card">
+        <h3>٢ — الكلام اللي يظهر</h3>
+        <div class="grid2">
+          <label class="f"><b>اسم المنتج</b><input id="am-name" maxlength="40" placeholder="مثال: عطر العود الملكي"></label>
+          <label class="f"><b>جملة قصيرة تحت الاسم</b><input id="am-offer" maxlength="50" placeholder="مثال: ثبات يدوم طول اليوم"></label>
+          <label class="f"><b>السعر الحالي (اختياري)</b><input id="am-price" maxlength="20" placeholder="مثال: ٨٣٠ جنيه"></label>
+          <label class="f"><b>السعر قبل الخصم (اختياري)</b><input id="am-old" maxlength="20" placeholder="مثال: ١١٠٠ جنيه"></label>
+          <label class="f"><b>اسم المحل / البراند</b><input id="am-brand" maxlength="30" placeholder="مثال: دار العود"></label>
+          <label class="f"><b>رقم التواصل (اختياري)</b><input id="am-phone" maxlength="20" inputmode="tel" placeholder="مثال: 0100 123 4567"></label>
+          <label class="f"><b>زر النداء في الآخر</b>
+            <select id="am-cta"><option selected>اطلب دلوقتي</option><option>ابعت واتساب</option><option>زورنا في المحل</option><option>احجز مكانك</option></select></label>
+          <label class="f"><b>الشكل والألوان</b>
+            <select id="am-look">
+              <option value="perfume" selected>فخم دهبي</option>
+              <option value="watch">معدني أسود</option>
+              <option value="tech">تقني أزرق</option>
+              <option value="food">دافي ومبهج</option>
+              <option value="cosmetics">ناعم وردي</option>
+              <option value="sale">عرض أحمر وأصفر</option>
+            </select></label>
+        </div>
+        <p class="note" id="am-disc-note"></p>
+      </div>
+      <div class="card">
+        <h3>٣ — المقاس والمدة والصوت</h3>
+        <div class="grid2">
+          <label class="f"><b>مقاس الفيديو</b>
+            <select id="am-size"><option value="1080x1920" selected>طولي — ريلز / تيك توك</option><option value="1080x1080">مربع — بوست</option><option value="1920x1080">عرضي — يوتيوب</option></select></label>
+          <label class="f"><b>مدة الإعلان</b>
+            <select id="am-dur"><option value="10">١٠ ثواني</option><option value="15" selected>١٥ ثانية</option><option value="30">٣٠ ثانية</option></select></label>
+          <label class="f"><b>حركة الصور</b>
+            <select id="am-motion"><option value="ken" selected>تقريب وتحريك بطيء</option><option value="still">ثابتة</option></select></label>
+          <label class="f"><b>الصوت</b>
+            <select id="am-audio"><option value="none" selected>من غير صوت</option><option value="video">صوت الفيديوهات نفسها</option><option value="music">ملف موسيقى أو تعليق صوتي</option></select></label>
+        </div>
+        <div class="upload-row" id="am-music-row" style="display:none">
+          <label class="btn ghost file-label" style="display:inline-flex;align-items:center;min-height:46px;cursor:pointer">
+            اختار ملف الصوت<input type="file" id="am-music" aria-label="اختار ملف الصوت" accept="audio/*"></label>
+          <span class="note" id="am-music-status">استخدم صوت عندك حق استخدامه. هيتظبط على مدة الإعلان ويهدى في الآخر.</span>
+        </div>
+        <p class="note" id="am-plan-note"></p>
+        <div class="btn-row">
+          <button class="btn" id="am-export" type="button">اعمل الفيديو 🎬</button>
+          <button class="btn ghost" id="am-cover" type="button">نزّل صورة غلاف PNG</button>
+          <button class="btn ghost" id="am-cancel" type="button" style="display:none">إلغاء</button>
+        </div>
+        <div class="progress" id="am-progress" style="display:none"><i id="am-bar"></i></div>
+        <p class="note" id="am-status">الفيديو بيتعمل على جهازك وبياخد نفس مدة الإعلان تقريبًا — سيب الصفحة مفتوحة وقدامك لحد ما يخلص.</p>
+        <div id="am-result"></div>
+      </div>
+    </div>
+    <div class="preview-card">
+      <div class="lbl" style="margin-top:0">المعاينة</div>
+      <canvas id="am-canvas" width="1080" height="1920" aria-label="معاينة إعلان الصور والفيديوهات" style="--ad-ar: 0.5625;"></canvas>
+      <div class="preview-controls">
+        <button class="btn small" id="am-play" type="button">▶ شغّل المعاينة مرة</button>
+        <input type="range" id="am-scrub" min="0" max="1000" value="300" aria-label="التنقل في المعاينة">
+        <span class="preview-time" id="am-time"></span>
+      </div>
+      <p class="note" style="margin-bottom:0">المعاينة بتترسم لما تغيّر حاجة بس، ومش بتفضل شغالة لوحدها.</p>
+    </div>
+  </div>
+</section>
+
 
 <!-- ============ PRO PATH ============ -->
 <section class="tab" id="tab-path">
@@ -2087,7 +2246,7 @@ build()
     </div>
   </div>
 </section>
-<div class="build-stamp" id="app-version" style="margin:26px 0 8px;color:var(--muted);font-size:13px;text-align:center">الإصدار ٤٢ · بناء ٢٠٢٦-١٢-٢٤</div>
+<div class="build-stamp" id="app-version" style="margin:26px 0 8px;color:var(--muted);font-size:13px;text-align:center">الإصدار ٤٣ · بناء ٢٠٢٦-١٢-٢٥</div>
 <div id="update-banner" role="status" aria-live="polite">
   <span>وصل تحديث جديد ✨ بياناتك المحفوظة على الجهاز هتفضل زي ما هي.</span>
   <button type="button" class="btn small" id="update-now">حدّث دلوقتي</button>
@@ -9640,4 +9799,899 @@ section[id^="tab-"],section[id^="tab-"] h2,section[id^="tab-"] h3{scroll-margin-
 /* v39: Arabic letters must stay connected in text boxes and cards */
 textarea,input,select,.card,.hcard{overflow-wrap:break-word;word-break:normal}
 </style>
+<script>
+/* ============ v43: كلام إعلان تجاري ٣٠ ثانية ============
+   محرّكين: الذكاء الاصطناعي (نفس وصلة دردشة نادر) وسكربت فوري محلي من غير نت.
+   الناتج: مقاطع بالتوقيت — الكلام، نص الشاشة، اللقطة، وبرومبت هيجزفيلد لكل لقطة. */
+(function () {
+  var HOOK = 'https://server10.ahmedelserafy.com/webhook/nader-chat';
+  var nf = window.__nativeFetch || window.fetch.bind(window);
+  function $a(id) { return document.getElementById(id); }
+  if (!$a('tab-adscript')) return;
+  var WPS = 2.3; // كلمة في الثانية — سرعة كلام مصري طبيعي في إعلان
+  var SHOTS = ['hook', 'orbit', 'push', 'liquid', 'macro', 'endcard'];
+  var SHOT_AR = { hook: 'لقطة هوك سريعة تخطف العين', orbit: 'دوران حوالين المنتج', push: 'اقتراب كاميرا هادي', liquid: 'المنتج وهو بيتستخدم', macro: 'تفاصيل الخامة عن قرب', endcard: 'قفلة: المنتج في النص ومكان للاسم' };
+  var NOUN = { perfume: 'عطر', serum: 'منتج عناية', jewelry: 'قطعة', watch: 'ساعة', food: 'أكلة', shoe: 'منتج' };
+  var PAIN = {
+    perfume: ['ريحة بتروح بعد ساعة… وإنتوا لسه في أول اليوم؟', 'كل العطور بقت شبه بعض… ومحدش بيفتكر الريحة.'],
+    serum: ['البشرة باهتة ومرهقة مهما جرّبتوا؟', 'منتجات كتير ونتيجة قليلة؟'],
+    jewelry: ['عايزين هدية تفضل في الذاكرة؟', 'التفاصيل الصغيرة هي اللي بتفرّق في الإطلالة.'],
+    watch: ['الساعة مش بس وقت… دي أول حاجة بتتشاف.', 'عايزين ساعة تعيش معاكم سنين؟'],
+    food: ['جعانين ومش عارفين تاكلوا إيه؟', 'نفسكم في طعم يرجّعكم تاني؟'],
+    shoe: ['عايزين حاجة عملية وشكلها يفرّق؟', 'مستنيين منتج يريّحكم بجد؟']
+  };
+  var PAIN_SCREEN = { perfume: ['الريحة بتروح؟', 'كله شبه بعض؟'], serum: ['بشرة باهتة؟', 'نتيجة قليلة؟'], jewelry: ['هدية تتفتكر', 'التفاصيل بتفرّق'], watch: ['أول حاجة بتتشاف', 'ساعة تعيش سنين'], food: ['جعان؟', 'طعم يرجّعك'], shoe: ['عملي وشيك', 'راحة بجد'] };
+  var HOOKS = {
+    lux: ['في تفاصيل ما بتتقالش… بتتحس.', 'ده مش أي {N}.'],
+    hype: ['استنوا! قبل ما تقلّبوا…', 'الكل بيسأل على {P}!'],
+    friendly: ['تعالوا أقولكم على سر صغير…', 'بتدوّروا على {N} بجد؟ ده ليكم.'],
+    fun: ['مش هتصدّقوا اللي في {P}!', 'تحذير: هتطلبوا تاني!']
+  };
+  var HOOK_SCREEN = { lux: ['تفاصيل بتتحس', '{P}'], hype: ['استنى!', 'الكل بيسأل عليه'], friendly: ['سر صغير…', 'الفيديو ده ليك'], fun: ['مش هتصدّق!', 'تحذير ⚠'] };
+  var REVEAL = {
+    lux: ['{P}… {B}، بفخامة تليق بيكم.', 'قدّملكم {P}: {B}.'],
+    hype: ['ده {P}! {B} — وبجد!', 'قابلوا {P}: {B}!'],
+    friendly: ['ده {P}، و{B}.', 'جرّبنا {P}… و{B}.'],
+    fun: ['قابلوا {P}: {B}… ومن غير مجهود.', '{P} — {B}، والباقي عليكم.']
+  };
+  var FEAT_INTRO = { lux: 'وكمان: ', hype: 'والأحلى: ', friendly: 'وكمان: ', fun: 'وده مش كل حاجة: ' };
+  var MUSIC = { lux: 'موسيقى هادية فخمة، ولمعة صوت خفيفة مع ظهور المنتج', hype: 'بيت سريع، وصوت «ووش» مع كل نقلة', friendly: 'موسيقى خفيفة ودافية', fun: 'موسيقى مرحة ومؤثر صوتي خفيف مع الضحكة' };
+  var CTA_VO = { 'اطلب دلوقتي': 'اطلبوا دلوقتي', 'ابعت واتساب': 'ابعتولنا واتساب', 'زورنا في المحل': 'زورونا في المحل', 'احجز مكانك': 'احجزوا مكانكم' };
+  var TAGS = { perfume: ['#عطور', '#برفان'], serum: ['#عناية_بالبشرة', '#سكين_كير'], jewelry: ['#مجوهرات', '#هدايا'], watch: ['#ساعات', '#ساعات_رجالي'], food: ['#أكل', '#مطاعم'], shoe: ['#أحذية', '#جادجت'] };
+  var variant = 0, last = null;
+
+  function v(id) { var e = $a(id); return e ? String(e.value || '').trim() : ''; }
+  function fill(tpl, o) { return String(tpl).replace(/\{P\}/g, o.product).replace(/\{B\}/g, o.benefit).replace(/\{N\}/g, NOUN[o.type] || 'منتج'); }
+  function toNum(s) { var t = String(s || '').replace(/[٠-٩]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'.indexOf(d); }).replace(/[^\d.]/g, ''); return t ? parseFloat(t) : NaN; }
+  function words(s) { return String(s || '').trim().split(/\s+/).filter(function (w) { return /[\u0600-\u06FFA-Za-z0-9٠-٩]/.test(w); }).length; }
+  function input() {
+    return {
+      product: v('as-product') || 'المنتج', type: v('as-type') || 'perfume', benefit: v('as-benefit') || 'جودة تستاهل',
+      audience: v('as-audience'), feats: [v('as-f1'), v('as-f2'), v('as-f3')].filter(Boolean), offer: v('as-offer'),
+      price: v('as-price'), old: v('as-old'), brand: v('as-brand'), phone: v('as-phone'), tone: v('as-tone') || 'lux',
+      cta: v('as-cta') || 'اطلب دلوقتي', dur: parseInt(v('as-dur'), 10) === 15 ? 15 : 30
+    };
+  }
+  function discount(o) { var p = toNum(o.price), q = toNum(o.old); return p > 0 && q > p ? Math.round((1 - p / q) * 100) : 0; }
+  function offerVO(o) {
+    var d = discount(o), s = '';
+    if (o.price && o.old && d > 0) s = 'بدل ' + o.old + '… دلوقتي ' + o.price + ' بس' + (d >= 5 ? '، يعني خصم ' + arDigits(d) + '٪' : '') + '.';
+    else if (o.price) s = 'وسعره ' + o.price + ' بس.';
+    else s = 'وجودة تستاهل كل جنيه.';
+    if (o.offer) s += ' ' + o.offer.replace(/[.!]$/, '') + '!';
+    return s;
+  }
+  function offerScreen(o) {
+    var d = discount(o);
+    if (o.price && o.old && d > 0) return o.price + ' بدل ' + o.old + (d >= 5 ? ' · خصم ' + arDigits(d) + '٪' : '');
+    if (o.price) return o.price;
+    return o.offer || 'جودة تستاهل';
+  }
+  function ctaVO(o) { var s = (CTA_VO[o.cta] || 'اطلبوا دلوقتي'); if (o.brand) s += ' من ' + o.brand; if (o.phone) s += ' على ' + o.phone; return s + '.'; }
+  function ctaScreen(o) { return o.cta + (o.brand ? ' · ' + o.brand : ''); }
+  function featsShort(o) { var f = o.feats.slice(0, 2); if (!f.length) return ''; return f.length === 1 ? f[0] + '.' : f[0] + '، و' + f[1] + '.'; }
+  function featsVO(o, n) { var f = o.feats.slice(0, n); if (!f.length) return ''; if (f.length === 1) return FEAT_INTRO[o.tone] + f[0] + '.'; return FEAT_INTRO[o.tone] + f.slice(0, -1).join('، ') + '، و' + f[f.length - 1] + '.'; }
+
+  function localScript(o, k) {
+    var H = HOOKS[o.tone] || HOOKS.lux, HS = HOOK_SCREEN[o.tone] || HOOK_SCREEN.lux;
+    var hook = fill(H[k % H.length], o), hookS = fill(HS[k % HS.length], o);
+    var pain = (PAIN[o.type] || PAIN.perfume)[k % 2], painS = (PAIN_SCREEN[o.type] || PAIN_SCREEN.perfume)[k % 2];
+    var reveal = fill((REVEAL[o.tone] || REVEAL.lux)[k % 2], o);
+    var beats;
+    if (o.dur === 30) {
+      beats = [
+        { from: 0, to: 3, name: 'الهوك', vo: hook, screen: hookS, shot: 'hook' },
+        { from: 3, to: 8, name: 'المشكلة', vo: pain, screen: painS, shot: 'push' },
+        { from: 8, to: 14, name: 'ظهور المنتج', vo: reveal, screen: o.product, shot: 'orbit' },
+        { from: 14, to: 21, name: 'المميزات', vo: featsVO(o, 3) || ('ومعمول بعناية في كل تفصيلة.'), screen: o.feats.slice(0, 3).join(' · ') || o.benefit, shot: 'macro' },
+        { from: 21, to: 26, name: 'العرض', vo: offerVO(o), screen: offerScreen(o), shot: 'liquid' },
+        { from: 26, to: 30, name: 'النداء', vo: ctaVO(o), screen: ctaScreen(o), shot: 'endcard' }
+      ];
+    } else {
+      beats = [
+        { from: 0, to: 3, name: 'الهوك', vo: hook, screen: hookS, shot: 'hook' },
+        { from: 3, to: 7, name: 'ظهور المنتج', vo: o.product + '… ' + o.benefit + '.', screen: o.product, shot: 'orbit' },
+        { from: 7, to: 11, name: 'المميزات', vo: featsShort(o) || 'ومعمول بعناية في كل تفصيلة.', screen: o.feats.slice(0, 2).join(' · ') || o.benefit, shot: 'macro' },
+        { from: 11, to: 15, name: 'العرض والنداء', vo: (o.price ? o.price + ' بس! ' : '') + (CTA_VO[o.cta] || 'اطلبوا دلوقتي') + (o.brand ? ' من ' + o.brand : '') + '.', screen: (o.price ? offerScreen(o) + ' · ' : '') + o.cta, shot: 'endcard' }
+      ];
+    }
+    beats.forEach(function (b) { b.sfx = ''; });
+    return { title: 'سكربت إعلان ' + o.product + ' — ' + arDigits(o.dur) + ' ثانية', beats: beats, caption: caption(o), music: MUSIC[o.tone], source: 'local' };
+  }
+  function caption(o) {
+    var L = [];
+    L.push(o.product + ' — ' + o.benefit + '.');
+    if (o.price) L.push(offerScreen(o).replace(' · ', ' — ') + (o.offer ? ' (' + o.offer + ')' : ''));
+    L.push(o.cta + (o.phone ? ' على ' + o.phone : '') + (o.brand ? ' · ' + o.brand : ''));
+    var tags = (TAGS[o.type] || []).concat(['#عروض', '#مصر']);
+    if (o.brand) tags.unshift('#' + o.brand.replace(/\s+/g, '_'));
+    return L.join('\n') + '\n' + tags.slice(0, 6).join(' ');
+  }
+
+  // ---------- الذكاء الاصطناعي ----------
+  function systemPrompt(o) {
+    return 'إنت كاتب إعلانات تجارية مصري محترف بتكتب إعلانات فيديو قصيرة للسوشيال (ريلز وتيك توك). ' +
+      'اكتب سكربت إعلان مدته ' + o.dur + ' ثانية بالظبط باللهجة المصرية. قواعد إلزامية: ' +
+      '(١) قسّم الإعلان ' + (o.dur === 30 ? '٦' : '٤') + ' مقاطع متتالية بتغطي من ٠ لـ' + o.dur + ' ثانية من غير فراغ. ' +
+      '(٢) عدد كلمات الكلام في كل مقطع ما يزيدش عن (مدة المقطع × ٢٫٣) كلمة. ' +
+      '(٣) أول مقطع هوك قوي في ٣ ثواني بالكتير، وآخر مقطع نداء واضح فيه زر النداء واسم البراند' + (o.phone ? ' ورقم التواصل' : '') + '. ' +
+      '(٤) استخدم السعر والخصم زي ما هما بالظبط، وما تخترعش أرقام ولا وعود طبية ولا كلمة «الأفضل» أو «رقم ١». ' +
+      '(٥) خاطب الجمهور بصيغة الجمع (اطلبوا، جرّبوا). ' +
+      '(٦) نص الشاشة لكل مقطع ٦ كلمات بالكتير. ' +
+      '(٧) shot لازم تكون واحدة من: hook, orbit, push, liquid, macro, endcard. ' +
+      'رجّع JSON بس من غير أي كلام قبله أو بعده، بالشكل ده: ' +
+      '{"title":"...","beats":[{"from":0,"to":3,"name":"الهوك","vo":"الكلام اللي يتقال","screen":"نص الشاشة","shot":"hook","sfx":"صوت أو موسيقى"}],"caption":"كابشن سطرين أو تلاتة","hashtags":["#..."],"music":"وصف الموسيقى"}';
+  }
+  function userMsg(o) {
+    var d = discount(o);
+    return 'بيانات المنتج:\n' + JSON.stringify({
+      المنتج: o.product, النوع: NOUN[o.type], أقوى_ميزة: o.benefit, الجمهور: o.audience || 'عام', المميزات: o.feats,
+      السعر: o.price || null, السعر_قبل_الخصم: o.old || null, نسبة_الخصم: d > 0 ? d + '%' : null, العرض: o.offer || null,
+      البراند: o.brand || null, رقم_التواصل: o.phone || null, زر_النداء: o.cta,
+      النبرة: { lux: 'فخم وهادي', hype: 'حماسي وسريع', friendly: 'ودود وقريب', fun: 'خفيف ومضحك' }[o.tone], المدة: o.dur + ' ثانية'
+    });
+  }
+  function parseAI(txt, o) {
+    var s = String(txt || ''), i = s.indexOf('{'), j = s.lastIndexOf('}');
+    if (i < 0 || j <= i) return null;
+    var d; try { d = JSON.parse(s.slice(i, j + 1)); } catch (e) { return null; }
+    if (!d || !Array.isArray(d.beats) || d.beats.length < 3 || d.beats.length > 9) return null;
+    var beats = [], t = 0, ok = true;
+    d.beats.forEach(function (b, k) {
+      if (!b || typeof b !== 'object') { ok = false; return; }
+      var vo = String(b.vo || '').trim(); if (!vo) { ok = false; return; }
+      var from = +b.from, to = +b.to;
+      if (!(from >= 0) || !(to > from)) { from = t; to = t + 3; }
+      from = Math.max(t, Math.min(from, o.dur)); to = Math.max(from + 1, Math.min(to, o.dur));
+      t = to;
+      var shot = SHOTS.indexOf(String(b.shot || '').trim()) >= 0 ? String(b.shot).trim() : (k === 0 ? 'hook' : k === d.beats.length - 1 ? 'endcard' : SHOTS[1 + (k % 4)]);
+      beats.push({ from: from, to: to, name: String(b.name || ('مقطع ' + (k + 1))).slice(0, 30), vo: vo.slice(0, 400), screen: String(b.screen || '').trim().slice(0, 80), shot: shot, sfx: String(b.sfx || '').trim().slice(0, 120) });
+    });
+    if (!ok || !beats.length) return null;
+    beats[beats.length - 1].to = o.dur;
+    var tags = Array.isArray(d.hashtags) ? d.hashtags.map(String).filter(function (h) { return /^#\S+$/.test(h.trim()); }).slice(0, 8).join(' ') : '';
+    var cap = String(d.caption || '').trim();
+    return { title: String(d.title || ('سكربت إعلان ' + o.product)).slice(0, 80), beats: beats, caption: (cap || caption(o)) + (tags && cap ? '\n' + tags : ''), music: String(d.music || MUSIC[o.tone]).slice(0, 160), source: 'ai' };
+  }
+  function modelId() { var m = $a('chat-model'); return (m && m.value) || 'gpt-6.3-astra'; }
+
+  // ---------- العرض ----------
+  function promptFor(o, b) {
+    try { return buildPrompt({ product: o.type, shot: b.shot, mode: 'image', duration: (b.to - b.from) > 6 ? 10 : 5, aspect: '9:16', custom: '' }).prompt; } catch (e) { return ''; }
+  }
+  function render(s, o) {
+    last = { s: s, o: o };
+    var total = 0, over = [];
+    var h = '';
+    s.beats.forEach(function (b, k) {
+      var w = words(b.vo), need = w / WPS, len = b.to - b.from;
+      total += w;
+      var tight = need > len + 0.4;
+      if (tight) over.push(b.name);
+      h += '<article class="shot"><div class="shot-head"><span class="shot-num">' + (k + 1) + '</span><h4>' + esc(b.name) + '</h4><span class="time-badge">' + arDigits(b.from) + ' – ' + arDigits(b.to) + ' ث</span></div>' +
+        '<div class="lbl">الكلام اللي يتقال <span class="tag" style="' + (tight ? 'background:#5a2a20;color:#ffd7cc' : '') + '">' + arDigits(w) + ' كلمة · حوالي ' + arDigits(Math.max(1, Math.round(need))) + ' ث من ' + arDigits(len) + (tight ? ' — طويل شوية' : '') + '</span></div>' +
+        '<div class="copyline"><p style="font-size:1.08em">' + esc(b.vo) + '</p><button class="btn small ghost" data-copy-text="' + esc(b.vo) + '">انسخ</button></div>' +
+        (b.screen ? '<div class="lbl">نص الشاشة</div><p style="margin:0">' + esc(b.screen) + '</p>' : '') +
+        '<div class="spec"><div><b>اللقطة</b>' + esc(SHOT_AR[b.shot] || b.shot) + '</div>' + (b.sfx ? '<div><b>الصوت</b>' + esc(b.sfx) + '</div>' : '') + '</div>' +
+        '<div class="btn-row" style="margin-top:6px"><button class="btn small ghost" data-as-prompt="' + k + '">انسخ برومبت هيجزفيلد للقطة دي</button></div></article>';
+    });
+    $a('as-beats').innerHTML = h;
+    $a('as-title').textContent = s.title;
+    var secs = total / WPS;
+    $a('as-meta').textContent = (s.source === 'ai' ? 'مكتوب بالذكاء الاصطناعي' : 'سكربت فوري') + ' · ' + arDigits(total) + ' كلمة · حوالي ' + arDigits(Math.round(secs)) + ' ثانية كلام من ' + arDigits(o.dur) + (s.music ? ' · الموسيقى: ' + s.music : '') + (over.length ? ' · خد بالك: «' + over.join('»، «') + '» طويل على وقته' : '');
+    $a('as-caption').textContent = s.caption;
+    $a('as-out').style.display = 'block';
+  }
+  function fullText() {
+    if (!last) return '';
+    var s = last.s, o = last.o, L = [s.title, ''];
+    s.beats.forEach(function (b, k) {
+      L.push((k + 1) + ') ' + b.name + ' [' + b.from + '–' + b.to + ' ث]');
+      L.push('الكلام: ' + b.vo);
+      if (b.screen) L.push('نص الشاشة: ' + b.screen);
+      L.push('اللقطة: ' + (SHOT_AR[b.shot] || b.shot) + (b.sfx ? ' · الصوت: ' + b.sfx : ''));
+      var p = promptFor(o, b); if (p) L.push('برومبت هيجزفيلد: ' + p);
+      L.push('');
+    });
+    if (s.music) L.push('الموسيقى: ' + s.music);
+    L.push('', 'الكابشن:', s.caption);
+    return L.join('\n');
+  }
+
+  // ---------- الأزرار ----------
+  var busy = false;
+  function status(t) { $a('as-status').textContent = t; }
+  function setBusy(on) {
+    busy = on; $a('as-ai').disabled = on; $a('as-local').disabled = on;
+    $a('as-ai').textContent = on ? 'بيكتب…' : 'اكتب الكلام بالذكاء الاصطناعي ✨';
+    $a('as-load').style.display = on ? 'block' : 'none';
+  }
+  $a('as-local').addEventListener('click', function () {
+    var o = input();
+    render(localScript(o, variant++), o);
+    status('ده سكربت فوري. دوس تاني لو عايز صيغة مختلفة، أو جرّب الذكاء الاصطناعي لكلام جديد خالص.');
+  });
+  $a('as-ai').addEventListener('click', function () {
+    if (busy) return;
+    var o = input();
+    if (!v('as-product') || !v('as-benefit')) { status('اكتب اسم المنتج وأقوى ميزة فيه الأول.'); return; }
+    setBusy(true); status('الذكاء الاصطناعي بيكتب الكلام…');
+    var bar = $a('as-load-bar'), w = 12, tick = setInterval(function () { w = Math.min(90, w + 5); bar.style.width = w + '%'; }, 900);
+    var ctl = window.AbortController ? new AbortController() : null, timer = ctl ? setTimeout(function () { try { ctl.abort(); } catch (e) {} }, 90000) : null;
+    var opts = { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ message: userMsg(o), history: [], model: modelId(), system: systemPrompt(o) }) };
+    if (ctl) opts.signal = ctl.signal;
+    function done() { clearInterval(tick); if (timer) clearTimeout(timer); setBusy(false); }
+    nf(HOOK, opts).then(function (r) { return r.text().then(function (t) { if (!r.ok) throw new Error('HTTP ' + r.status); return t; }); })
+      .then(function (t) {
+        var d = {}; try { d = JSON.parse(t); } catch (e) { d = { text: t }; }
+        var out = d && (d.text || d.result || d.output || (d.message && d.message.content) || (d.choices && d.choices[0] && d.choices[0].message && d.choices[0].message.content));
+        var s = parseAI(out, o);
+        done();
+        if (s) { render(s, o); status('الكلام جاهز ✓ — راجعه واقراه بصوت عالي قبل التسجيل.'); }
+        else { render(localScript(o, variant++), o); status('رد الذكاء الاصطناعي ما جاش بالشكل المطلوب، فطلّعنالك سكربت فوري بدله. تقدر تجرّب تاني.'); }
+      })
+      .catch(function (e) {
+        done();
+        render(localScript(o, variant++), o);
+        status((e && e.name === 'AbortError') ? 'السيرفر اتأخر في الرد، فطلّعنالك سكربت فوري. جرّب الذكاء الاصطناعي تاني بعد شوية.' : 'مش عارف أوصل للسيرفر دلوقتي، فطلّعنالك سكربت فوري من غير نت. جرّب تاني بعد شوية.');
+      });
+  });
+  $a('as-beats').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-as-prompt]'); if (!b || !last) return;
+    var p = promptFor(last.o, last.s.beats[+b.getAttribute('data-as-prompt')]);
+    if (p) copyText(p, 'برومبت اللقطة اتنسخ ✓');
+  });
+  $a('as-copy').addEventListener('click', function () { if (last) copyText(fullText(), 'السكربت اتنسخ ✓'); });
+  $a('as-download').addEventListener('click', function () { if (last) download('ad-script-' + last.o.dur + 's.txt', fullText()); });
+  function setVal(id, val) { var e = $a(id); if (!e) return; e.value = val; e.dispatchEvent(new Event('input', { bubbles: true })); e.dispatchEvent(new Event('change', { bubbles: true })); }
+  var TPL = { perfume: 'perfume', serum: 'cosmetics', jewelry: 'watch', watch: 'watch', food: 'food', shoe: 'tech' };
+  $a('as-to-maker').addEventListener('click', function () {
+    if (!last) return;
+    var o = last.o, s = last.s, hook = (s.beats[0].screen && s.beats[0].screen !== o.product ? s.beats[0].screen : s.beats[0].vo);
+    setVal('m-product', o.product.slice(0, 32)); setVal('m-brand', o.brand.slice(0, 24));
+    setVal('m-hook', typeof cutAtWord === 'function' ? cutAtWord(hook, 90) : hook.slice(0, 90));
+    ['m-f1', 'm-f2', 'm-f3'].forEach(function (id, i) { setVal(id, o.feats[i] || (i === 0 ? o.benefit : '')); });
+    setVal('m-price', o.price); setVal('m-old-price', o.old);
+    var d = discount(o); setVal('m-discount', d > 0 ? String(d) : '');
+    setVal('m-offer', o.offer); setVal('m-contact', o.phone); setVal('m-cta', o.cta);
+    var r = document.querySelector('input[name="m-template"][value="' + (TPL[o.type] || 'perfume') + '"]');
+    if (r && !r.checked) { r.checked = true; r.dispatchEvent(new Event('change', { bubbles: true })); }
+    setVal('m-duration', String(o.dur));
+    activateTab('maker');
+    toast('الكلام اتحط في صانع الإعلان ✓');
+  });
+  $a('as-to-montage').addEventListener('click', function () {
+    if (!last) return;
+    var o = last.o;
+    setVal('am-name', o.product.slice(0, 40)); setVal('am-offer', o.benefit.slice(0, 50)); setVal('am-price', o.price); setVal('am-old', o.old);
+    setVal('am-brand', o.brand.slice(0, 30)); setVal('am-phone', o.phone); setVal('am-cta', o.cta);
+    var lk = { perfume: 'perfume', serum: 'cosmetics', jewelry: 'watch', watch: 'watch', food: 'food', shoe: 'tech' }[o.type];
+    setVal('am-look', lk || 'perfume'); setVal('am-dur', o.dur === 30 ? '30' : '15');
+    activateTab('montage');
+    toast('البيانات اتحطت في إعلان الصور ✓ — ارفع صورك');
+  });
+  window.__adScript = { local: localScript, parse: parseAI, input: input, render: render, fullText: fullText, words: words };
+})();
+</script>
+
+<script>
+/* ============ v43: إعلان من صورك وفيديوهاتك — تجميع تلقائي ============
+   - لحد ٨ صور/فيديوهات. كل فيديو بيتحلّل على كادرات صغيرة: حدة + إضاءة + حركة ← أحسن لحظة، ومركز الكادر (أفقي ورأسي).
+   - التطبيق بيرتّب اللقطات (الأقوى الأول كهوك)، ويقسّم المدة، وينقّل بينهم بنعومة.
+   - النص والسعر والخصم وقفلة البراند فوق اللقطات، بالتلات مقاسات.
+   - مفيش رسم في الخلفية: المعاينة بتترسم عند التغيير بس، والتشغيل مرة واحدة وبيقف. */
+(function () {
+  function $m(id) { return document.getElementById(id); }
+  var cv = $m('am-canvas'); if (!cv) return;
+  var ctx = cv.getContext('2d');
+  var MAXF = 8, TR = 0.45, FPS = 30;
+  var AM = { clips: [], busy: false, cancel: false, rec: null, raf: 0, ac: null, music: null, musicUrl: '', previewT: 0.3, seq: 0 };
+  window.__am = AM;
+
+  function lookT() { return AD_TEMPLATES[$m('am-look').value] || AD_TEMPLATES.perfume; }
+  function dims() { var p = String($m('am-size').value || '1080x1920').split('x'); return { W: +p[0] || 1080, H: +p[1] || 1920 }; }
+  function T() { var t = parseInt($m('am-dur').value, 10); return t === 10 || t === 30 ? t : 15; }
+  function val(id) { var e = $m(id); return e ? String(e.value || '').trim() : ''; }
+  function cl(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
+  function easeOut(x) { x = cl(x); return 1 - Math.pow(1 - x, 3); }
+  function easeInOut(x) { x = cl(x); return x < .5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2; }
+  function easeBack(x) { x = cl(x); var c1 = 1.5, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); }
+  function toNum(s) { var t = String(s || '').replace(/[٠-٩]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'.indexOf(d); }).replace(/[^\d.]/g, ''); return t ? parseFloat(t) : NaN; }
+  function discountPct() { var p = toNum(val('am-price')), o = toNum(val('am-old')); return p > 0 && o > p ? Math.round((1 - p / o) * 100) : 0; }
+  function setStatus(t) { $m('am-status').textContent = t; }
+  function rr(c, x, y, w, h, r) { r = Math.min(r, h / 2, w / 2); c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
+
+  // ---------- تحليل الكادرات ----------
+  var AW = 160, AH = 90;
+  var acv = document.createElement('canvas'); acv.width = AW; acv.height = AH;
+  var actx = acv.getContext('2d', { willReadFrequently: true });
+  function stats(src, sw, sh, prev) {
+    // الصورة كلها في كادر التحليل (بنحافظ على النسبة جوه 160×90 أو 90×160)
+    var w = sw >= sh ? AW : Math.round(AH * sw / sh), h = sw >= sh ? Math.round(AW * sh / sw) : AH;
+    w = Math.max(16, Math.min(AW, w)); h = Math.max(16, Math.min(AH, h));
+    actx.clearRect(0, 0, AW, AH);
+    try { actx.drawImage(src, 0, 0, w, h); } catch (e) { return null; }
+    var d; try { d = actx.getImageData(0, 0, w, h).data; } catch (e) { return null; }
+    var n = w * h, g = new Float32Array(n), lum = 0, clip = 0, i;
+    for (i = 0; i < n; i++) { var y = 0.299 * d[i * 4] + 0.587 * d[i * 4 + 1] + 0.114 * d[i * 4 + 2]; g[i] = y; lum += y; if (y > 246 || y < 10) clip++; }
+    lum /= n; clip /= n;
+    var sharp = 0, cnt = 0, colE = new Float32Array(w), rowE = new Float32Array(h), tot = 0;
+    for (var yy = 1; yy < h - 1; yy++) for (var xx = 1; xx < w - 1; xx++) {
+      var k = yy * w + xx, lap = Math.abs(4 * g[k] - g[k - 1] - g[k + 1] - g[k - w] - g[k + w]);
+      sharp += lap; cnt++;
+      var e = Math.abs(g[k + 1] - g[k - 1]) + Math.abs(g[k + w] - g[k - w]);
+      colE[xx] += e; rowE[yy] += e; tot += e;
+    }
+    sharp /= Math.max(1, cnt);
+    var cx = 0.5, cy = 0.5;
+    if (tot > 1e-6) { var ax = 0, ay = 0; for (var a = 0; a < w; a++) ax += colE[a] * (a / (w - 1)); for (var b = 0; b < h; b++) ay += rowE[b] * (b / (h - 1)); cx = ax / tot; cy = ay / tot; }
+    var motion = 0;
+    if (prev && prev.length === n) { for (i = 0; i < n; i += 3) motion += Math.abs(g[i] - prev[i]); motion /= (n / 3); }
+    // الإضاءة: أحسن حاجة حوالين النص، والكادر الضلمة أو المحروق بياخد عقوبة كبيرة
+    var expo = Math.exp(-Math.pow((lum - 125) / 70, 2)), sh2 = Math.min(1, sharp / 24);
+    if (lum < 45) expo *= lum / 45; else if (lum > 220) expo *= Math.max(0, (255 - lum) / 35);
+    // الحركة الخفيفة كويسة (المنتج بيلف/إيد)، والاهتزاز الجامد وحش
+    var mot = motion < 2 ? 0.45 : motion < 18 ? 1 : Math.max(0, 1 - (motion - 18) / 30);
+    var score = (sh2 * 0.55 + mot * 0.15) * (0.35 + 0.65 * expo) + expo * 0.3 - Math.min(0.45, clip * 2.5);
+    return { score: score, cx: Math.min(0.85, Math.max(0.15, cx)), cy: Math.min(0.85, Math.max(0.15, cy)), gray: g, lum: lum, sharp: sharp, motion: motion };
+  }
+  function seek(v, t) {
+    return new Promise(function (res) {
+      var done = false;
+      function fin() { if (done) return; done = true; v.removeEventListener('seeked', fin); res(); }
+      v.addEventListener('seeked', fin);
+      try { var tt = Math.max(0, Math.min((v.duration || 0) - 0.05, t)); if (Math.abs((v.currentTime || 0) - tt) < 0.01) { setTimeout(fin, 0); } else v.currentTime = tt; } catch (e) { fin(); }
+      setTimeout(fin, 1500);
+    });
+  }
+  async function analyzeVideo(c, onProg) {
+    var v = c.el, dur = c.dur, step = Math.max(0.25, dur / 120), out = [], prev = null;
+    for (var t = 0; t < Math.max(0.1, dur - 0.1); t += step) {
+      await seek(v, t);
+      var st = stats(v, c.w, c.h, prev);
+      if (!st) break;
+      prev = st.gray;
+      out.push({ t: t, score: st.score, cx: st.cx, cy: st.cy });
+      if (onProg && out.length % 5 === 0) onProg(t / dur);
+    }
+    c.samples = out;
+    var s = 0; out.forEach(function (o) { s += o.score; });
+    c.score = out.length ? s / out.length : 0.3;
+    var mx = 0, my = 0; out.forEach(function (o) { mx += o.cx; my += o.cy; });
+    c.cx = out.length ? mx / out.length : 0.5; c.cy = out.length ? my / out.length : 0.5;
+    var bw = bestWindow(c, Math.min(3, dur)); if (isFinite(bw.avg)) c.score = bw.avg;
+  }
+  function bestWindow(c, len) {
+    var L = c.samples || [];
+    if (!L.length || c.dur <= len + 0.05) return { start: 0, cx: c.cx, cy: c.cy };
+    var best = { start: 0, avg: -9, cx: c.cx, cy: c.cy };
+    for (var i = 0; i < L.length; i++) {
+      if (L[i].t + len > c.dur + 0.01) break;
+      var s = 0, n = 0, sx = 0, sy = 0;
+      for (var j = i; j < L.length && L[j].t <= L[i].t + len + 0.001; j++) { s += L[j].score; sx += L[j].cx; sy += L[j].cy; n++; }
+      if (!n) continue;
+      var avg = s / n - (L[i].t < 0.3 ? 0.03 : 0); // أول كادر غالبًا فيه اهتزاز بداية التصوير
+      if (avg > best.avg) best = { start: L[i].t, avg: avg, cx: sx / n, cy: sy / n };
+    }
+    return best;
+  }
+
+  // ---------- الملفات ----------
+  function thumbOf(src, w, h) {
+    var t = document.createElement('canvas'), s = 112 / Math.max(w, h);
+    t.width = Math.max(1, Math.round(w * s)); t.height = Math.max(1, Math.round(h * s));
+    try { t.getContext('2d').drawImage(src, 0, 0, t.width, t.height); return t.toDataURL('image/jpeg', 0.7); } catch (e) { return ''; }
+  }
+  function loadVideo(f) {
+    return new Promise(function (res) {
+      var v = document.createElement('video'), url = URL.createObjectURL(f), done = false;
+      v.preload = 'auto'; v.muted = true; v.playsInline = true; v.setAttribute('playsinline', '');
+      function fin(ok) { if (done) return; done = true; res(ok ? { el: v, url: url } : (URL.revokeObjectURL(url), null)); }
+      v.onloadeddata = function () { fin(v.videoWidth > 0 && v.duration > 0); };
+      v.onerror = function () { fin(false); };
+      setTimeout(function () { fin(v.videoWidth > 0 && v.duration > 0); }, 9000);
+      v.src = url;
+      try { v.style.cssText = 'position:fixed;left:-9999px;top:0;width:2px;height:2px;opacity:.01;pointer-events:none'; document.body.appendChild(v); } catch (e) {}
+      try { v.load(); } catch (e) {}
+    });
+  }
+  function loadImage(f) {
+    return new Promise(function (res) {
+      var im = new Image(), url = URL.createObjectURL(f);
+      im.onload = function () { res({ el: im, url: url }); };
+      im.onerror = function () { URL.revokeObjectURL(url); res(null); };
+      im.src = url;
+    });
+  }
+  async function addFiles(list) {
+    var files = [].slice.call(list || []);
+    var room = MAXF - AM.clips.length, skipped = 0, bad = 0;
+    if (files.length > room) { skipped = files.length - room; files = files.slice(0, Math.max(0, room)); }
+    if (!files.length) { if (skipped) toast('أقصى حاجة ' + arDigits(MAXF) + ' ملفات'); return; }
+    AM.busy = true; $m('am-export').disabled = true;
+    for (var i = 0; i < files.length; i++) {
+      var f = files[i];
+      var isV = /^video\//.test(f.type) || /\.(mp4|mov|m4v|webm|3gp)$/i.test(f.name);
+      var isI = /^image\//.test(f.type) || /\.(jpe?g|png|webp|gif|bmp|avif|heic|heif)$/i.test(f.name);
+      if (!isV && !isI) { bad++; continue; }
+      if (fileTooBig(f, isV ? 500 : 25)) { bad++; continue; }
+      setStatus('بنقرا «' + f.name + '» (' + arDigits(i + 1) + ' من ' + arDigits(files.length) + ')…');
+      if (isV) {
+        var r = await loadVideo(f);
+        if (!r) { bad++; toast('الفيديو «' + f.name + '» مش راضي يفتح هنا — غالبًا صيغة آيفون الجديدة. خليها «الأكثر توافقًا» من إعدادات الكاميرا.'); continue; }
+        var c = { id: ++AM.seq, kind: 'video', el: r.el, url: r.url, name: f.name, dur: r.el.duration, w: r.el.videoWidth, h: r.el.videoHeight, cx: .5, cy: .5, score: .3, samples: [] };
+        await analyzeVideo(c, function (p) { setStatus('بنحلّل «' + f.name + '»… ' + arDigits(Math.round(p * 100)) + '٪'); });
+        var bw = bestWindow(c, Math.min(4, c.dur)); await seek(c.el, bw.start + 0.3);
+        c.thumb = thumbOf(c.el, c.w, c.h);
+        AM.clips.push(c);
+      } else {
+        var ri = await loadImage(f);
+        if (!ri) { bad++; toast('الصورة «' + f.name + '» مش راضية تفتح — جرّب JPG أو PNG.'); continue; }
+        var st = stats(ri.el, ri.el.naturalWidth, ri.el.naturalHeight, null) || { score: .5, cx: .5, cy: .5 };
+        AM.clips.push({ id: ++AM.seq, kind: 'image', el: ri.el, url: ri.url, name: f.name, dur: 0, w: ri.el.naturalWidth, h: ri.el.naturalHeight, cx: st.cx, cy: st.cy, score: st.score + 0.05, thumb: thumbOf(ri.el, ri.el.naturalWidth, ri.el.naturalHeight) });
+      }
+    }
+    if (AM.clips.length > 1 && !AM.manual) autoSort();
+    AM.busy = false; $m('am-export').disabled = false;
+    renderList();
+    var msg = 'جاهز ✓ ' + arDigits(AM.clips.length) + ' ' + (AM.clips.length === 1 ? 'لقطة' : AM.clips.length === 2 ? 'لقطتين' : 'لقطات') + '. رتّبناهم: أقوى لقطة الأول عشان تبقى الهوك.';
+    if (bad) msg += ' (' + arDigits(bad) + ' ملف ما اتقريش)';
+    if (skipped) msg += ' (اتجاهلنا ' + arDigits(skipped) + ' عشان الحد ' + arDigits(MAXF) + ' ملفات)';
+    setStatus(AM.clips.length ? msg : 'ما فيش ملفات اتقرت — جرّب صور أو فيديوهات تانية.');
+    preview();
+  }
+  function autoSort() {
+    if (AM.clips.length < 2) return;
+    var best = 0;
+    AM.clips.forEach(function (c, i) { if (c.score > AM.clips[best].score) best = i; });
+    var b = AM.clips.splice(best, 1)[0];
+    AM.clips.unshift(b);
+    // صورة المنتج الأوضح قبل القفلة لو فيه صور
+    var imgs = AM.clips.map(function (c, i) { return c.kind === 'image' && i > 0 ? i : -1; }).filter(function (i) { return i > 0; });
+    if (imgs.length && AM.clips.length > 2) {
+      var bi = imgs[0]; imgs.forEach(function (i) { if (AM.clips[i].score > AM.clips[bi].score) bi = i; });
+      var im = AM.clips.splice(bi, 1)[0]; AM.clips.push(im);
+    }
+  }
+  function removeClip(i) {
+    var c = AM.clips.splice(i, 1)[0];
+    if (!c) return;
+    try { if (c.kind === 'video') { c.el.pause(); c.el.removeAttribute('src'); c.el.load(); if (c.el.parentNode) c.el.parentNode.removeChild(c.el); } } catch (e) {}
+    try { URL.revokeObjectURL(c.url); } catch (e) {}
+  }
+  function renderList() {
+    var L = $m('am-list'), P = plan();
+    $m('am-autosort').style.display = AM.clips.length > 1 ? '' : 'none';
+    $m('am-clear').style.display = AM.clips.length ? '' : 'none';
+    if (!AM.clips.length) { L.innerHTML = ''; updatePlanNote(); return; }
+    L.innerHTML = AM.clips.map(function (c, i) {
+      var seg = P.segs.filter(function (s) { return s.clip === c; })[0];
+      var info = c.kind === 'video' ? ('فيديو ' + arDigits(Math.round(c.dur)) + ' ث' + (seg ? ' · هياخد من ' + fmt(seg.start) + ' لمدة ' + arDigits(seg.len.toFixed(1)) + ' ث' : '')) : ('صورة' + (seg ? ' · ' + arDigits(seg.len.toFixed(1)) + ' ث' : ''));
+      if (!seg) info += ' · مش هتدخل في المدة دي';
+      return '<div class="proj" style="display:flex;gap:10px;align-items:center">' + (c.thumb ? '<img src="' + c.thumb + '" alt="" style="width:56px;height:56px;object-fit:cover;border-radius:10px;flex:none">' : '') +
+        '<div style="flex:1;min-width:0"><b style="display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + (i === 0 ? '⭐ ' : '') + esc(c.name) + '</b><span class="note" style="margin:0">' + info + '</span></div>' +
+        '<div class="btn-row" style="margin:0;flex:none"><button class="btn small ghost" data-am-up="' + i + '" aria-label="لفوق">↑</button><button class="btn small ghost" data-am-down="' + i + '" aria-label="لتحت">↓</button><button class="btn small ghost" data-am-del="' + i + '" aria-label="شيل">✕</button></div></div>';
+    }).join('');
+    updatePlanNote();
+  }
+  function fmt(t) { var m = Math.floor(t / 60), s = Math.floor(t % 60); return arDigits(m + ':' + (s < 10 ? '0' : '') + s); }
+
+  // ---------- الخطة: توزيع المدة على اللقطات ----------
+  // أطول جزء "كويس" متصل في الفيديو (من غير الجزء المغبّش أو الضلمة)
+  function usableLen(c) {
+    if (c.kind !== 'video') return Infinity;
+    var S = c.samples || [];
+    if (S.length < 2) return c.dur;
+    var step = S[1].t - S[0].t;
+    // متوسط متحرك عشان رعشة بسيطة ما تقطعش الجزء الحلو
+    var sm = S.map(function (s, i) { var a = 0, k = 0; for (var j = Math.max(0, i - 2); j <= Math.min(S.length - 1, i + 2); j++) { a += S[j].score; k++; } return a / k; });
+    var sorted = sm.slice().sort(function (x, y) { return y - x; }), top = sorted.slice(0, Math.max(1, Math.ceil(sorted.length / 2)));
+    var thr = Math.max(0.05, 0.8 * top.reduce(function (x, y) { return x + y; }, 0) / top.length), best = 0, run = 0;
+    sm.forEach(function (v) { if (v >= thr) { run++; if (run > best) best = run; } else run = 0; });
+    return Math.max(Math.min(c.dur, 1.5), Math.min(c.dur, best * step));
+  }
+  function plan() {
+    var D = T(), clips = AM.clips.slice(), minSeg = 1.8;
+    var maxN = Math.max(1, Math.floor((D + TR) / (minSeg)));
+    var use = clips.slice(0, Math.min(clips.length, maxN));
+    var n = use.length, segs = [];
+    if (!n) return { D: D, segs: [], end: Math.min(3, D * 0.22) };
+    var tr = n > 1 ? TR : 0, total = D + tr * (n - 1);
+    // توزيع الوقت: الفيديو ياخد قد الجزء الحلو منه بس، والباقي يروح للصور
+    var cap = use.map(function (c) { return c.kind === 'video' ? Math.max(minSeg, usableLen(c) / 0.85) : (c.kind === 'image' ? Math.max(minSeg, total * 0.6) : Infinity); });
+    var alloc = use.map(function () { return 0; }), free = use.map(function () { return true; }), left = total;
+    for (var it = 0; it < n + 1; it++) {
+      var k = free.filter(Boolean).length; if (!k || left <= 1e-6) break;
+      var share = left / k, changed = false;
+      use.forEach(function (c, i) { if (free[i] && alloc[i] + share > cap[i]) { left -= cap[i] - alloc[i]; alloc[i] = cap[i]; free[i] = false; changed = true; } });
+      if (!changed) { use.forEach(function (c, i) { if (free[i]) alloc[i] += share; }); left = 0; }
+    }
+    if (left > 1e-6) { var sum = alloc.reduce(function (a, b) { return a + b; }, 0); alloc = alloc.map(function (a) { return a + left * a / sum; }); }
+    var begin = 0;
+    use.forEach(function (c, i) {
+      var end = i === n - 1 ? D : begin + alloc[i], L = end - begin, s = { clip: c, i: i, begin: begin, end: end, len: L, start: 0, rate: 1, cx: c.cx, cy: c.cy };
+      if (c.kind === 'video') {
+        var need = L, u = usableLen(c), rate = need <= u ? 1 : Math.max(0.85, u / need);
+        if (need * rate > c.dur) rate = Math.max(0.5, c.dur / need);
+        var bw = bestWindow(c, Math.min(c.dur, need * rate));
+        s.start = bw.start; s.rate = rate; s.cx = bw.cx; s.cy = bw.cy;
+      }
+      segs.push(s);
+      begin = end - tr;
+    });
+    return { D: D, segs: segs, end: D >= 15 ? 3 : 2.4 };
+  }
+  function updatePlanNote() {
+    var P = plan(), n = AM.clips.length;
+    var t = '';
+    if (!n) t = 'ارفع صورة أو فيديو واحد على الأقل.';
+    else {
+      t = 'الإعلان ' + arDigits(P.D) + ' ثانية: ' + arDigits(P.segs.length) + ' ' + (P.segs.length === 1 ? 'لقطة' : P.segs.length === 2 ? 'لقطتين' : 'لقطات') + ' بنقلات ناعمة، وآخر ' + arDigits(P.end) + ' ثواني قفلة باسم البراند وزر النداء.';
+      if (P.segs.length < n) t += ' المدة دي بتشيل ' + arDigits(P.segs.length) + ' بس — زوّد المدة أو شيل لقطات.';
+      if (P.segs.some(function (s) { return s.rate < 1; })) t += ' فيه فيديو أقصر من وقته، فهيتعرض أبطأ شوية.';
+      if (P.segs.some(function (s) { return s.clip.kind === 'image' && s.len > 8; })) t += ' كل صورة هتفضل وقت طويل؛ ضيف صور أو فيديوهات كمان عشان الإعلان يبقى أسرع وأحلى.';
+    }
+    $m('am-plan-note').textContent = t;
+    var d = discountPct();
+    $m('am-disc-note').textContent = d > 0 ? ('الخصم اللي هيظهر: ' + arDigits(d) + '٪ (محسوب من السعرين).') : (val('am-old') && val('am-price') ? 'السعر قبل الخصم لازم يكون أكبر من السعر الحالي عشان يظهر الخصم.' : '');
+  }
+
+  // ---------- الرسم ----------
+  function cover(sw, sh, W, H, cx, cy, zoom, ax, ay) {
+    var s = Math.max(W / sw, H / sh) * (zoom || 1), dw = sw * s, dh = sh * s;
+    var dx = (ax === undefined ? 0.5 : ax) * W - cx * dw, dy = (ay === undefined ? 0.5 : ay) * H - cy * dh;
+    dx = Math.min(0, Math.max(W - dw, dx)); dy = Math.min(0, Math.max(H - dh, dy));
+    return { dx: dx, dy: dy, dw: dw, dh: dh };
+  }
+  // تخطيط كل مقاس: فين المنتج وفين الكلام عشان ما يركبوش على بعض
+  function layoutFor(W, H) {
+    var u = Math.min(W, H) / 1080, portrait = H > W * 1.2, land = W > H * 1.2;
+    if (land) return { u: u, land: true, ax: 0.70, ay: 0.5, tx: W * 0.27, maxW: W * 0.42, nameY: H * 0.43, nameS: 76 * u, offS: 42 * u, offGap: 88 * u, priceGap: 190 * u, priceS: 58 * u, brandX: W * 0.27, brandY: H * 0.15, brandCenter: true, discX: W * 0.53, discY: H * 0.2, panel: { x: W * 0.52, y: H * 0.08, w: W * 0.43, h: H * 0.84 } };
+    if (portrait) return { u: u, portrait: true, ax: 0.5, ay: 0.40, tx: W / 2, maxW: W * 0.84, nameY: H * 0.70, nameS: 84 * u, offS: 46 * u, offGap: 92 * u, priceGap: 210 * u, priceS: 64 * u, brandX: 0, brandY: H * 0.075, discX: W * 0.07 + 92 * u, discY: H * 0.075 + 70 * u };
+    return { u: u, square: true, ax: 0.5, ay: 0.36, tx: W / 2, maxW: W * 0.84, nameY: H * 0.70, nameS: 70 * u, offS: 40 * u, offGap: 74 * u, priceGap: 168 * u, priceS: 54 * u, brandX: 0, brandY: H * 0.085, discX: W * 0.07 + 84 * u, discY: H * 0.085 + 66 * u };
+  }
+  var blurCv = document.createElement('canvas'), blurCtx = blurCv.getContext('2d');
+  function drawBlurBg(src, sw, sh, W, H, alpha) {
+    var bw = 48, bh = Math.max(1, Math.round(48 * H / W));
+    blurCv.width = bw; blurCv.height = bh;
+    var r = cover(sw, sh, bw, bh, 0.5, 0.5, 1.1);
+    try { blurCtx.drawImage(src, r.dx, r.dy, r.dw, r.dh); } catch (e) {}
+    ctx.save(); ctx.globalAlpha = alpha; ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
+    try { ctx.drawImage(blurCv, 0, 0, W, H); } catch (e) {}
+    ctx.fillStyle = 'rgba(0,0,0,.45)'; ctx.fillRect(0, 0, W, H); ctx.restore();
+  }
+  function drawClip(c, s, t, W, H, alpha, L) {
+    var local = cl((t - s.begin) / s.len), zoom = 1, cx = s.cx, cy = s.cy, drift = 0;
+    if (c.kind === 'image') {
+      if ($m('am-motion').value === 'ken') {
+        var dir = s.i % 2 ? -1 : 1;
+        zoom = dir > 0 ? 1.04 + 0.12 * easeInOut(local) : 1.16 - 0.12 * easeInOut(local);
+        drift = dir * 0.06 * (local - 0.5);
+      } else zoom = 1.02;
+    } else zoom = 1.03 + 0.04 * local;
+    var srcAR = c.w / c.h;
+    // العرضي مع صورة طولية أو مربعة: خلفية ناعمة مغبّشة + الصورة كاملة في كارت على اليمين
+    if (L.land && srcAR < 1.25) {
+      drawBlurBg(c.el, c.w, c.h, W, H, alpha);
+      var p = L.panel, s2 = Math.min(p.w / c.w, p.h / c.h), dw = c.w * s2, dh = c.h * s2, x = p.x + (p.w - dw) / 2, y = p.y + (p.h - dh) / 2;
+      ctx.save(); ctx.globalAlpha = alpha;
+      ctx.shadowColor = 'rgba(0,0,0,.55)'; ctx.shadowBlur = 40 * L.u; ctx.fillStyle = '#000';
+      rr(ctx, x, y, dw, dh, 24 * L.u); ctx.fill(); ctx.shadowBlur = 0;
+      rr(ctx, x, y, dw, dh, 24 * L.u); ctx.clip();
+      var z = 1 + (zoom - 1) * 0.6, zw = dw * z, zh = dh * z;
+      try { ctx.drawImage(c.el, x - (zw - dw) * cx + drift * dw, y - (zh - dh) * cy, zw, zh); } catch (e) {}
+      ctx.restore();
+      return;
+    }
+    var r = cover(c.w, c.h, W, H, Math.min(0.9, Math.max(0.1, cx + drift)), cy, zoom, L.ax, L.ay);
+    ctx.save(); ctx.globalAlpha = alpha;
+    try { ctx.drawImage(c.el, r.dx, r.dy, r.dw, r.dh); } catch (e) {}
+    ctx.restore();
+  }
+  function draw(t, P) {
+    P = P || plan();
+    var W = cv.width, H = cv.height, L = layoutFor(W, H), u = L.u, tpl = lookT(), D = P.D;
+    var g = ctx.createLinearGradient(0, 0, W, H); g.addColorStop(0, tpl.bg1); g.addColorStop(1, tpl.bg2);
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    P.segs.forEach(function (s) {
+      if (t < s.begin || t >= s.end + (s.i === P.segs.length - 1 ? 1 : 0)) return;
+      var a = s.i === 0 ? 1 : easeInOut((t - s.begin) / TR);
+      drawClip(s.clip, s, t, W, H, a, L);
+    });
+    if (!P.segs.length) {
+      setFont(ctx, 44 * u, 700); ctx.fillStyle = tpl.muted; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.direction = 'rtl';
+      ctx.fillText('ارفع صور أو فيديوهات المنتج', W / 2, H / 2);
+    }
+    var endStart = D - P.end, inEnd = t >= endStart;
+    // تدرّج غامق ورا الكلام عشان يبان على أي لقطة
+    if (L.land) {
+      var lg = ctx.createLinearGradient(0, 0, W * 0.62, 0);
+      lg.addColorStop(0, 'rgba(0,0,0,.78)'); lg.addColorStop(0.7, 'rgba(0,0,0,.45)'); lg.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = lg; ctx.fillRect(0, 0, W * 0.62, H);
+    } else {
+      var sg = ctx.createLinearGradient(0, H * 0.5, 0, H);
+      sg.addColorStop(0, 'rgba(0,0,0,0)'); sg.addColorStop(0.4, 'rgba(0,0,0,.6)'); sg.addColorStop(1, 'rgba(0,0,0,.82)');
+      ctx.fillStyle = sg; ctx.fillRect(0, H * 0.5, W, H * 0.5);
+      var tg = ctx.createLinearGradient(0, 0, 0, H * 0.2); tg.addColorStop(0, 'rgba(0,0,0,.45)'); tg.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = tg; ctx.fillRect(0, 0, W, H * 0.2);
+    }
+    ctx.direction = 'rtl'; ctx.textBaseline = 'middle'; ctx.textAlign = 'center';
+    var brand = val('am-brand'), name = val('am-name'), offer = val('am-offer'), price = val('am-price'), old = val('am-old'), phone = val('am-phone'), cta = val('am-cta') || 'اطلب دلوقتي';
+    var mx = W * (L.land ? 0.06 : 0.07);
+    var onAccent = tpl.dark ? '#14110a' : '#ffffff';
+    // البراند
+    if (brand && !inEnd) {
+      var a0 = easeOut((t - 0.15) / 0.5);
+      if (a0 > 0) {
+        var bs = fitOneLine(ctx, brand, L.land ? L.maxW * 0.8 : W * 0.42, 38 * u, 700); setFont(ctx, bs, 700);
+        var bw2 = ctx.measureText(brand).width + 56 * u, bh = 68 * u, bx = L.brandCenter ? L.brandX - bw2 / 2 : W - mx - bw2;
+        ctx.globalAlpha = a0; ctx.fillStyle = 'rgba(0,0,0,.45)'; rr(ctx, bx, L.brandY - bh / 2, bw2, bh, bh / 2); ctx.fill();
+        ctx.strokeStyle = tpl.accent; ctx.lineWidth = 2 * u; ctx.stroke();
+        ctx.fillStyle = '#ffffff'; ctx.fillText(brand, bx + bw2 / 2, L.brandY + 2 * u); ctx.globalAlpha = 1;
+      }
+    }
+    // شارة الخصم
+    var disc = discountPct();
+    if (disc >= 5 && !inEnd && t > 0.5) {
+      var p1 = Math.max(0.01, easeBack((t - 0.5) / 0.6)), r0 = 92 * u * p1;
+      ctx.save(); ctx.translate(L.discX, L.discY); ctx.rotate(-0.12 + 0.04 * Math.sin(t * 1.8));
+      ctx.fillStyle = tpl.accent; ctx.beginPath(); ctx.arc(0, 0, r0, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = onAccent; setFont(ctx, 30 * u * p1, 700); ctx.fillText('خصم', 0, -24 * u * p1);
+      setFont(ctx, 56 * u * p1, 800); ctx.fillText(arDigits(disc) + '٪', 0, 20 * u * p1);
+      ctx.restore();
+    }
+    // الاسم والجملة والسعر
+    var nameY = L.nameY, maxW = L.maxW, tx = L.tx;
+    if (!inEnd || t < endStart + 0.35) {
+      var fade = inEnd ? 1 - (t - endStart) / 0.35 : 1;
+      var aN = easeOut((t - 0.3) / 0.6) * fade, slide = (1 - easeOut((t - 0.3) / 0.6)) * 40 * u;
+      if (name && aN > 0) {
+        var lay = textLayout(ctx, name, maxW, L.nameS, 2, 1.25);
+        ctx.globalAlpha = aN; ctx.fillStyle = '#ffffff'; ctx.shadowColor = 'rgba(0,0,0,.55)'; ctx.shadowBlur = 18 * u;
+        setFont(ctx, lay.size, 700);
+        lay.lines.forEach(function (l, k) { ctx.fillText(l, tx, nameY + slide - (lay.lines.length - 1 - k) * lay.size * 1.2); });
+        ctx.shadowBlur = 0; ctx.globalAlpha = 1;
+      }
+      var aO = easeOut((t - 0.8) / 0.6) * fade;
+      if (offer && aO > 0) {
+        var lo = textLayout(ctx, offer, maxW, L.offS, 2, 1.3);
+        ctx.globalAlpha = aO; ctx.fillStyle = tpl.accent; ctx.shadowColor = 'rgba(0,0,0,.5)'; ctx.shadowBlur = 12 * u; setFont(ctx, lo.size, 600);
+        lo.lines.forEach(function (l, k) { ctx.fillText(l, tx, nameY + L.offGap + k * lo.size * 1.3); });
+        ctx.shadowBlur = 0; ctx.globalAlpha = 1;
+      }
+      var pT = Math.max(1.2, D * 0.33);
+      if (price && t > pT) {
+        var aP = easeOut((t - pT) / 0.5) * fade, py = nameY + (offer ? L.priceGap : L.priceGap - 60 * u), ps = L.priceS;
+        setFont(ctx, ps, 800); var pw = ctx.measureText(price).width;
+        var oldW = 0; if (old && disc > 0) { setFont(ctx, ps * 0.62, 600); oldW = ctx.measureText(old).width + 36 * u; }
+        var boxW = pw + oldW + 70 * u, boxH = ps * 1.5, bxp = tx - boxW / 2, sc = 1 + 0.05 * (1 - easeBack((t - pT) / 0.6));
+        ctx.save(); ctx.globalAlpha = aP; ctx.translate(tx, py); ctx.scale(sc, sc); ctx.translate(-tx, -py);
+        ctx.fillStyle = tpl.accent; rr(ctx, bxp, py - boxH / 2, boxW, boxH, boxH / 2); ctx.fill();
+        ctx.fillStyle = onAccent; setFont(ctx, ps, 800); ctx.textAlign = 'center';
+        ctx.fillText(price, bxp + boxW - 35 * u - pw / 2, py + 3 * u);
+        if (oldW) {
+          setFont(ctx, ps * 0.62, 600); ctx.globalAlpha = aP * 0.75; var ow = oldW - 36 * u, ox = bxp + 35 * u + ow / 2;
+          ctx.fillText(old, ox, py + 4 * u);
+          ctx.strokeStyle = onAccent; ctx.lineWidth = 4 * u; ctx.beginPath(); ctx.moveTo(ox - ow / 2, py + 2 * u); ctx.lineTo(ox + ow / 2, py + 2 * u); ctx.stroke();
+        }
+        ctx.restore();
+      }
+    }
+    // القفلة
+    if (inEnd) {
+      var e = easeOut((t - endStart) / 0.5);
+      ctx.fillStyle = 'rgba(0,0,0,' + (0.8 * e) + ')'; ctx.fillRect(0, 0, W, H);
+      var cy0 = H * (L.portrait ? 0.44 : 0.36), sc2 = 0.92 + 0.08 * easeBack((t - endStart) / 0.7);
+      ctx.save(); ctx.globalAlpha = e; ctx.translate(W / 2, cy0); ctx.scale(sc2, sc2); ctx.translate(-W / 2, -cy0);
+      var bl = textLayout(ctx, brand || name || 'اطلب دلوقتي', W * 0.8, 104 * u, 2, 1.2);
+      ctx.fillStyle = '#ffffff'; setFont(ctx, bl.size, 800);
+      bl.lines.forEach(function (l, k) { ctx.fillText(l, W / 2, cy0 - (bl.lines.length - 1 - k) * bl.size * 1.15); });
+      ctx.fillStyle = tpl.accent; ctx.fillRect(W / 2 - 60 * u, cy0 + 70 * u, 120 * u, 5 * u);
+      var line2 = price ? (price + (old && disc > 0 ? ' بدل ' + old : '')) : (brand && name ? name : '');
+      if (line2) { var l2 = fitOneLine(ctx, line2, W * 0.8, 50 * u, 600); setFont(ctx, l2, 600); ctx.fillStyle = 'rgba(255,255,255,.9)'; ctx.fillText(line2, W / 2, cy0 + 135 * u); }
+      var cs = fitOneLine(ctx, cta, W * 0.6, 54 * u, 800); setFont(ctx, cs, 800);
+      var cw = ctx.measureText(cta).width + 110 * u, ch = 112 * u, cyb = cy0 + 255 * u, pulse = 1 + 0.03 * Math.sin((t - endStart) * 6);
+      ctx.save(); ctx.translate(W / 2, cyb); ctx.scale(pulse, pulse);
+      ctx.fillStyle = tpl.accent; rr(ctx, -cw / 2, -ch / 2, cw, ch, ch / 2); ctx.fill();
+      ctx.fillStyle = onAccent; ctx.fillText(cta, 0, 4 * u); ctx.restore();
+      if (phone) { setFont(ctx, 46 * u, 700); ctx.fillStyle = '#ffffff'; ctx.direction = 'ltr'; ctx.fillText(phone, W / 2, cyb + 120 * u); ctx.direction = 'rtl'; }
+      ctx.restore();
+    }
+  }
+  window.__amDraw = draw; window.__amPlan = plan;
+
+  // ---------- المعاينة (عند التغيير بس) ----------
+  var pvTimer = 0, pvToken = 0;
+  function sizeCanvas() {
+    var d = dims();
+    if (cv.width !== d.W || cv.height !== d.H) { cv.width = d.W; cv.height = d.H; }
+    cv.style.setProperty('--ad-ar', String(d.W / d.H));
+  }
+  async function preview() {
+    if (AM.playing) return;
+    sizeCanvas();
+    var P = plan(), D = P.D, t = cl(+$m('am-scrub').value / 1000) * D, tok = ++pvToken;
+    for (var i = 0; i < P.segs.length; i++) {
+      var s = P.segs[i];
+      if (s.clip.kind === 'video' && t >= s.begin && t < s.end + 1) await seek(s.clip.el, s.start + (t - s.begin) * s.rate);
+    }
+    if (tok !== pvToken) return;
+    draw(t, P);
+    $m('am-time').textContent = arDigits(t.toFixed(1)) + ' / ' + arDigits(D) + 'ث';
+  }
+  function queuePreview() { clearTimeout(pvTimer); pvTimer = setTimeout(function () { renderListLight(); preview(); }, 160); }
+  function renderListLight() { updatePlanNote(); }
+
+  // ---------- التشغيل / التصدير (مرة واحدة وبيقف) ----------
+  function detectMimeAM(withAudio) { return (typeof detectMime === 'function') ? (detectMime(withAudio) || detectMime(false)) : ''; }
+  async function run(record) {
+    if (AM.busy || AM.playing) return;
+    if (!AM.clips.length) { setStatus('ارفع صورة أو فيديو الأول.'); return; }
+    if (record && (typeof MediaRecorder === 'undefined' || !cv.captureStream)) { setStatus('المتصفح ده مش بيسجّل فيديو. افتح التطبيق على Chrome أو Edge وجرّب تاني.'); return; }
+    try { if (window.ad && ad.playing && typeof adPlay === 'function') adPlay(false); } catch (e) {}
+    sizeCanvas();
+    var P = plan(), D = P.D, mode = $m('am-audio').value;
+    AM.playing = true; AM.cancel = false;
+    $m('am-export').disabled = true; $m('am-play').disabled = true; $m('am-cover').disabled = true;
+    if (record) { $m('am-cancel').style.display = ''; $m('am-progress').style.display = 'block'; $m('am-result').innerHTML = ''; }
+    setStatus(record ? 'بنجهّز اللقطات…' : 'المعاينة شغالة مرة واحدة…');
+    var vids = P.segs.filter(function (s) { return s.clip.kind === 'video'; });
+    for (var i = 0; i < vids.length; i++) { var vv = vids[i].clip.el; try { vv.pause(); } catch (e) {} vv.playbackRate = vids[i].rate; vv.muted = true; await seek(vv, vids[i].start); }
+    var rec = null, chunks = [], stream = null, actx = null, dest = null, gains = [], audioOk = false, musicEl = null;
+    if (record) {
+      try {
+        stream = cv.captureStream(FPS);
+        if (mode !== 'none' && (window.AudioContext || window.webkitAudioContext)) {
+          actx = AM.ac || (AM.ac = new (window.AudioContext || window.webkitAudioContext)());
+          if (actx.resume) await actx.resume();
+          dest = actx.createMediaStreamDestination();
+          if (mode === 'music' && AM.music) {
+            musicEl = AM.music; musicEl.currentTime = 0; musicEl.muted = false; musicEl.volume = 1;
+            if (!musicEl.__amSrc) musicEl.__amSrc = actx.createMediaElementSource(musicEl);
+            var mg = actx.createGain(); musicEl.__amSrc.connect(mg); mg.connect(dest);
+            var now = actx.currentTime; mg.gain.setValueAtTime(0.0001, now); mg.gain.linearRampToValueAtTime(1, now + 0.4); mg.gain.setValueAtTime(1, now + Math.max(0.5, D - 1.4)); mg.gain.linearRampToValueAtTime(0.0001, now + D);
+            gains.push({ node: mg, src: musicEl.__amSrc }); audioOk = true;
+          } else if (mode === 'video') {
+            vids.forEach(function (s) {
+              var el = s.clip.el;
+              try {
+                if (!el.__amSrc) el.__amSrc = actx.createMediaElementSource(el);
+                var gn = actx.createGain(); gn.gain.value = 0; el.__amSrc.connect(gn); gn.connect(dest);
+                s.gain = gn; gains.push({ node: gn, src: el.__amSrc }); el.muted = false; el.volume = 1; audioOk = true;
+              } catch (e) {}
+            });
+          }
+          if (audioOk) dest.stream.getAudioTracks().forEach(function (tr) { stream.addTrack(tr); });
+        }
+        var mime = detectMimeAM(audioOk), opt = { videoBitsPerSecond: Math.round(cv.width * cv.height * 6), audioBitsPerSecond: 192000 };
+        if (mime) opt.mimeType = mime;
+        try { rec = new MediaRecorder(stream, opt); } catch (e) { rec = new MediaRecorder(stream); }
+        rec.ondataavailable = function (e) { if (e.data && e.data.size) chunks.push(e.data); };
+      } catch (e) { rec = null; }
+      if (!rec) { finishRun(); setStatus('التسجيل ما اشتغلش في المتصفح ده. جرّب Chrome أو Edge.'); return; }
+      if (mode === 'music' && !AM.music) setStatus('⚠ مفيش ملف صوت مختار، فالفيديو هيطلع من غير صوت.');
+    }
+    var stopped = rec ? new Promise(function (r) { rec.onstop = r; }) : null;
+    draw(0, P);
+    if (rec) rec.start(250);
+    if (musicEl) { try { var mp = musicEl.play(); if (mp && mp.catch) mp.catch(function () {}); } catch (e) {} }
+    var t0 = performance.now(), started = {}, ended = {};
+    function onVis() { if (document.hidden && AM.playing && record) setStatus('⚠ رجّع صفحة التطبيق قدامك — المتصفح بيوقف الرسم والصفحة مخفية، والفيديو ممكن يتقطّع.'); }
+    document.addEventListener('visibilitychange', onVis);
+    await new Promise(function (resolve) {
+      function loop() {
+        var t = (performance.now() - t0) / 1000;
+        P.segs.forEach(function (s) {
+          if (s.clip.kind !== 'video') return;
+          var k = s.i;
+          if (!started[k] && t >= s.begin) {
+            started[k] = 1;
+            try { var pp = s.clip.el.play(); if (pp && pp.catch) pp.catch(function () {}); } catch (e) {}
+            if (s.gain && actx) { var n0 = actx.currentTime; s.gain.gain.cancelScheduledValues(n0); s.gain.gain.setValueAtTime(0.0001, n0); s.gain.gain.linearRampToValueAtTime(1, n0 + TR); }
+          }
+          if (started[k] && !ended[k] && t >= s.end) {
+            ended[k] = 1;
+            if (s.gain && actx) { var n1 = actx.currentTime; s.gain.gain.setValueAtTime(s.gain.gain.value, n1); s.gain.gain.linearRampToValueAtTime(0.0001, n1 + 0.25); }
+            (function (el) { setTimeout(function () { try { el.pause(); } catch (e) {} }, 300); })(s.clip.el);
+          }
+        });
+        var tt = Math.min(D, t);
+        draw(tt, P);
+        if (record) $m('am-bar').style.width = Math.round(100 * tt / D) + '%';
+        $m('am-scrub').value = String(Math.round(1000 * tt / D));
+        $m('am-time').textContent = arDigits(tt.toFixed(1)) + ' / ' + arDigits(D) + 'ث';
+        if (record && !AM.cancel) setStatus('بنعمل الفيديو… ' + arDigits(Math.round(100 * tt / D)) + '٪ — سيب الصفحة مفتوحة وقدامك.');
+        if (t >= D || AM.cancel) { resolve(); return; }
+        AM.raf = requestAnimationFrame(loop);
+      }
+      AM.raf = requestAnimationFrame(loop);
+    });
+    document.removeEventListener('visibilitychange', onVis);
+    vids.forEach(function (s) { try { s.clip.el.pause(); s.clip.el.muted = true; } catch (e) {} });
+    if (musicEl) { try { musicEl.pause(); } catch (e) {} }
+    if (rec) {
+      try { if (rec.state !== 'inactive') rec.stop(); } catch (e) {}
+      await stopped;
+    }
+    gains.forEach(function (g) { try { g.src.disconnect(g.node); } catch (e) {} try { g.node.disconnect(); } catch (e) {} });
+    if (record) {
+      if (AM.cancel) { finishRun(); setStatus('اتلغى التصدير.'); return; }
+      var isMp4 = String((rec && rec.mimeType) || (chunks[0] && chunks[0].type) || opt.mimeType || '').indexOf('mp4') >= 0;
+      var blob = new Blob(chunks, { type: isMp4 ? 'video/mp4' : 'video/webm' });
+      if (!blob.size) { finishRun(); setStatus('التسجيل رجع فاضي — جرّب تاني، وخلي الصفحة قدامك.'); return; }
+      showResult(blob, isMp4, audioOk && mode !== 'none');
+    }
+    finishRun();
+    if (!record) setStatus('خلصت المعاينة. غيّر أي حاجة أو دوس «اعمل الفيديو».');
+  }
+  function finishRun() {
+    AM.playing = false; cancelAnimationFrame(AM.raf);
+    $m('am-export').disabled = false; $m('am-play').disabled = false; $m('am-cover').disabled = false;
+    $m('am-cancel').style.display = 'none';
+    setTimeout(function () { $m('am-progress').style.display = 'none'; }, 600);
+  }
+  function captionText() {
+    var name = val('am-name'), offer = val('am-offer'), price = val('am-price'), old = val('am-old'), phone = val('am-phone'), brand = val('am-brand'), cta = val('am-cta');
+    var L = [];
+    if (name) L.push(name + (offer ? ' — ' + offer : ''));
+    var d = discountPct();
+    if (price) L.push('السعر: ' + price + (old && d > 0 ? ' بدل ' + old + ' (خصم ' + arDigits(d) + '٪)' : ''));
+    L.push(cta + (phone ? ' على ' + phone : '') + (brand ? ' · ' + brand : ''));
+    var tags = ['#عروض', '#مصر']; if (brand) tags.unshift('#' + brand.replace(/\s+/g, '_'));
+    return L.join('\n') + '\n' + tags.join(' ');
+  }
+  function showResult(blob, isMp4, withAudio) {
+    if (AM.resultUrl) { try { URL.revokeObjectURL(AM.resultUrl); } catch (e) {} }
+    var url = AM.resultUrl = URL.createObjectURL(blob), d = dims(), ext = isMp4 ? 'mp4' : 'webm';
+    var cap = captionText();
+    $m('am-result').innerHTML = '<video controls playsinline src="' + url + '" style="width:100%;max-height:60vh;border-radius:12px;background:#000;margin-top:10px"></video>' +
+      '<div class="btn-row"><a class="btn" href="' + url + '" download="nader-montage-' + d.W + 'x' + d.H + '.' + ext + '">نزّل الفيديو</a>' +
+      '<button class="btn ghost" type="button" id="am-cap-copy">انسخ الكابشن</button></div>' +
+      '<p class="note">الملف ' + (isMp4 ? 'MP4' : 'WebM (المتصفح ده مش بيعمل MP4 — لو عايز MP4 افتح التطبيق على Chrome)') + ' · ' + d.W + '×' + d.H + ' · حوالي ' + arDigits(T()) + ' ثانية · ' + (withAudio ? 'بالصوت' : 'من غير صوت') + ' · ' + arDigits((blob.size / 1048576).toFixed(1)) + ' ميجا.</p>' +
+      '<p class="note" style="white-space:pre-line">' + esc(cap) + '</p>';
+    var b = $m('am-cap-copy'); if (b) b.addEventListener('click', function () { copyText(cap, 'الكابشن اتنسخ ✓'); });
+    setStatus('الفيديو جاهز ✓ اتفرّج عليه قبل ما تنشره.');
+  }
+
+  // ---------- الأحداث ----------
+  $m('am-files').addEventListener('change', function (e) { var fl = e.target.files; addFiles(fl).then(function () { e.target.value = ''; }); });
+  $m('am-list').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-am-up],[data-am-down],[data-am-del]'); if (!b || AM.playing) return;
+    var i;
+    if (b.hasAttribute('data-am-del')) { removeClip(+b.getAttribute('data-am-del')); }
+    else if (b.hasAttribute('data-am-up')) { i = +b.getAttribute('data-am-up'); if (i > 0) { var x = AM.clips[i - 1]; AM.clips[i - 1] = AM.clips[i]; AM.clips[i] = x; AM.manual = true; } }
+    else { i = +b.getAttribute('data-am-down'); if (i < AM.clips.length - 1) { var y = AM.clips[i + 1]; AM.clips[i + 1] = AM.clips[i]; AM.clips[i] = y; AM.manual = true; } }
+    renderList(); preview();
+  });
+  $m('am-autosort').addEventListener('click', function () { if (AM.playing) return; AM.manual = false; autoSort(); renderList(); preview(); toast('اترتّبوا: أقوى لقطة الأول ✓'); });
+  $m('am-clear').addEventListener('click', function () { if (AM.playing) return; while (AM.clips.length) removeClip(0); AM.manual = false; renderList(); preview(); setStatus('اتشالت كل اللقطات.'); });
+  ['am-name', 'am-offer', 'am-price', 'am-old', 'am-brand', 'am-phone', 'am-cta', 'am-look', 'am-motion'].forEach(function (id) { $m(id).addEventListener('input', queuePreview); $m(id).addEventListener('change', queuePreview); });
+  ['am-size', 'am-dur'].forEach(function (id) { $m(id).addEventListener('change', function () { renderList(); queuePreview(); }); });
+  $m('am-scrub').addEventListener('input', queuePreview);
+  $m('am-audio').addEventListener('change', function () { $m('am-music-row').style.display = this.value === 'music' ? '' : 'none'; });
+  $m('am-music').addEventListener('change', function (e) {
+    var f = e.target.files && e.target.files[0]; if (!f) return;
+    if (fileTooBig(f, 40)) { e.target.value = ''; return; }
+    if (AM.musicUrl) { try { URL.revokeObjectURL(AM.musicUrl); } catch (x) {} }
+    var a = new Audio(); a.preload = 'auto'; AM.musicUrl = URL.createObjectURL(f); a.src = AM.musicUrl; AM.music = a;
+    $m('am-music-status').textContent = 'الصوت جاهز ✓ «' + f.name + '» — هيتظبط على مدة الإعلان ويهدى في الآخر.';
+  });
+  $m('am-play').addEventListener('click', function () { run(false); });
+  $m('am-export').addEventListener('click', function () { run(true); });
+  $m('am-cancel').addEventListener('click', function () { AM.cancel = true; });
+  $m('am-cover').addEventListener('click', async function () {
+    if (AM.playing) return;
+    sizeCanvas();
+    var P = plan(), t = Math.min(P.D - P.end - 0.2, Math.max(1.6, P.D * 0.38));
+    for (var i = 0; i < P.segs.length; i++) { var s = P.segs[i]; if (s.clip.kind === 'video' && t >= s.begin && t < s.end) await seek(s.clip.el, s.start + (t - s.begin) * s.rate); }
+    draw(t, P);
+    var a = document.createElement('a'); a.href = cv.toDataURL('image/png'); a.download = 'nader-montage-cover.png'; document.body.appendChild(a); a.click(); setTimeout(function () { a.remove(); }, 300);
+    toast('صورة الغلاف نزلت ✓'); preview();
+  });
+  window.__amInternals = { analyzeVideo: analyzeVideo, bestWindow: bestWindow, thumbOf: thumbOf, renderList: renderList, sizeCanvas: sizeCanvas };
+  window.__amAdd = addFiles; window.__amRun = run; window.__amPreview = preview; window.__amAutoSort = autoSort; window.__amStats = stats;
+  setTimeout(function () { renderList(); preview(); }, 300);
+})();
+</script>
+
 </body></html>
