@@ -888,12 +888,9 @@ table.rtable .price-in{min-width:120px}
             <select id="am-cta"><option selected>اطلب دلوقتي</option><option>ابعت واتساب</option><option>زورنا في المحل</option><option>احجز مكانك</option></select></label>
           <label class="f"><b>الشكل والألوان</b>
             <select id="am-look">
-              <option value="perfume" selected>فخم دهبي</option>
-              <option value="watch">معدني أسود</option>
-              <option value="tech">تقني أزرق</option>
-              <option value="food">دافي ومبهج</option>
-              <option value="cosmetics">ناعم وردي</option>
-              <option value="sale">عرض أحمر وأصفر</option>
+              <option value="bright" selected>مبهج فاتح</option>
+              <option value="cream">كريمي ناعم</option>
+              <option value="lux">فخم داكن</option>
             </select></label>
         </div>
         <p class="note" id="am-disc-note"></p>
@@ -10065,8 +10062,8 @@ textarea,input,select,.card,.hcard{overflow-wrap:break-word;word-break:normal}
     var o = last.o;
     setVal('am-name', o.product.slice(0, 40)); setVal('am-offer', o.benefit.slice(0, 50)); setVal('am-price', o.price); setVal('am-old', o.old);
     setVal('am-brand', o.brand.slice(0, 30)); setVal('am-phone', o.phone); setVal('am-cta', o.cta);
-    var lk = { perfume: 'perfume', serum: 'cosmetics', jewelry: 'watch', watch: 'watch', food: 'food', shoe: 'tech' }[o.type];
-    setVal('am-look', lk || 'perfume'); setVal('am-dur', o.dur === 30 ? '30' : '15');
+    var lk = { perfume: 'lux', serum: 'cream', jewelry: 'lux', watch: 'lux', food: 'bright', shoe: 'bright' }[o.type];
+    setVal('am-look', lk || 'bright'); setVal('am-dur', o.dur === 30 ? '30' : '15');
     activateTab('montage');
     toast('البيانات اتحطت في إعلان الصور ✓ — ارفع صورك');
   });
@@ -10088,7 +10085,13 @@ textarea,input,select,.card,.hcard{overflow-wrap:break-word;word-break:normal}
   var AM = { clips: [], busy: false, cancel: false, rec: null, raf: 0, ac: null, music: null, musicUrl: '', previewT: 0.3, seq: 0 };
   window.__am = AM;
 
-  function lookT() { return AD_TEMPLATES[$m('am-look').value] || AD_TEMPLATES.perfume; }
+  // نفس ألوان استديو همسة: بسيطة ونضيفة
+  var AM_LOOKS = {
+    bright: { bg1: '#FFE9A6', bg2: '#FFB27A', scrim: 'rgba(255,252,246,.94)', scrim0: 'rgba(255,252,246,0)', ink: '#3A1230', sub: 'rgba(58,18,48,.78)', accent: '#FF5C8A', onAccent: '#FFFFFF', pill: 'rgba(255,255,255,.92)', onPill: '#3A1230' },
+    lux: { bg1: '#1A1206', bg2: '#3B2A12', scrim: 'rgba(12,9,4,.88)', scrim0: 'rgba(12,9,4,0)', ink: '#FFF6E4', sub: 'rgba(255,246,228,.80)', accent: '#E8C583', onAccent: '#2A1F08', pill: 'rgba(255,255,255,.16)', onPill: '#FFF6E4' },
+    cream: { bg1: '#FBF4E8', bg2: '#EBDCC2', scrim: 'rgba(255,252,244,.95)', scrim0: 'rgba(255,252,244,0)', ink: '#3B2E1F', sub: 'rgba(59,46,31,.76)', accent: '#B8873F', onAccent: '#FFF9EC', pill: 'rgba(255,255,255,.95)', onPill: '#3B2E1F' }
+  };
+  function lookT() { return AM_LOOKS[$m('am-look').value] || AM_LOOKS.bright; }
   function dims() { var p = String($m('am-size').value || '1080x1920').split('x'); return { W: +p[0] || 1080, H: +p[1] || 1920 }; }
   function T() { var t = parseInt($m('am-dur').value, 10); return t === 10 || t === 30 ? t : 15; }
   function val(id) { var e = $m(id); return e ? String(e.value || '').trim() : ''; }
@@ -10347,8 +10350,8 @@ textarea,input,select,.card,.hcard{overflow-wrap:break-word;word-break:normal}
   function layoutFor(W, H) {
     var u = Math.min(W, H) / 1080, portrait = H > W * 1.2, land = W > H * 1.2;
     if (land) return { u: u, land: true, ax: 0.70, ay: 0.5, tx: W * 0.27, maxW: W * 0.42, nameY: H * 0.43, nameS: 76 * u, offS: 42 * u, offGap: 88 * u, priceGap: 190 * u, priceS: 58 * u, brandX: W * 0.27, brandY: H * 0.15, brandCenter: true, discX: W * 0.53, discY: H * 0.2, panel: { x: W * 0.52, y: H * 0.08, w: W * 0.43, h: H * 0.84 } };
-    if (portrait) return { u: u, portrait: true, ax: 0.5, ay: 0.40, tx: W / 2, maxW: W * 0.84, nameY: H * 0.70, nameS: 84 * u, offS: 46 * u, offGap: 92 * u, priceGap: 210 * u, priceS: 64 * u, brandX: 0, brandY: H * 0.075, discX: W * 0.07 + 92 * u, discY: H * 0.075 + 70 * u };
-    return { u: u, square: true, ax: 0.5, ay: 0.36, tx: W / 2, maxW: W * 0.84, nameY: H * 0.70, nameS: 70 * u, offS: 40 * u, offGap: 74 * u, priceGap: 168 * u, priceS: 54 * u, brandX: 0, brandY: H * 0.085, discX: W * 0.07 + 84 * u, discY: H * 0.085 + 66 * u };
+    if (portrait) return { u: u, portrait: true, ax: 0.5, ay: 0.32, tx: W / 2, maxW: W * 0.84, nameY: H * 0.70, nameS: 84 * u, offS: 46 * u, offGap: 92 * u, priceGap: 210 * u, priceS: 64 * u, brandX: 0, brandY: H * 0.075, discX: W * 0.07 + 92 * u, discY: H * 0.075 + 70 * u };
+    return { u: u, square: true, ax: 0.5, ay: 0.30, tx: W / 2, maxW: W * 0.84, nameY: H * 0.70, nameS: 70 * u, offS: 40 * u, offGap: 74 * u, priceGap: 168 * u, priceS: 54 * u, brandX: 0, brandY: H * 0.085, discX: W * 0.07 + 84 * u, discY: H * 0.085 + 66 * u };
   }
   var blurCv = document.createElement('canvas'), blurCtx = blurCv.getContext('2d');
   function drawBlurBg(src, sw, sh, W, H, alpha) {
@@ -10372,11 +10375,12 @@ textarea,input,select,.card,.hcard{overflow-wrap:break-word;word-break:normal}
     var srcAR = c.w / c.h;
     // العرضي مع صورة طولية أو مربعة: خلفية ناعمة مغبّشة + الصورة كاملة في كارت على اليمين
     if (L.land && srcAR < 1.25) {
-      drawBlurBg(c.el, c.w, c.h, W, H, alpha);
+      var lk0 = lookT(), gg = ctx.createLinearGradient(0, 0, W, H); gg.addColorStop(0, lk0.bg1); gg.addColorStop(1, lk0.bg2);
+      ctx.save(); ctx.globalAlpha = alpha; ctx.fillStyle = gg; ctx.fillRect(0, 0, W, H); ctx.restore();
       var p = L.panel, s2 = Math.min(p.w / c.w, p.h / c.h), dw = c.w * s2, dh = c.h * s2, x = p.x + (p.w - dw) / 2, y = p.y + (p.h - dh) / 2;
       ctx.save(); ctx.globalAlpha = alpha;
-      ctx.shadowColor = 'rgba(0,0,0,.55)'; ctx.shadowBlur = 40 * L.u; ctx.fillStyle = '#000';
-      rr(ctx, x, y, dw, dh, 24 * L.u); ctx.fill(); ctx.shadowBlur = 0;
+      ctx.shadowColor = 'rgba(0,0,0,.28)'; ctx.shadowBlur = 36 * L.u; ctx.shadowOffsetY = 10 * L.u; ctx.fillStyle = '#000';
+      rr(ctx, x, y, dw, dh, 24 * L.u); ctx.fill(); ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
       rr(ctx, x, y, dw, dh, 24 * L.u); ctx.clip();
       var z = 1 + (zoom - 1) * 0.6, zw = dw * z, zh = dh * z;
       try { ctx.drawImage(c.el, x - (zw - dw) * cx + drift * dw, y - (zh - dh) * cy, zw, zh); } catch (e) {}
@@ -10390,53 +10394,51 @@ textarea,input,select,.card,.hcard{overflow-wrap:break-word;word-break:normal}
   }
   function draw(t, P) {
     P = P || plan();
-    var W = cv.width, H = cv.height, L = layoutFor(W, H), u = L.u, tpl = lookT(), D = P.D;
-    var g = ctx.createLinearGradient(0, 0, W, H); g.addColorStop(0, tpl.bg1); g.addColorStop(1, tpl.bg2);
+    var W = cv.width, H = cv.height, L = layoutFor(W, H), u = L.u, lk = lookT(), D = P.D;
+    var g = ctx.createLinearGradient(0, 0, W, H); g.addColorStop(0, lk.bg1); g.addColorStop(1, lk.bg2);
     ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
     P.segs.forEach(function (s) {
       if (t < s.begin || t >= s.end + (s.i === P.segs.length - 1 ? 1 : 0)) return;
       var a = s.i === 0 ? 1 : easeInOut((t - s.begin) / TR);
       drawClip(s.clip, s, t, W, H, a, L);
     });
+    ctx.direction = 'rtl'; ctx.textBaseline = 'middle'; ctx.textAlign = 'center';
     if (!P.segs.length) {
-      setFont(ctx, 44 * u, 700); ctx.fillStyle = tpl.muted; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.direction = 'rtl';
+      setFont(ctx, 44 * u, 700); ctx.fillStyle = lk.sub;
       ctx.fillText('ارفع صور أو فيديوهات المنتج', W / 2, H / 2);
     }
     var endStart = D - P.end, inEnd = t >= endStart;
-    // تدرّج غامق ورا الكلام عشان يبان على أي لقطة
+    // لوح هادي ورا الكلام (زي الاستديو): فاتح في الشكل الفاتح وغامق في الفخم
     if (L.land) {
-      var lg = ctx.createLinearGradient(0, 0, W * 0.62, 0);
-      lg.addColorStop(0, 'rgba(0,0,0,.78)'); lg.addColorStop(0.7, 'rgba(0,0,0,.45)'); lg.addColorStop(1, 'rgba(0,0,0,0)');
-      ctx.fillStyle = lg; ctx.fillRect(0, 0, W * 0.62, H);
+      var lg = ctx.createLinearGradient(W * 0.56, 0, 0, 0);
+      lg.addColorStop(0, lk.scrim0); lg.addColorStop(0.35, lk.scrim); lg.addColorStop(1, lk.scrim);
+      ctx.fillStyle = lg; ctx.fillRect(0, 0, W * 0.56, H);
     } else {
-      var sg = ctx.createLinearGradient(0, H * 0.5, 0, H);
-      sg.addColorStop(0, 'rgba(0,0,0,0)'); sg.addColorStop(0.4, 'rgba(0,0,0,.6)'); sg.addColorStop(1, 'rgba(0,0,0,.82)');
-      ctx.fillStyle = sg; ctx.fillRect(0, H * 0.5, W, H * 0.5);
-      var tg = ctx.createLinearGradient(0, 0, 0, H * 0.2); tg.addColorStop(0, 'rgba(0,0,0,.45)'); tg.addColorStop(1, 'rgba(0,0,0,0)');
-      ctx.fillStyle = tg; ctx.fillRect(0, 0, W, H * 0.2);
+      var y0 = H * (L.portrait ? 0.50 : 0.46), y1 = H * (L.portrait ? 0.62 : 0.60);
+      var sg = ctx.createLinearGradient(0, y0, 0, y1);
+      sg.addColorStop(0, lk.scrim0); sg.addColorStop(1, lk.scrim);
+      ctx.fillStyle = sg; ctx.fillRect(0, y0, W, y1 - y0);
+      ctx.fillStyle = lk.scrim; ctx.fillRect(0, y1 - 1, W, H - y1 + 1);
     }
-    ctx.direction = 'rtl'; ctx.textBaseline = 'middle'; ctx.textAlign = 'center';
     var brand = val('am-brand'), name = val('am-name'), offer = val('am-offer'), price = val('am-price'), old = val('am-old'), phone = val('am-phone'), cta = val('am-cta') || 'اطلب دلوقتي';
     var mx = W * (L.land ? 0.06 : 0.07);
-    var onAccent = tpl.dark ? '#14110a' : '#ffffff';
     // البراند
     if (brand && !inEnd) {
       var a0 = easeOut((t - 0.15) / 0.5);
       if (a0 > 0) {
         var bs = fitOneLine(ctx, brand, L.land ? L.maxW * 0.8 : W * 0.42, 38 * u, 700); setFont(ctx, bs, 700);
-        var bw2 = ctx.measureText(brand).width + 56 * u, bh = 68 * u, bx = L.brandCenter ? L.brandX - bw2 / 2 : W - mx - bw2;
-        ctx.globalAlpha = a0; ctx.fillStyle = 'rgba(0,0,0,.45)'; rr(ctx, bx, L.brandY - bh / 2, bw2, bh, bh / 2); ctx.fill();
-        ctx.strokeStyle = tpl.accent; ctx.lineWidth = 2 * u; ctx.stroke();
-        ctx.fillStyle = '#ffffff'; ctx.fillText(brand, bx + bw2 / 2, L.brandY + 2 * u); ctx.globalAlpha = 1;
+        var bw2 = ctx.measureText(brand).width + 60 * u, bh = 70 * u, bx = L.brandCenter ? L.brandX - bw2 / 2 : W - mx - bw2;
+        ctx.globalAlpha = a0; ctx.fillStyle = lk.pill; rr(ctx, bx, L.brandY - bh / 2, bw2, bh, bh / 2); ctx.fill();
+        ctx.fillStyle = lk.onPill; ctx.fillText(brand, bx + bw2 / 2, L.brandY + 2 * u); ctx.globalAlpha = 1;
       }
     }
     // شارة الخصم
     var disc = discountPct();
     if (disc >= 5 && !inEnd && t > 0.5) {
       var p1 = Math.max(0.01, easeBack((t - 0.5) / 0.6)), r0 = 92 * u * p1;
-      ctx.save(); ctx.translate(L.discX, L.discY); ctx.rotate(-0.12 + 0.04 * Math.sin(t * 1.8));
-      ctx.fillStyle = tpl.accent; ctx.beginPath(); ctx.arc(0, 0, r0, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = onAccent; setFont(ctx, 30 * u * p1, 700); ctx.fillText('خصم', 0, -24 * u * p1);
+      ctx.save(); ctx.translate(L.discX, L.discY); ctx.rotate(-0.10 + 0.04 * Math.sin(t * 1.6));
+      ctx.fillStyle = lk.accent; ctx.beginPath(); ctx.arc(0, 0, r0, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = lk.onAccent; setFont(ctx, 30 * u * p1, 700); ctx.fillText('خصم', 0, -24 * u * p1);
       setFont(ctx, 56 * u * p1, 800); ctx.fillText(arDigits(disc) + '٪', 0, 20 * u * p1);
       ctx.restore();
     }
@@ -10444,57 +10446,55 @@ textarea,input,select,.card,.hcard{overflow-wrap:break-word;word-break:normal}
     var nameY = L.nameY, maxW = L.maxW, tx = L.tx;
     if (!inEnd || t < endStart + 0.35) {
       var fade = inEnd ? 1 - (t - endStart) / 0.35 : 1;
-      var aN = easeOut((t - 0.3) / 0.6) * fade, slide = (1 - easeOut((t - 0.3) / 0.6)) * 40 * u;
+      var aN = easeOut((t - 0.3) / 0.6) * fade, slide = (1 - easeOut((t - 0.3) / 0.6)) * 30 * u;
       if (name && aN > 0) {
         var lay = textLayout(ctx, name, maxW, L.nameS, 2, 1.25);
-        ctx.globalAlpha = aN; ctx.fillStyle = '#ffffff'; ctx.shadowColor = 'rgba(0,0,0,.55)'; ctx.shadowBlur = 18 * u;
-        setFont(ctx, lay.size, 700);
+        ctx.globalAlpha = aN; ctx.fillStyle = lk.ink; setFont(ctx, lay.size, 700);
         lay.lines.forEach(function (l, k) { ctx.fillText(l, tx, nameY + slide - (lay.lines.length - 1 - k) * lay.size * 1.2); });
-        ctx.shadowBlur = 0; ctx.globalAlpha = 1;
+        ctx.globalAlpha = 1;
       }
       var aO = easeOut((t - 0.8) / 0.6) * fade;
       if (offer && aO > 0) {
         var lo = textLayout(ctx, offer, maxW, L.offS, 2, 1.3);
-        ctx.globalAlpha = aO; ctx.fillStyle = tpl.accent; ctx.shadowColor = 'rgba(0,0,0,.5)'; ctx.shadowBlur = 12 * u; setFont(ctx, lo.size, 600);
+        ctx.globalAlpha = aO; ctx.fillStyle = lk.sub; setFont(ctx, lo.size, 600);
         lo.lines.forEach(function (l, k) { ctx.fillText(l, tx, nameY + L.offGap + k * lo.size * 1.3); });
-        ctx.shadowBlur = 0; ctx.globalAlpha = 1;
+        ctx.globalAlpha = 1;
       }
       var pT = Math.max(1.2, D * 0.33);
       if (price && t > pT) {
-        var aP = easeOut((t - pT) / 0.5) * fade, py = nameY + (offer ? L.priceGap : L.priceGap - 60 * u), ps = L.priceS;
+        var aP = easeOut((t - pT) / 0.5) * fade, py = nameY + (offer ? L.priceGap : L.priceGap - 60 * u), ps = L.priceS * 1.15;
         setFont(ctx, ps, 800); var pw = ctx.measureText(price).width;
-        var oldW = 0; if (old && disc > 0) { setFont(ctx, ps * 0.62, 600); oldW = ctx.measureText(old).width + 36 * u; }
-        var boxW = pw + oldW + 70 * u, boxH = ps * 1.5, bxp = tx - boxW / 2, sc = 1 + 0.05 * (1 - easeBack((t - pT) / 0.6));
-        ctx.save(); ctx.globalAlpha = aP; ctx.translate(tx, py); ctx.scale(sc, sc); ctx.translate(-tx, -py);
-        ctx.fillStyle = tpl.accent; rr(ctx, bxp, py - boxH / 2, boxW, boxH, boxH / 2); ctx.fill();
-        ctx.fillStyle = onAccent; setFont(ctx, ps, 800); ctx.textAlign = 'center';
-        ctx.fillText(price, bxp + boxW - 35 * u - pw / 2, py + 3 * u);
+        var oldW = 0, gap = 34 * u; if (old && disc > 0) { setFont(ctx, ps * 0.55, 600); oldW = ctx.measureText(old).width; }
+        var total = pw + (oldW ? gap + oldW : 0), R = tx + total / 2, sc = 1 + 0.06 * (1 - easeBack((t - pT) / 0.7));
+        ctx.save(); ctx.globalAlpha = aP;
+        var pcx = R - pw / 2;
+        ctx.save(); ctx.translate(pcx, py); ctx.scale(sc, sc); setFont(ctx, ps, 800); ctx.fillStyle = lk.ink; ctx.fillText(price, 0, 0); ctx.restore();
         if (oldW) {
-          setFont(ctx, ps * 0.62, 600); ctx.globalAlpha = aP * 0.75; var ow = oldW - 36 * u, ox = bxp + 35 * u + ow / 2;
-          ctx.fillText(old, ox, py + 4 * u);
-          ctx.strokeStyle = onAccent; ctx.lineWidth = 4 * u; ctx.beginPath(); ctx.moveTo(ox - ow / 2, py + 2 * u); ctx.lineTo(ox + ow / 2, py + 2 * u); ctx.stroke();
+          var ocx = R - pw - gap - oldW / 2;
+          setFont(ctx, ps * 0.55, 600); ctx.fillStyle = lk.sub; ctx.fillText(old, ocx, py + 4 * u);
+          ctx.strokeStyle = lk.accent; ctx.lineWidth = 4 * u; ctx.beginPath(); ctx.moveTo(ocx - oldW / 2 - 4 * u, py + 2 * u); ctx.lineTo(ocx + oldW / 2 + 4 * u, py + 2 * u); ctx.stroke();
         }
         ctx.restore();
       }
     }
-    // القفلة
+    // القفلة: خلفية الشكل نفسه، نضيفة
     if (inEnd) {
       var e = easeOut((t - endStart) / 0.5);
-      ctx.fillStyle = 'rgba(0,0,0,' + (0.8 * e) + ')'; ctx.fillRect(0, 0, W, H);
-      var cy0 = H * (L.portrait ? 0.44 : 0.36), sc2 = 0.92 + 0.08 * easeBack((t - endStart) / 0.7);
+      ctx.save(); ctx.globalAlpha = e; ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); ctx.restore();
+      var cy0 = H * (L.portrait ? 0.42 : 0.34), sc2 = 0.94 + 0.06 * easeBack((t - endStart) / 0.7);
       ctx.save(); ctx.globalAlpha = e; ctx.translate(W / 2, cy0); ctx.scale(sc2, sc2); ctx.translate(-W / 2, -cy0);
       var bl = textLayout(ctx, brand || name || 'اطلب دلوقتي', W * 0.8, 104 * u, 2, 1.2);
-      ctx.fillStyle = '#ffffff'; setFont(ctx, bl.size, 800);
+      ctx.fillStyle = lk.ink; setFont(ctx, bl.size, 800);
       bl.lines.forEach(function (l, k) { ctx.fillText(l, W / 2, cy0 - (bl.lines.length - 1 - k) * bl.size * 1.15); });
-      ctx.fillStyle = tpl.accent; ctx.fillRect(W / 2 - 60 * u, cy0 + 70 * u, 120 * u, 5 * u);
+      ctx.fillStyle = lk.accent; rr(ctx, W / 2 - 60 * u, cy0 + 68 * u, 120 * u, 6 * u, 3 * u); ctx.fill();
       var line2 = price ? (price + (old && disc > 0 ? ' بدل ' + old : '')) : (brand && name ? name : '');
-      if (line2) { var l2 = fitOneLine(ctx, line2, W * 0.8, 50 * u, 600); setFont(ctx, l2, 600); ctx.fillStyle = 'rgba(255,255,255,.9)'; ctx.fillText(line2, W / 2, cy0 + 135 * u); }
+      if (line2) { var l2 = fitOneLine(ctx, line2, W * 0.8, 50 * u, 600); setFont(ctx, l2, 600); ctx.fillStyle = lk.sub; ctx.fillText(line2, W / 2, cy0 + 135 * u); }
       var cs = fitOneLine(ctx, cta, W * 0.6, 54 * u, 800); setFont(ctx, cs, 800);
       var cw = ctx.measureText(cta).width + 110 * u, ch = 112 * u, cyb = cy0 + 255 * u, pulse = 1 + 0.03 * Math.sin((t - endStart) * 6);
       ctx.save(); ctx.translate(W / 2, cyb); ctx.scale(pulse, pulse);
-      ctx.fillStyle = tpl.accent; rr(ctx, -cw / 2, -ch / 2, cw, ch, ch / 2); ctx.fill();
-      ctx.fillStyle = onAccent; ctx.fillText(cta, 0, 4 * u); ctx.restore();
-      if (phone) { setFont(ctx, 46 * u, 700); ctx.fillStyle = '#ffffff'; ctx.direction = 'ltr'; ctx.fillText(phone, W / 2, cyb + 120 * u); ctx.direction = 'rtl'; }
+      ctx.fillStyle = lk.accent; rr(ctx, -cw / 2, -ch / 2, cw, ch, ch / 2); ctx.fill();
+      ctx.fillStyle = lk.onAccent; ctx.fillText(cta, 0, 4 * u); ctx.restore();
+      if (phone) { setFont(ctx, 46 * u, 700); ctx.fillStyle = lk.ink; ctx.direction = 'ltr'; ctx.fillText(phone, W / 2, cyb + 120 * u); ctx.direction = 'rtl'; }
       ctx.restore();
     }
   }
