@@ -475,6 +475,15 @@ table.rtable .price-in{min-width:120px}
 .chat-note{font-size:13.5px;color:var(--muted);margin:0}
 #chat-top{max-width:100%;overflow-x:hidden;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin:18px 0 22px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
 #chat-top .chat-top-title{font-size:20px;margin:0 0 4px}
+#chat-top .chat-top-bar{display:flex;align-items:center;gap:10px;margin:0 0 4px}
+#chat-top .chat-top-bar .chat-top-title{margin:0;flex:0 0 auto}
+#chat-top .chat-toggle{margin-inline-start:auto;flex:0 0 auto;white-space:nowrap}
+#chat-top .chat-top-hint{display:none;color:var(--muted);font-size:13px;min-width:0}
+#chat-top.collapsed{padding:10px 16px}
+#chat-top.collapsed .chat-top-bar{margin:0}
+#chat-top.collapsed #chat-top-body{display:none}
+#chat-top.collapsed .chat-top-hint{display:block}
+@media(max-width:760px){#chat-top.collapsed .chat-top-hint{display:none}#chat-top.collapsed{padding:8px 12px}}
 #chat-top .sec-sub{margin:0 0 14px;font-size:14px}
 @media(max-width:760px){#chat-top{padding:12px;margin:12px 0 16px}#chat-top .sec-sub{display:none}#chat-top .chat-log{min-height:190px;max-height:38vh}#chat-top .chat-main{padding:12px;gap:9px}}
 @media(max-width:760px){
@@ -508,7 +517,12 @@ table.rtable .price-in{min-width:120px}
 </div>
 <!-- ============ ChatGPT chat ============ -->
 <section class="chat-top" id="chat-top" aria-label="دردشة ChatGPT">
-  <h2 class="sec chat-top-title">دردشة ChatGPT</h2>
+  <div class="chat-top-bar" id="chat-top-bar">
+    <h2 class="sec chat-top-title">دردشة ChatGPT</h2>
+    <span class="chat-top-hint" id="chat-top-hint">مصغّرة عشان ما تاخدش مكان — دوس «كبّر» لما تحتاجها.</span>
+    <button type="button" class="btn ghost small chat-toggle" id="chat-toggle" aria-expanded="true" aria-controls="chat-top-body">صغّر ▲</button>
+  </div>
+  <div id="chat-top-body">
   <p class="sec-sub">مساحة دردشة كاملة — كل موضوع بسجله لوحده، والكلام بيفضل في المتصفح. تقدر كمان ترفع صورة وتاخد رأي ChatGPT فيها.</p>
   <div class="chat-wrap">
     <aside class="chat-side" aria-label="المواضيع">
@@ -545,6 +559,7 @@ table.rtable .price-in{min-width:120px}
       <input type="file" id="chat-file" accept="image/jpeg,image/png,image/webp" style="display:none">
       <p class="chat-note"><span class="kb-hint">Enter يبعت · Shift+Enter سطر جديد · </span>الصورة لحد ٤ ميجا</p>
     </div>
+  </div>
   </div>
 </section>
 
@@ -2246,7 +2261,7 @@ build()
     </div>
   </div>
 </section>
-<div class="build-stamp" id="app-version" style="margin:26px 0 8px;color:var(--muted);font-size:13px;text-align:center">الإصدار ٤٤ · بناء ٢٠٢٦-١٢-٢٥</div>
+<div class="build-stamp" id="app-version" style="margin:26px 0 8px;color:var(--muted);font-size:13px;text-align:center">الإصدار ٤٥ · بناء ٢٠٢٦-١٢-٢٦</div>
 <div id="update-banner" role="status" aria-live="polite">
   <span>وصل تحديث جديد ✨ بياناتك المحفوظة على الجهاز هتفضل زي ما هي.</span>
   <button type="button" class="btn small" id="update-now">حدّث دلوقتي</button>
@@ -10672,4 +10687,25 @@ textarea,input,select,.card,.hcard{overflow-wrap:break-word;word-break:normal}
 })();
 </script>
 
+<script>
+/* v45: مربع ChatGPT يتصغر ويتكبر، وبيفتكر آخر اختيار */
+(function () {
+  var box = document.getElementById('chat-top'), btn = document.getElementById('chat-toggle'), KEY = 'nader-chat-collapsed';
+  if (!box || !btn) return;
+  function apply(c) {
+    box.classList.toggle('collapsed', c);
+    btn.textContent = c ? 'كبّر ▼' : 'صغّر ▲';
+    btn.setAttribute('aria-expanded', c ? 'false' : 'true');
+    btn.setAttribute('aria-label', c ? 'كبّر مربع ChatGPT' : 'صغّر مربع ChatGPT');
+  }
+  var saved = null; try { saved = localStorage.getItem(KEY); } catch (e) {}
+  apply(saved === null ? true : saved === '1');
+  btn.addEventListener('click', function () {
+    var c = !box.classList.contains('collapsed');
+    apply(c);
+    try { localStorage.setItem(KEY, c ? '1' : '0'); } catch (e) {}
+    if (!c) { var inp = document.getElementById('chat-input'); if (inp) try { inp.focus({ preventScroll: true }); } catch (e) {} }
+  });
+})();
+</script>
 </body></html>
