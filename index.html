@@ -87,7 +87,8 @@ a{color:var(--amber)}
   .honest{font-size:13.5px;padding:10px 13px}
   .tabs{position:static}
   .tab-groups{grid-template-columns:repeat(2,1fr)}
-  .tab-groups button[data-group="folio"]{grid-column:1/-1}
+  .tab-groups button[data-group="chat"]{grid-column:1/-1}
+  .tab-subs button.lastodd{grid-column:1/-1}
   .tab-subs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));overflow:visible;cursor:default;padding-bottom:2px}
   .tab-subs button{width:100%;padding-inline:8px;white-space:normal}
 }
@@ -473,17 +474,9 @@ table.rtable .price-in{min-width:120px}
 .model-row label{font-size:14px;color:var(--muted);font-weight:700}
 .model-row select{background:var(--panel2);border:1px solid var(--line);border-radius:10px;color:var(--ink);padding:8px 10px;font-size:15px;min-height:44px;max-width:100%}
 .chat-note{font-size:13.5px;color:var(--muted);margin:0}
+#tab-chat #chat-top{margin-top:0}
 #chat-top{max-width:100%;overflow-x:hidden;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin:18px 0 22px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
 #chat-top .chat-top-title{font-size:20px;margin:0 0 4px}
-#chat-top .chat-top-bar{display:flex;align-items:center;gap:10px;margin:0 0 4px}
-#chat-top .chat-top-bar .chat-top-title{margin:0;flex:0 0 auto}
-#chat-top .chat-toggle{margin-inline-start:auto;flex:0 0 auto;white-space:nowrap}
-#chat-top .chat-top-hint{display:none;color:var(--muted);font-size:13px;min-width:0}
-#chat-top.collapsed{padding:10px 16px}
-#chat-top.collapsed .chat-top-bar{margin:0}
-#chat-top.collapsed #chat-top-body{display:none}
-#chat-top.collapsed .chat-top-hint{display:block}
-@media(max-width:760px){#chat-top.collapsed .chat-top-hint{display:none}#chat-top.collapsed{padding:8px 12px}}
 #chat-top .sec-sub{margin:0 0 14px;font-size:14px}
 @media(max-width:760px){#chat-top{padding:12px;margin:12px 0 16px}#chat-top .sec-sub{display:none}#chat-top .chat-log{min-height:190px;max-height:38vh}#chat-top .chat-main{padding:12px;gap:9px}}
 @media(max-width:760px){
@@ -515,14 +508,60 @@ table.rtable .price-in{min-width:120px}
     </div>
   </div>
 </div>
-<!-- ============ ChatGPT chat ============ -->
-<section class="chat-top" id="chat-top" aria-label="دردشة ChatGPT">
-  <div class="chat-top-bar" id="chat-top-bar">
-    <h2 class="sec chat-top-title">دردشة ChatGPT</h2>
-    <span class="chat-top-hint" id="chat-top-hint">مصغّرة عشان ما تاخدش مكان — دوس «كبّر» لما تحتاجها.</span>
-    <button type="button" class="btn ghost small chat-toggle" id="chat-toggle" aria-expanded="true" aria-controls="chat-top-body">صغّر ▲</button>
+
+
+<header class="hero">
+  <h1>اصنع <span class="hl">إعلان فيديو جاهز للنشر</span> من هنا</h1>
+  <p class="lead">صورة المنتج + قالب + كلامك = فيديو إعلان جاهز للريلز والتيك توك. وتحت أقسام بلندر وهيجزفيلد والعملاء لما تحب تطوّر.</p>
+    <div class="hero-cards">
+    <div class="hcard"><b>١ — اصنع إعلانك</b><span>صورة منتج + قالب جاهز + نصوصك = معاينة متحركة وفيديو جاهز للتنزيل.</span></div>
+    <div class="hcard"><b>٢ — طوّر ببلندر وهيجزفيلد</b><span>معالج إعلان وسكربت بلندر ومكتبة إضاءة وخامات لما تحب مستوى أعلى.</span></div>
+    <div class="hcard"><b>٣ — اعرض وبِع</b><span>بورتفوليو احترافي، و«صياد العملاء» يلاقيلك محلات وبراندات محتاجة إعلانك ويرتّبهم بدرجة فرصة ورسائل مخصصة.</span></div>
   </div>
-  <div id="chat-top-body">
+  </header>
+
+<nav class="tabs" id="tabs" aria-label="أقسام التطبيق">
+  <div class="tab-groups" role="tablist" aria-label="مجموعات الأقسام">
+    <button type="button" data-group="chat" role="tab" aria-selected="false">ChatGPT<small>دردش واسأل</small></button>
+    <button type="button" data-group="folio" role="tab" aria-selected="false">بورتفوليو<small>أعمالك للعرض</small></button>
+    <button type="button" data-group="make" class="" role="tab" aria-selected="false">اصنع<small>إعلان وفيديو</small></button>
+    <button type="button" data-group="grow" role="tab" aria-selected="false" class="">طوّر<small>بلندر وهيجزفيلد</small></button>
+    <button type="button" data-group="work" role="tab" aria-selected="true" class="on">شغل<small>عملاء ومشاريع</small></button>
+  </div>
+  <div class="tab-subs-wrap">
+    <button type="button" class="tab-arrow" id="tab-arrow-start" aria-label="تبويبات سابقة" disabled="">›</button>
+  <div class="tab-subs" id="tab-subs" role="tablist" aria-label="أقسام المجموعة الحالية">
+    <button type="button" data-tab="chat" data-group="chat" role="tab" aria-selected="false">دردشة ChatGPT 💬</button>
+    <button type="button" data-tab="maker" data-group="make" class="" role="tab" aria-selected="false">اصنع إعلانك 🎬</button>
+    <button type="button" data-tab="adscript" data-group="make" role="tab" aria-selected="false">كلام إعلان ٣٠ث 🎙️</button>
+    <button type="button" data-tab="montage" data-group="make" role="tab" aria-selected="false">إعلان من صورك 🎞️</button>
+    <button type="button" data-tab="wizard" data-group="make" class="" role="tab" aria-selected="false">معالج الإعلان</button>
+    <button type="button" data-tab="prompts" data-group="make" class="" role="tab" aria-selected="false">مكتبة البرومبتات</button>
+    <button type="button" data-tab="helper" data-group="make" class="" role="tab" aria-selected="false">مساعد البرومبتات</button>
+    <button type="button" data-tab="quality" data-group="make" class="" role="tab" aria-selected="false">فحص الجودة</button>
+    <button type="button" data-tab="path" data-group="grow" role="tab" aria-selected="false" class="">مسار الاحتراف</button>
+    <button type="button" data-tab="script" data-group="grow" role="tab" aria-selected="false" class="">سكربت بلندر</button>
+    <button type="button" data-tab="library" data-group="grow" role="tab" aria-selected="false" class="">المكتبة الجاهزة</button>
+    <button type="button" data-tab="check" data-group="grow" role="tab" aria-selected="false" class="">قبل الرندر</button>
+    <button type="button" data-tab="prompt" data-group="grow" role="tab" aria-selected="false">برومبت احترافي ✍️</button>
+    <button type="button" data-tab="plan" data-group="grow" role="tab" aria-selected="false" class="">خطة ٧ أيام</button>
+    <button type="button" data-tab="portfolio" data-group="folio" role="tab" aria-selected="false" class="">بورتفوليو بتاعي</button>
+    <button type="button" data-tab="biz" data-group="work" role="tab" aria-selected="false" class="show">الشغل والعملاء</button>
+    <button type="button" data-tab="leads" data-group="work" role="tab" aria-selected="true" class="show on">صياد العملاء 🎯</button>
+  </div>
+    <button type="button" class="tab-arrow" id="tab-arrow-end" aria-label="تبويبات تالية" disabled="">‹</button>
+  </div>
+  <div class="save-row">
+    <span id="save-status" role="status">اتحفظ تلقائيًا على الجهاز ✓ ٢:١٠ ص</span>
+    <button type="button" class="btn ghost small" id="clear-saved">مسح البيانات المحفوظة</button>
+  </div>
+</nav>
+
+
+<!-- ============ ChatGPT chat (تبويب في القايمة) ============ -->
+<section class="tab" id="tab-chat">
+<section class="chat-top" id="chat-top" aria-label="دردشة ChatGPT">
+  <h2 class="sec chat-top-title">دردشة ChatGPT</h2>
   <p class="sec-sub">مساحة دردشة كاملة — كل موضوع بسجله لوحده، والكلام بيفضل في المتصفح. تقدر كمان ترفع صورة وتاخد رأي ChatGPT فيها.</p>
   <div class="chat-wrap">
     <aside class="chat-side" aria-label="المواضيع">
@@ -560,54 +599,8 @@ table.rtable .price-in{min-width:120px}
       <p class="chat-note"><span class="kb-hint">Enter يبعت · Shift+Enter سطر جديد · </span>الصورة لحد ٤ ميجا</p>
     </div>
   </div>
-  </div>
 </section>
-
-<header class="hero">
-  <h1>اصنع <span class="hl">إعلان فيديو جاهز للنشر</span> من هنا</h1>
-  <p class="lead">صورة المنتج + قالب + كلامك = فيديو إعلان جاهز للريلز والتيك توك. وتحت أقسام بلندر وهيجزفيلد والعملاء لما تحب تطوّر.</p>
-    <div class="hero-cards">
-    <div class="hcard"><b>١ — اصنع إعلانك</b><span>صورة منتج + قالب جاهز + نصوصك = معاينة متحركة وفيديو جاهز للتنزيل.</span></div>
-    <div class="hcard"><b>٢ — طوّر ببلندر وهيجزفيلد</b><span>معالج إعلان وسكربت بلندر ومكتبة إضاءة وخامات لما تحب مستوى أعلى.</span></div>
-    <div class="hcard"><b>٣ — اعرض وبِع</b><span>بورتفوليو احترافي، و«صياد العملاء» يلاقيلك محلات وبراندات محتاجة إعلانك ويرتّبهم بدرجة فرصة ورسائل مخصصة.</span></div>
-  </div>
-  </header>
-
-<nav class="tabs" id="tabs" aria-label="أقسام التطبيق">
-  <div class="tab-groups" role="tablist" aria-label="مجموعات الأقسام">
-    <button type="button" data-group="folio" role="tab" aria-selected="false">بورتفوليو<small>أعمالك للعرض</small></button>
-    <button type="button" data-group="make" class="" role="tab" aria-selected="false">اصنع<small>إعلان وفيديو</small></button>
-    <button type="button" data-group="grow" role="tab" aria-selected="false" class="">طوّر<small>بلندر وهيجزفيلد</small></button>
-    <button type="button" data-group="work" role="tab" aria-selected="true" class="on">شغل<small>عملاء ومشاريع</small></button>
-  </div>
-  <div class="tab-subs-wrap">
-    <button type="button" class="tab-arrow" id="tab-arrow-start" aria-label="تبويبات سابقة" disabled="">›</button>
-  <div class="tab-subs" id="tab-subs" role="tablist" aria-label="أقسام المجموعة الحالية">
-    <button type="button" data-tab="maker" data-group="make" class="" role="tab" aria-selected="false">اصنع إعلانك 🎬</button>
-    <button type="button" data-tab="adscript" data-group="make" role="tab" aria-selected="false">كلام إعلان ٣٠ث 🎙️</button>
-    <button type="button" data-tab="montage" data-group="make" role="tab" aria-selected="false">إعلان من صورك 🎞️</button>
-    <button type="button" data-tab="wizard" data-group="make" class="" role="tab" aria-selected="false">معالج الإعلان</button>
-    <button type="button" data-tab="prompts" data-group="make" class="" role="tab" aria-selected="false">مكتبة البرومبتات</button>
-    <button type="button" data-tab="helper" data-group="make" class="" role="tab" aria-selected="false">مساعد البرومبتات</button>
-    <button type="button" data-tab="quality" data-group="make" class="" role="tab" aria-selected="false">فحص الجودة</button>
-    <button type="button" data-tab="path" data-group="grow" role="tab" aria-selected="false" class="">مسار الاحتراف</button>
-    <button type="button" data-tab="script" data-group="grow" role="tab" aria-selected="false" class="">سكربت بلندر</button>
-    <button type="button" data-tab="library" data-group="grow" role="tab" aria-selected="false" class="">المكتبة الجاهزة</button>
-    <button type="button" data-tab="check" data-group="grow" role="tab" aria-selected="false" class="">قبل الرندر</button>
-    <button type="button" data-tab="prompt" data-group="grow" role="tab" aria-selected="false">برومبت احترافي ✍️</button>
-    <button type="button" data-tab="plan" data-group="grow" role="tab" aria-selected="false" class="">خطة ٧ أيام</button>
-    <button type="button" data-tab="portfolio" data-group="folio" role="tab" aria-selected="false" class="">بورتفوليو بتاعي</button>
-    <button type="button" data-tab="biz" data-group="work" role="tab" aria-selected="false" class="show">الشغل والعملاء</button>
-    <button type="button" data-tab="leads" data-group="work" role="tab" aria-selected="true" class="show on">صياد العملاء 🎯</button>
-  </div>
-    <button type="button" class="tab-arrow" id="tab-arrow-end" aria-label="تبويبات تالية" disabled="">‹</button>
-  </div>
-  <div class="save-row">
-    <span id="save-status" role="status">اتحفظ تلقائيًا على الجهاز ✓ ٢:١٠ ص</span>
-    <button type="button" class="btn ghost small" id="clear-saved">مسح البيانات المحفوظة</button>
-  </div>
-</nav>
-
+</section>
 
 <!-- ============ 0) AD MAKER ============ -->
 <section class="tab" id="tab-maker">
@@ -2261,7 +2254,7 @@ build()
     </div>
   </div>
 </section>
-<div class="build-stamp" id="app-version" style="margin:26px 0 8px;color:var(--muted);font-size:13px;text-align:center">الإصدار ٤٥ · بناء ٢٠٢٦-١٢-٢٦</div>
+<div class="build-stamp" id="app-version" style="margin:26px 0 8px;color:var(--muted);font-size:13px;text-align:center">الإصدار ٤٦ · بناء ٢٠٢٦-١٢-٢٦</div>
 <div id="update-banner" role="status" aria-live="polite">
   <span>وصل تحديث جديد ✨ بياناتك المحفوظة على الجهاز هتفضل زي ما هي.</span>
   <button type="button" class="btn small" id="update-now">حدّث دلوقتي</button>
@@ -4303,6 +4296,10 @@ function activateTab(name, scroll) {
       if (x.classList.contains("show")) shown++;
     });
     wrapEl.classList.toggle("one", shown <= 1);
+    // لو عدد الأزرار فردي، آخر زرار ياخد السطر كله عشان ما يبقاش فيه فراغ
+    var shownBtns = document.querySelectorAll("#tab-subs button.show");
+    document.querySelectorAll("#tab-subs button").forEach(function (x) { x.classList.remove("lastodd"); });
+    if (shownBtns.length % 2 === 1 && shownBtns.length > 1) shownBtns[shownBtns.length - 1].classList.add("lastodd");
   }
   function scrollToSection(behavior) {
     var navEl = document.getElementById("tabs");
@@ -10687,25 +10684,4 @@ textarea,input,select,.card,.hcard{overflow-wrap:break-word;word-break:normal}
 })();
 </script>
 
-<script>
-/* v45: مربع ChatGPT يتصغر ويتكبر، وبيفتكر آخر اختيار */
-(function () {
-  var box = document.getElementById('chat-top'), btn = document.getElementById('chat-toggle'), KEY = 'nader-chat-collapsed';
-  if (!box || !btn) return;
-  function apply(c) {
-    box.classList.toggle('collapsed', c);
-    btn.textContent = c ? 'كبّر ▼' : 'صغّر ▲';
-    btn.setAttribute('aria-expanded', c ? 'false' : 'true');
-    btn.setAttribute('aria-label', c ? 'كبّر مربع ChatGPT' : 'صغّر مربع ChatGPT');
-  }
-  var saved = null; try { saved = localStorage.getItem(KEY); } catch (e) {}
-  apply(saved === null ? true : saved === '1');
-  btn.addEventListener('click', function () {
-    var c = !box.classList.contains('collapsed');
-    apply(c);
-    try { localStorage.setItem(KEY, c ? '1' : '0'); } catch (e) {}
-    if (!c) { var inp = document.getElementById('chat-input'); if (inp) try { inp.focus({ preventScroll: true }); } catch (e) {} }
-  });
-})();
-</script>
 </body></html>
