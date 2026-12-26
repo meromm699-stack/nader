@@ -10234,7 +10234,7 @@ textarea,input,select,.card,.hcard{overflow-wrap:break-word;word-break:normal}
     if (AM.clips.length > 1 && !AM.manual) autoSort();
     AM.busy = false; $m('am-export').disabled = false;
     renderList();
-    var msg = 'جاهز ✓ ' + arDigits(AM.clips.length) + ' ' + (AM.clips.length === 1 ? 'لقطة' : AM.clips.length === 2 ? 'لقطتين' : 'لقطات') + '. رتّبناهم: أقوى لقطة الأول عشان تبقى الهوك.';
+    var msg = AM.clips.length === 1 ? 'جاهز ✓ لقطة واحدة.' : 'جاهز ✓ ' + clipsWord(AM.clips.length) + '. رتّبناهم: أقوى لقطة الأول عشان تبقى الهوك.';
     if (bad) msg += ' (' + arDigits(bad) + ' ملف ما اتقريش)';
     if (skipped) msg += ' (اتجاهلنا ' + arDigits(skipped) + ' عشان الحد ' + arDigits(MAXF) + ' ملفات)';
     setStatus(AM.clips.length ? msg : 'ما فيش ملفات اتقرت — جرّب صور أو فيديوهات تانية.');
@@ -10290,6 +10290,9 @@ textarea,input,select,.card,.hcard{overflow-wrap:break-word;word-break:normal}
     sm.forEach(function (v) { if (v >= thr) { run++; if (run > best) best = run; } else run = 0; });
     return Math.max(Math.min(c.dur, 1.5), Math.min(c.dur, best * step));
   }
+  // كلام صح بالعربي: ١٠ ثواني / ١٥ ثانية، ولقطة واحدة / لقطتين / ٣ لقطات
+  function secWord(n) { return n >= 3 && n <= 10 ? 'ثواني' : 'ثانية'; }
+  function clipsWord(n) { return n === 1 ? 'لقطة واحدة' : n === 2 ? 'لقطتين' : arDigits(n) + (n <= 10 ? ' لقطات' : ' لقطة'); }
   function plan() {
     var D = T(), clips = AM.clips.slice(), minSeg = 1.8;
     var maxN = Math.max(1, Math.floor((D + TR) / (minSeg)));
@@ -10326,7 +10329,7 @@ textarea,input,select,.card,.hcard{overflow-wrap:break-word;word-break:normal}
     var t = '';
     if (!n) t = 'ارفع صورة أو فيديو واحد على الأقل.';
     else {
-      t = 'الإعلان ' + arDigits(P.D) + ' ثانية: ' + arDigits(P.segs.length) + ' ' + (P.segs.length === 1 ? 'لقطة' : P.segs.length === 2 ? 'لقطتين' : 'لقطات') + ' بنقلات ناعمة، وآخر ' + arDigits(P.end) + ' ثواني قفلة باسم البراند وزر النداء.';
+      t = 'الإعلان ' + arDigits(P.D) + ' ' + secWord(P.D) + ': ' + clipsWord(P.segs.length) + (P.segs.length > 1 ? ' بنقلات ناعمة' : '') + '، وآخر ' + arDigits(P.end) + ' ثواني قفلة باسم البراند وزر النداء.';
       if (P.segs.length < n) t += ' المدة دي بتشيل ' + arDigits(P.segs.length) + ' بس — زوّد المدة أو شيل لقطات.';
       if (P.segs.some(function (s) { return s.rate < 1; })) t += ' فيه فيديو أقصر من وقته، فهيتعرض أبطأ شوية.';
       if (P.segs.some(function (s) { return s.clip.kind === 'image' && s.len > 8; })) t += ' كل صورة هتفضل وقت طويل؛ ضيف صور أو فيديوهات كمان عشان الإعلان يبقى أسرع وأحلى.';
@@ -10622,7 +10625,7 @@ textarea,input,select,.card,.hcard{overflow-wrap:break-word;word-break:normal}
     $m('am-result').innerHTML = '<video controls playsinline src="' + url + '" style="width:100%;max-height:60vh;border-radius:12px;background:#000;margin-top:10px"></video>' +
       '<div class="btn-row"><a class="btn" href="' + url + '" download="nader-montage-' + d.W + 'x' + d.H + '.' + ext + '">نزّل الفيديو</a>' +
       '<button class="btn ghost" type="button" id="am-cap-copy">انسخ الكابشن</button></div>' +
-      '<p class="note">الملف ' + (isMp4 ? 'MP4' : 'WebM (المتصفح ده مش بيعمل MP4 — لو عايز MP4 افتح التطبيق على Chrome)') + ' · ' + d.W + '×' + d.H + ' · حوالي ' + arDigits(T()) + ' ثانية · ' + (withAudio ? 'بالصوت' : 'من غير صوت') + ' · ' + arDigits((blob.size / 1048576).toFixed(1)) + ' ميجا.</p>' +
+      '<p class="note">الملف ' + (isMp4 ? 'MP4' : 'WebM (المتصفح ده مش بيعمل MP4 — لو عايز MP4 افتح التطبيق على Chrome)') + ' · ' + d.W + '×' + d.H + ' · حوالي ' + arDigits(T()) + ' ' + secWord(T()) + ' · ' + (withAudio ? 'بالصوت' : 'من غير صوت') + ' · ' + arDigits((blob.size / 1048576).toFixed(1)) + ' ميجا.</p>' +
       '<p class="note" style="white-space:pre-line">' + esc(cap) + '</p>';
     var b = $m('am-cap-copy'); if (b) b.addEventListener('click', function () { copyText(cap, 'الكابشن اتنسخ ✓'); });
     setStatus('الفيديو جاهز ✓ اتفرّج عليه قبل ما تنشره.');
